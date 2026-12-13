@@ -2068,6 +2068,14 @@ html&gt;body{padding:0}&lt;/style&gt;
   .at-fill-details .at-detail-line &gt; span:last-child {overflow-wrap:anywhere;}
   .at-fill-legs {margin-top:12px;}
   .at-fill-legs &gt; p {margin-top:9px;}
+  .at-today-signals &gt; summary {display:flex;align-items:center;gap:12px;padding:12px 15px;border-top:1px solid var(--at-line);list-style:none;cursor:pointer;}
+  .at-today-signals &gt; summary::-webkit-details-marker {display:none;}
+  .at-today-signals &gt; summary &gt; span:first-child {flex:1;display:grid;gap:3px;}
+  .at-today-signals &gt; summary strong {font-size:12px;font-weight:500;}
+  .at-today-signals &gt; summary &gt; .at-mono {font-size:11px;white-space:nowrap;}
+  .at-today-signals &gt; summary &gt; svg {width:14px;height:14px;color:var(--at-muted);flex-shrink:0;transition:transform .15s;}
+  .at-today-signals[open] &gt; summary &gt; svg {transform:rotate(180deg);}
+  .at-signal-meta {padding:10px 15px;border-top:1px solid var(--at-line);font-size:11px;}
   .at-unfilled-orders {border-top:1px solid var(--at-line);}
   .at-unfilled-orders &gt; summary {padding:11px 15px;color:var(--at-muted);font-size:11px;cursor:pointer;}
   .at-fill-unavailable {padding:14px 15px;border-top:1px solid var(--at-line);}
@@ -2709,23 +2717,37 @@ html&gt;body{padding:0}&lt;/style&gt;
   function dashboardTodayBotCard(b){
     const orders=orderSamples[b.id],groups=dashboardPositionSamples[b.id],unfilled=orders.filter(order=&gt;!dashboardHasFill(order));
     const caption=({'1':'Native stock orders','2A':'Intraday equities · Arm A','2B':'Intraday equities · Arm B','3':'R44 · Directional ETFs','4':'Options · Strategy groups','5':'Portfolio · Native order book'})[b.id];
-    return `&lt;article class=&quot;at-trade-card&quot; aria-label=&quot;${b.name} today trades and orders&quot;&gt;&lt;header class=&quot;at-trade-card-head&quot;&gt;&lt;div&gt;${link(b.name,`data-bot=&quot;${b.id}&quot;`)}&lt;div class=&quot;at-secondary&quot;&gt;${caption}&lt;/div&gt;&lt;/div&gt;${tag(b.status)}&lt;/header&gt;${operationalStrip(b)}${bot2Session(b)}${bot2aEpochs(b)}&lt;details class=&quot;at-today-trades&quot; open&gt;&lt;summary class=&quot;cursor-interaction&quot; aria-label=&quot;${b.name}: today’s trades and orders&quot;&gt;&lt;span&gt;&lt;strong&gt;Today’s trades&lt;/strong&gt;&lt;span class=&quot;at-secondary&quot;&gt;${b.id==='5'?'History unavailable':`${groups.length} trade group${groups.length===1?'':'s'}`} &lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;at-mono ${gainClass(b.gross)}&quot;&gt;${dollars(b.gross,true)} gross&lt;/span&gt;${ico('chevron-down')}&lt;/summary&gt;&lt;div class=&quot;at-today-trades-body&quot;&gt;${groups.length?groups.map(position=&gt;dashboardTradeGroup(b,position)).join(''):`&lt;div class=&quot;at-fill-unavailable&quot;&gt;&lt;strong&gt;Fill history unavailable&lt;/strong&gt;&lt;p&gt;Current fills and remaining quantities cannot be confirmed. This does not mean there were no fills.&lt;/p&gt;&lt;/div&gt;`}${unfilled.length?`&lt;details class=&quot;at-unfilled-orders&quot;&gt;&lt;summary class=&quot;cursor-interaction&quot;&gt;${b.id==='5'?'Retained native orders':'Orders without confirmed fills'} (${unfilled.length})&lt;/summary&gt;${unfilled.map(order=&gt;nativeOrderPreview(b,order)).join('')}&lt;/details&gt;`:''}&lt;footer class=&quot;at-trade-card-foot&quot;&gt;${b.id==='4'?'Strategies stay grouped · Buy/Sell leg details remain available.':b.id==='5'?'Retained native order status · Current fill history unavailable.':'Opening and closing fills · Remaining quantity from the sample position snapshot.'}&lt;/footer&gt;&lt;/div&gt;&lt;/details&gt;&lt;/article&gt;`;
+    return `&lt;article class=&quot;at-trade-card&quot; aria-label=&quot;${b.name} today trades and orders&quot;&gt;&lt;header class=&quot;at-trade-card-head&quot;&gt;&lt;div&gt;${link(b.name,`data-bot=&quot;${b.id}&quot;`)}&lt;div class=&quot;at-secondary&quot;&gt;${caption}&lt;/div&gt;&lt;/div&gt;${tag(b.status)}&lt;/header&gt;${operationalStrip(b)}&lt;details class=&quot;at-today-trades&quot; open&gt;&lt;summary class=&quot;cursor-interaction&quot; aria-label=&quot;${b.name}: today’s trades and orders&quot;&gt;&lt;span&gt;&lt;strong&gt;Today’s trades&lt;/strong&gt;&lt;span class=&quot;at-secondary&quot;&gt;${b.id==='5'?'History unavailable':`${groups.length} trade group${groups.length===1?'':'s'}`} &lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;at-mono ${gainClass(b.gross)}&quot;&gt;${dollars(b.gross,true)} gross&lt;/span&gt;${ico('chevron-down')}&lt;/summary&gt;&lt;div class=&quot;at-today-trades-body&quot;&gt;${groups.length?groups.map(position=&gt;dashboardTradeGroup(b,position)).join(''):`&lt;div class=&quot;at-fill-unavailable&quot;&gt;&lt;strong&gt;Fill history unavailable&lt;/strong&gt;&lt;p&gt;Current fills and remaining quantities cannot be confirmed. This does not mean there were no fills.&lt;/p&gt;&lt;/div&gt;`}${unfilled.length?`&lt;details class=&quot;at-unfilled-orders&quot;&gt;&lt;summary class=&quot;cursor-interaction&quot;&gt;${b.id==='5'?'Retained native orders':'Orders without confirmed fills'} (${unfilled.length})&lt;/summary&gt;${unfilled.map(order=&gt;nativeOrderPreview(b,order)).join('')}&lt;/details&gt;`:''}&lt;footer class=&quot;at-trade-card-foot&quot;&gt;${b.id==='4'?'Strategies stay grouped · Buy/Sell leg details remain available.':b.id==='5'?'Retained native order status · Current fill history unavailable.':'Opening and closing fills · Remaining quantity from the sample position snapshot.'}&lt;/footer&gt;&lt;/div&gt;&lt;/details&gt;${dashboardTodaySignals(b)}&lt;/article&gt;`;
+  }
+  const todaySignalSamples={
+    '1':{rows:[['10:39:52','AAPL','Long','Filled','Entry signal · order filled','Stop $244.10 · Target $252.00'],['09:54:30','AAPL','Long','Canceled','Entry signal · limit expired unfilled',''],['09:51:48','INTC','Long','Rejected','Entry signal · risk check rejected order','']]},
+    '2A':{meta:'Entry gate open · Nominated AAOI, MRVL · Entries 2/16 · Open 2/4',rows:[['10:39:58','AAOI','Short','Filled','+30m epoch entry · order filled','Stop $118.50 · Target $107.20'],['10:37:41','MRVL','Short','Working','+30m epoch entry · 6 of 20 filled','Stop $94.60 · Target $85.70']]},
+    '2B':{rows:[['10:34:12','WULF','Short','Filled','Gap fade entry · order filled','Stop +8% · Target −5%'],['10:31:40','RKLB','Short','Canceled','Gap fade entry · unfilled at 09:45 cancel','']]},
+    '3':{rows:[['10:29:30','TQQQ','Long','Filled','R44 quiet-gap entry · order filled',''],['10:28:55','SQQQ','Long','Rejected','R44 quiet-gap entry · risk check rejected order','']]},
+    '4':{rows:[['10:05:20','QQQ','Bear call spread','Filled','Credit spread entry · 670 / 675 calls','']]},
+    '5':{rows:[['10:19:40','IBIT','Long','Working','Rebalance to target weight · order working',''],['10:17:52','IAU','Long','Planned','Rebalance to target weight · order planned','']]}
+  };
+  function dashboardTodaySignals(b){
+    const sample=todaySignalSamples[b.id]||{rows:[]},rows=sample.rows;
+    const withOrders=rows.filter(row=&gt;!['No entry','Rejected','Planned'].includes(row[3])).length;
+    const body=rows.length?rows.map(([time,symbol,side,status,reason,plan])=&gt;`&lt;article class=&quot;at-fill-row&quot;&gt;&lt;div class=&quot;at-row-between&quot;&gt;&lt;strong&gt;${esc(symbol)} · ${side}&lt;/strong&gt;${tag(status)}&lt;/div&gt;&lt;div class=&quot;at-order-sub at-row-between&quot;&gt;&lt;span class=&quot;at-secondary&quot;&gt;${esc(reason)}${plan?` · ${esc(plan)}`:''}&lt;/span&gt;&lt;span class=&quot;at-mono at-secondary&quot;&gt;${time} ET&lt;/span&gt;&lt;/div&gt;&lt;/article&gt;`).join(''):`&lt;div class=&quot;at-fill-unavailable&quot;&gt;&lt;strong&gt;No ${b.name} signals for this ET session&lt;/strong&gt;&lt;p&gt;New signals appear here as the bot evaluates its entry windows.&lt;/p&gt;&lt;/div&gt;`;
+    return `&lt;details class=&quot;at-today-signals&quot;&gt;&lt;summary class=&quot;cursor-interaction&quot; aria-label=&quot;${b.name}: today’s signals&quot;&gt;&lt;span&gt;&lt;strong&gt;Today’s signals&lt;/strong&gt;&lt;span class=&quot;at-secondary&quot;&gt;${rows.length} signal${rows.length===1?'':'s'} · ${withOrders} with orders&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;at-mono at-secondary&quot;&gt;${rows.length} today&lt;/span&gt;${ico('chevron-down')}&lt;/summary&gt;&lt;div class=&quot;at-today-trades-body&quot;&gt;${sample.meta?`&lt;div class=&quot;at-signal-meta at-secondary&quot;&gt;${esc(sample.meta)}&lt;/div&gt;`:''}${body}&lt;footer class=&quot;at-trade-card-foot&quot;&gt;${link(`View all ${b.name} signals`,`data-bot=&quot;${b.id}&quot; data-go-tab=&quot;activity&quot; data-go-activity=&quot;signals&quot;`)}&lt;/footer&gt;&lt;/div&gt;&lt;/details&gt;`;
   }
   function dashboardTodayOrdersSection(){
-    return `&lt;div class=&quot;at-section-heading&quot;&gt;&lt;div&gt;&lt;h2&gt;Today’s trades &amp;amp; orders&lt;/h2&gt;&lt;p class=&quot;at-secondary&quot;&gt;All 6 bots · Opening and closing fills · Illustrative ET session&lt;/p&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;at-button cursor-interaction&quot; data-dashboard-trades-toggle aria-expanded=&quot;true&quot; aria-label=&quot;Collapse trades for all bots&quot;&gt;Collapse all&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;at-today-grid&quot;&gt;${bots.map(dashboardTodayBotCard).join('')}&lt;/div&gt;`;
+    return `&lt;div class=&quot;at-section-heading&quot;&gt;&lt;div&gt;&lt;h2&gt;Today’s trades &amp;amp; orders&lt;/h2&gt;&lt;p class=&quot;at-secondary&quot;&gt;All 6 bots · Opening and closing fills · Today’s signals · Illustrative ET session&lt;/p&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;at-button cursor-interaction&quot; data-dashboard-trades-toggle aria-expanded=&quot;true&quot; aria-label=&quot;Collapse trades for all bots&quot;&gt;Collapse all&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;at-today-grid&quot;&gt;${bots.map(dashboardTodayBotCard).join('')}&lt;/div&gt;`;
   }
   function dashboardUpdateCollapseButton(app){
     const control=app.querySelector('[data-dashboard-trades-toggle]');if(!control)return;
-    const expanded=Array.from(app.querySelectorAll('.at-today-trades')).some(detail=&gt;detail.open);
+    const expanded=Array.from(app.querySelectorAll('.at-today-trades,.at-today-signals')).some(detail=&gt;detail.open);
     control.textContent=expanded?'Collapse all':'Expand all';control.setAttribute('aria-expanded',String(expanded));control.setAttribute('aria-label',(expanded?'Collapse':'Expand')+' trades for all bots');
   }
   root.addEventListener('click',event=&gt;{
     const control=event.target.closest('[data-dashboard-trades-toggle]');if(!control)return;
     const app=control.closest('.at-app');if(!app)return;
-    const details=Array.from(app.querySelectorAll('.at-today-trades')),expanded=details.some(detail=&gt;detail.open);
+    const details=Array.from(app.querySelectorAll('.at-today-trades,.at-today-signals')),expanded=details.some(detail=&gt;detail.open);
     details.forEach(detail=&gt;{detail.open=!expanded;});dashboardUpdateCollapseButton(app);
   });
-  root.addEventListener('toggle',event=&gt;{if(event.target.matches?.('.at-today-trades')){const app=event.target.closest('.at-app');if(app)dashboardUpdateCollapseButton(app);}},true);
+  root.addEventListener('toggle',event=&gt;{if(event.target.matches?.('.at-today-trades,.at-today-signals')){const app=event.target.closest('.at-app');if(app)dashboardUpdateCollapseButton(app);}},true);
 
   function botOperationalFacts(b) {
     return {
@@ -4845,7 +4867,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     if ('entryOpen' in d) { s.entryOpen=true; s.entryScope=s.page==='bots'&amp;&amp;s.bot?s.bot:'all'; }
     else if ('entryClose' in d) s.entryOpen=false;
     else if (d.nav) { s.page=d.nav; s.bot=null; s.tab='overview'; s.event=null; s.entryOpen=false; }
-    else if (d.bot) { s.page='bots'; s.bot=d.bot; s.tab=d.goTab||'overview'; s.entryOpen=false; s.researchView='overview'; if(researchSnapshot.bots[d.bot])s.reportBot=d.bot; resetResearchFilters(s); }
+    else if (d.bot) { s.page='bots'; s.bot=d.bot; s.tab=d.goTab||'overview'; if(['positions','orders','transactions','signals'].includes(d.goActivity))s.activity=d.goActivity; s.entryOpen=false; s.researchView='overview'; if(researchSnapshot.bots[d.bot])s.reportBot=d.bot; resetResearchFilters(s); }
     else if (d.openRun) {
       const [id,annual]=d.openRun.split(':');
       if(!researchSnapshot.bots[id]||!['a','b'].includes(annual)) return;
