@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ArdidTrade · Team Hub &amp; One-Click Manual Execution Wireframe (v1.2)</title>
+<title>ArdidTrade · Team Hub &amp; One-Click Manual Execution Wireframe (v1.3)</title>
 <style>
   :root {
     --at-bg: #f5f7fa;
@@ -222,11 +222,14 @@
   const state = {
     page: 'hub',           // 'dashboard' | 'hub' | 'personal' | 'activity'
     hubTab: 'setups',      // 'setups' | 'scorecard' | 'news' | 'movers'
-    rolloutPhase: 'P2A',   // 'P1_SHADOW' (trade OFF) | 'P2A' (2-step inline trade preview)
+    rolloutPhase: 'P1_SHADOW', // Default Phase 1 (Trade Button OFF) — ships first!
     simulateUnsetLimit: false,
     simulateStaleQuote: false,
     simulateHubDown: false,
+    simulateSuperseded: false,
     killSwitchHalted: false,
+    tickSec: 0,
+    frozenSnap: null,
     newsFilter: 'ALL',
     chartTf: '1m',
     selectedSetupId: 'SETUP-NVDA-SHORT-01',
@@ -327,7 +330,7 @@
         validWindow: '10:30 – 11:45 ET',
         autoCancelAt: '11:45:00 ET',
         remainingMin: 63,
-        state: 'ACTIVE',
+        state: 'BLOCKED_WAIT_TRIGGER',
         entryPrice: 130.90,
         stopPrice: 132.40,
         rUnit: 1.50,
@@ -340,15 +343,15 @@
         tvConfirmed: 'NASDAQ:AMD · TV Verified 10:35 ET',
         live: {
           last: 131.65, bid: 131.64, bidSize: 700, ask: 131.66, askSize: 800,
-          spreadUsd: '0.02', spreadBps: '1.5 bps', driftBps: 56.5,
+          spreadUsd: '0.02', spreadBps: '1.5 bps', driftBps: 48.9,
           vwap: '132.45 (-0.60%)', ema9: '131.72', ema20: '131.95', ema50: '132.80',
           rsi14: '41.0', atr14: '$3.15 (2.39%)', rvol: '1.64x', or15: '$131.40 – $133.90',
           sessionRange: '$131.22 – $134.10', prevCloseChg: '-2.20%', quoteAge: '1s ago · Massive :4050'
         },
         botConflict: { blocked: false, text: 'Clear · Bots 1–5 flat AMD' },
         shortCheck: { shortable: 'PASS', ssr: 'PASS', etb: 'ETB' },
-        prematureTriggerBlock: 'Blocked in Phase 2A (Plain LIMIT): Live bid ($131.64) is ABOVE breakdown trigger ($131.00). Sending SELL LIMIT $130.90 now would fill immediately at $131.64! Wait for breakdown or Phase 2B trigger entries.',
-        thesis: 'Demonstrates Gap #3 safety guard: breakdown short below $131.00 is blocked from accidental premature plain-LIMIT submission while price is still $131.64.',
+        prematureTriggerBlock: 'BLOCKED · WAIT TRIGGER (409 · LD-5): Live bid ($131.64) is +$0.64 (+48.9 bps) ABOVE the $131.00 breakdown trigger. Sending plain SELL LIMIT $130.90 now would fill immediately! Deferred to Phase 2B conditional triggers.',
+        thesis: 'Short ONLY if $131.00 intraday support breaks. Live bid ($131.64) is +$0.64 (+48.9 bps) ABOVE the $131.00 breakdown trigger — blocked server-side in Phase 2A so a plain SELL LIMIT cannot fill prematurely.',
         catalysts: ['Prior week support sits at $131.00'],
         risks: ['Plain SELL LIMIT below current bid fills immediately — blocked server-side in Phase 2A'],
         invalidation: 'Reclaim above $132.45 VWAP.',
@@ -434,8 +437,8 @@
         timeStopMin: 45,
         eodFlattenEt: 'D18 15:35 ET',
         exitBasis: 'Executable Option BID (Local ThetaData :25504)',
-        suggestedBudget: '500',
-        suggestedQty: '2',
+        suggestedBudget: '200',
+        suggestedQty: '1',
         tvConfirmed: 'NASDAQ:QQQ · TV Verified 10:33 ET',
         live: {
           last: 1.66, bid: 1.64, bidSize: 65, ask: 1.67, askSize: 58,
@@ -446,11 +449,11 @@
         },
         botConflict: { blocked: false, text: 'Clear · Bots 1–5 flat QQQ' },
         shortCheck: null,
-        thesis: 'Defined-risk bearish QQQ play priced strictly through Julian’s existing local ThetaData connection (127.0.0.1:25504). Under v1.2 default (OC-3), options setups are DISPLAY-ONLY & Scorecard-tracked in Phase 1–2A (one-click disabled).',
+        thesis: 'Defined-risk bearish QQQ play (1 contract per team rule) priced strictly through Julian’s existing local ThetaData connection (127.0.0.1:25504). Under v1.3 baseline (OC-3), options setups are DISPLAY-ONLY & Scorecard-tracked in Phase 1–2A (one-click disabled).',
         catalysts: ['QQQ trading below VWAP ($518.30) after hot PPI'],
-        risks: ['0DTE options display-only in Phase 2A (OC-3 default); 5s local ThetaData :25504 freshness enforced'],
+        risks: ['0DTE options display-only in Phase 2A (OC-3); 5s local ThetaData :25504 freshness enforced'],
         invalidation: 'QQQ reclaiming $519.20.',
-        orangeAdvisory: 'Display-only in Phase 2A (OC-3): 2 contracts × $50 stop risk + $2.10 fees = $102.10 modeled risk (< $149 cap). Scored causally.',
+        orangeAdvisory: 'Display-only in Phase 2A (OC-3): 1 contract (team rule) × $50 stop risk + $1.05 fees = $51.05 modeled risk ($165 debit, < $149 cap). Scored causally.',
         bars1m: [519.2,518.8,518.4,517.9,517.6,517.8,518.1,517.9,517.5,517.7,518.0,517.8,517.6,517.7,517.9,517.85,517.80],
         vwapLine: [518.9,518.7,518.5,518.3,518.1,518.0,518.0,517.95,517.9,517.88,517.86,517.84,517.83,517.82,517.81,517.81,517.80]
       },
@@ -650,8 +653,17 @@
 
   function calcMaxLossUsd(setup, units) {
     const mult = setup.instrumentType === 'OPTION' ? 100 : 1;
-    const fee = setup.instrumentType === 'OPTION' ? 2.10 : 1.25;
+    const fee = setup.instrumentType === 'OPTION' ? (1.05 * units) : 1.25;
     return (setup.rUnit * mult * units) + (units > 0 ? fee : 0);
+  }
+
+  function formatCountdown(setup) {
+    if (setup.state === 'EXPIRED' || !setup.remainingMin) return '00:00 · EXPIRED';
+    const totalSec = Math.max(0, setup.remainingMin * 60 - state.tickSec);
+    if (totalSec === 0) return '00:00 · EXPIRED';
+    const mm = String(Math.floor(totalSec / 60)).padStart(2, '0');
+    const ss = String(totalSec % 60).padStart(2, '0');
+    return `${mm}m ${ss}s left`;
   }
 
   function calcNotionalUsd(setup, units) {
@@ -663,15 +675,16 @@
     const reasons = [];
     const notionalUsd = calcNotionalUsd(setup, units);
     const maxLossUsd = calcMaxLossUsd(setup, units);
-    if (state.rolloutPhase === 'P1_SHADOW') reasons.push('Phase 1 Shadow Mode: Trade button is OFF until the Recommendation Scorecard clears the pre-written Promotion Bar (§8.1).');
+    if (state.rolloutPhase === 'P1_SHADOW') reasons.push('Phase 1 Shadow Mode (Default): Trade button is OFF until the Recommendation Scorecard clears all 8 §8.1 Promotion Gate criteria.');
     if (state.simulateHubDown) reasons.push('HUB DOWN (503 OPERATOR_HUB_UNAVAILABLE): ardidtrade-team-hub (127.0.0.1:4060) is unreachable. All new Hub openings fail closed; existing R-exits & 15:15 ET flatten in control-api remain armed.');
+    if (state.simulateSuperseded) reasons.push(`BOT UPDATED / SUPERSEDED (409 OPERATOR_HUB_SETUP_SUPERSEDED): ${setup.publishedBy} pushed revision r${setup.revision + 1} while you were viewing r${setup.revision}. Refresh to the latest revision before trading.`);
     if (state.simulateStaleQuote) reasons.push(`STALE QUOTE (409 OPERATOR_QUOTE_STALE): Live ${setup.instrumentType === 'OPTION' ? 'local ThetaData :25504 (>5s)' : 'Massive :4050 (>10s)'} quote is stale. Openings fail closed.`);
     if (state.simulateUnsetLimit) reasons.push('Personal Risk Limit Unset (maxLossPerTradeUsd = NULL): server & UI fail closed until all 5 limits (max loss, notional cap, daily halt, open pos, kill switch) are configured.');
     if (state.killSwitchHalted) reasons.push('Manual Kill Switch / Intake PAUSED: new openings blocked; exits & 15:15 flatten stay active.');
     if (setup.state === 'EXPIRED') reasons.push(`EXPIRED SETUP (409 OPERATOR_HUB_SETUP_EXPIRED): Setup window closed at ${setup.autoCancelAt}. Rejected by UI & control-api; still scored causally in Scorecard.`);
     if (setup.state === 'APPROVED_ORDER_SUBMITTED') reasons.push('Already consumed on server (OperatorHubSetupClaim prevents double-click / duplicate orders).');
     if (setup.state === 'DISMISSED') reasons.push('Setup dismissed.');
-    if (setup.instrumentType === 'OPTION') reasons.push('OPTIONS DISPLAY-ONLY (409 OPERATOR_HUB_OPTIONS_DISPLAY_ONLY · OC-3): Options are priced via local ThetaData :25504 for intelligence & Scorecard only; 1-click options disabled in Phase 2A.');
+    if (setup.instrumentType === 'OPTION') reasons.push('OPTIONS DISPLAY-ONLY (409 OPERATOR_HUB_OPTIONS_DISPLAY_ONLY · OC-3): Options are priced via local ThetaData :25504 for intelligence & Scorecard only (1-contract team rule); 1-click options disabled in Phase 2A.');
     if (setup.botConflict.blocked) reasons.push(setup.botConflict.text);
     if (setup.shortCheck && setup.shortCheck.etb === 'HTB') reasons.push('HTB Short Blocked (LD-1): Webull easy_to_borrow = false. Hard-to-borrow shorts are blocked from one-click trading.');
     if (setup.prematureTriggerBlock) reasons.push(setup.prematureTriggerBlock);
@@ -781,8 +794,8 @@
             : s.instrumentType === 'OPTION' ? '<span class="ex-badge blue">Display Only</span>'
             : s.botConflict.blocked ? '<span class="ex-badge warn">Bot 1 Conflict</span>'
             : s.shortCheck?.etb === 'HTB' ? '<span class="ex-badge bad">HTB Blocked</span>'
-            : s.prematureTriggerBlock ? '<span class="ex-badge warn">Wait Trigger</span>'
-            : `<span class="ex-badge good">${s.remainingMin}m left</span>`;
+            : s.prematureTriggerBlock ? '<span class="ex-badge warn">Blocked · Wait Trigger</span>'
+            : `<span class="ex-badge good" data-cd="${s.id}">${formatCountdown(s)}</span>`;
           return `<button type="button" class="setup-card-mini ${sel ? 'selected' : ''} ${s.state==='DISMISSED'||s.state==='EXPIRED'?'dimmed':''}" data-action="select-setup" data-id="${s.id}">
             <div class="setup-mini-head">
               <span class="setup-mini-sym">${esc(s.symbol)} <span class="ex-badge ${s.instrumentType==='OPTION'?'blue':''}" style="font-size:10px;padding:1px 5px;vertical-align:middle;">${s.instrumentType==='OPTION' ? (s.legs && s.legs.length > 1 ? `OPT · ${s.legs.length}L` : 'OPT · 1L') : 'STOCK'}</span></span>
@@ -810,7 +823,7 @@
                   <span class="ex-badge blue">${esc(setup.entryStyle.replaceAll('_',' '))}</span>
                   <span class="ex-badge">${esc(setup.tvConfirmed)}</span>
                 </div>
-                <p class="sub">${esc(setup.externalId)} · r${setup.revision} · Window ${esc(setup.validWindow)} (unfilled auto-cancels at ${esc(setup.autoCancelAt)})</p>
+                <p class="sub">${esc(setup.externalId)} · r${setup.revision} · Window ${esc(setup.validWindow)} · <strong class="at-mono" data-cd="${setup.id}">${formatCountdown(setup)}</strong> (auto-cancels ${esc(setup.autoCancelAt)})</p>
               </div>
               <div style="display:flex;gap:6px;">
                 <button type="button" class="at-btn at-btn-sm ${state.chartTf==='1m'?'at-btn-primary':''}" data-action="tf" data-val="1m">1m Bars</button>
@@ -931,6 +944,7 @@
                 <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" ${state.simulateUnsetLimit?'checked':''} data-action="toggle-unset"> Demo: unset risk limit (409 fail-closed)</label>
                 <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" ${state.simulateStaleQuote?'checked':''} data-action="toggle-stale"> Demo: stale quote &gt;10s (409 fail-closed)</label>
                 <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" ${state.simulateHubDown?'checked':''} data-action="toggle-hub-down"> Demo: Hub :4060 down (503 fail-closed; exits keep running)</label>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" ${state.simulateSuperseded?'checked':''} data-action="toggle-superseded"> Demo: bot updated / superseded r${setup.revision}→r${setup.revision+1} (409)</label>
               </div>
             </div>
           </div>
@@ -942,10 +956,11 @@
               <span class="ex-badge ${state.rolloutPhase==='P1_SHADOW'?'warn':'accent'}">${state.rolloutPhase==='P1_SHADOW'?'Phase 1 · OFF':'Phase 2A · LIVE'}</span>
             </div>
             <div class="at-panel-body ex-stack">
-              ${blockers.length > 0 ? `<div class="ex-alert ${state.rolloutPhase==='P1_SHADOW'?'warn':'bad'}" style="padding:9px 11px;display:grid;gap:4px;">
+              ${blockers.length > 0 ? `<div class="ex-alert ${state.rolloutPhase==='P1_SHADOW' && blockers.length===1?'warn':'bad'}" style="padding:9px 11px;display:grid;gap:5px;">
                 <strong>Trade Button Locked (${blockers.length})</strong>
                 ${blockers.map(b => `<div style="font-size:11.5px;">• ${esc(b)}</div>`).join('')}
-              </div>` : `<div class="ex-alert good" style="padding:8px 11px;"><span><strong>All Pre-Checks Passed:</strong> All-Bot Clear · Drift ${setup.live.driftBps} bps ≤ 15 bps · Limits Set · ${setup.shortCheck ? 'ETB + SSR PASS' : 'Local ThetaData Fresh'}</span></div>`}
+                ${state.simulateSuperseded ? `<button type="button" class="at-btn at-btn-sm" style="justify-self:start;margin-top:2px;" data-action="refresh-latest" data-id="${setup.id}">↻ Refresh to Latest r${setup.revision + 1}</button>` : ''}
+              </div>` : `<div class="ex-alert good" style="padding:8px 11px;"><span><strong>All Pre-Checks Passed:</strong> All-Bot Clear · Drift ${setup.live.driftBps} bps ≤ 15 bps · Limits Set · ${setup.shortCheck ? 'ETB + SSR PASS' : 'Local ThetaData Fresh'} · <strong class="at-mono" data-cd="${setup.id}">${formatCountdown(setup)}</strong></span></div>`}
 
               <!-- Sizing -->
               ${setup.instrumentType === 'STOCK' ? `<div style="display:grid;gap:7px;">
@@ -968,31 +983,40 @@
                 <div class="ex-fact"><span class="k">Max Stop Loss</span><span class="v at-mono at-bad">-$${maxLossUsd.toFixed(2)}</span></div>
               </div>`}
 
-              <!-- Julian's Exact Dynamic R-Exit Ladder (Gap #4) -->
+              <!-- Julian's Exact Dynamic R-Exit Ladder (Gap #4 — App-Managed, NOT Resting at Webull) -->
               <div style="display:grid;gap:6px;">
-                <strong style="font-size:12px;">Mandatory Managed Exit Ladder (§4.4)</strong>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <strong style="font-size:12px;">Mandatory Dynamic R-Exit Ladder (§4.4)</strong>
+                  <span class="ex-badge warn">App-Managed · NOT resting at Webull</span>
+                </div>
                 <div class="exit-ladder">
                   <div class="exit-step"><span>1. Mandatory Initial Stop (0R)</span><strong class="at-mono at-bad">$${setup.stopPrice.toFixed(2)} (${isShort?'ASK':'BID'})</strong></div>
                   <div class="exit-step"><span>2. Breakeven Promotion (+1R)</span><strong class="at-mono at-good">Moves to BE at $${setup.breakevenTrigger.toFixed(2)}</strong></div>
                   <div class="exit-step"><span>3. Trailing Stop (Post +1R)</span><strong class="at-mono">1.0R ($${setup.rUnit.toFixed(2)}) monotonic trail</strong></div>
                   <div class="exit-step"><span>4. Time Stop</span><strong class="at-mono">${setup.timeStopMin}m if &lt; +0.5R</strong></div>
                   <div class="exit-step"><span>5. Mandatory EOD Flatten</span><strong class="at-mono at-accent">${esc(setup.eodFlattenEt)} (control-api)</strong></div>
-                  <div class="exit-step"><span>Unfilled Entry Auto-Cancel</span><strong class="at-mono">${esc(setup.autoCancelAt)}</strong></div>
+                  <div class="exit-step"><span>Unfilled Entry Auto-Cancel</span><strong class="at-mono">${esc(setup.autoCancelAt)} (<span data-cd="${setup.id}">${formatCountdown(setup)}</span>)</strong></div>
                 </div>
+                <div class="at-muted" style="font-size:11px;">All stops, +1R breakeven, 1R trails &amp; 15:15 ET flatten are monitored and sent by <code>control-api :4001</code> — <strong>not</strong> resting broker stops at Webull. No fixed targets on stocks.</div>
               </div>
 
-              <!-- 2-Step Inline Confirm (LD-2) -->
+              <!-- 2-Step Inline Confirm with Frozen Price & Bid/Ask Snapshot (LD-2) -->
               ${state.inlineConfirmFor === setup.id ? `
-                <div class="inline-confirm-box" role="region" aria-label="Step 2 inline confirmation">
+                <div class="inline-confirm-box" role="region" aria-label="Step 2 inline confirmation with frozen quote snapshot">
                   <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <strong style="font-size:12.5px;color:var(--at-accent);">Step 2 · Confirm Exact LIVE Order</strong>
-                    <span class="ex-badge accent">Loopback Signer :4181</span>
+                    <strong style="font-size:12.5px;color:var(--at-accent);">Step 2 · Frozen Snapshot &amp; Confirm LIVE</strong>
+                    <span class="ex-badge accent">TTL 15s · Signer :4181</span>
                   </div>
+                  ${state.frozenSnap ? `<div style="background:var(--at-panel);border:1px solid var(--at-line);border-radius:6px;padding:7px 9px;display:grid;gap:3px;font-size:11.5px;">
+                    <div style="display:flex;justify-content:space-between;"><span class="at-muted">Frozen at Step 1 click</span><strong class="at-mono">${esc(state.frozenSnap.capturedAt)}</strong></div>
+                    <div style="display:flex;justify-content:space-between;"><span class="at-muted">Frozen Bid × Ask</span><strong class="at-mono">$${state.frozenSnap.bid.toFixed(2)} × $${state.frozenSnap.ask.toFixed(2)} (${esc(state.frozenSnap.spreadBps)})</strong></div>
+                    <div style="display:flex;justify-content:space-between;"><span class="at-muted">Frozen Last / Drift</span><strong class="at-mono at-good">$${state.frozenSnap.last.toFixed(2)} · ${state.frozenSnap.driftBps.toFixed(1)} bps ≤ 15 bps ✓</strong></div>
+                  </div>` : ''}
                   <div style="font-size:11.5px;display:grid;gap:3px;">
-                    <div><strong>${esc(setup.symbol)}</strong> · ${setup.instrumentType==='OPTION'?'BUY_TO_OPEN 0DTE Put':isShort?'SELL OPEN (Short · ETB PASS)':'BUY OPEN (Long)'} · Plain LIMIT DAY</div>
-                    <div class="at-mono">${units} ${setup.instrumentType==='OPTION'?'contracts':'shares'} @ $${setup.entryPrice.toFixed(2)} · Max Stop Loss: <strong>-$${maxLossUsd.toFixed(2)}</strong></div>
-                    <div class="at-muted">Auto-cancel unfilled at ${esc(setup.autoCancelAt)} · Exits: Stop $${setup.stopPrice.toFixed(2)} → BE +1R → 1R Trail → ${setup.timeStopMin}m Time Stop → ${esc(setup.eodFlattenEt)} Flatten.</div>
-                    <div class="at-muted">Server-enforced dedupe (OperatorHubSetupClaim) + Hub attestation verified.</div>
+                    <div><strong>${esc(setup.symbol)}</strong> · ${isShort?'SELL OPEN (Short · ETB PASS)':'BUY OPEN (Long)'} · Plain LIMIT DAY</div>
+                    <div class="at-mono">${units} shares @ $${setup.entryPrice.toFixed(2)} ($${calcNotionalUsd(setup, units).toLocaleString('en-US',{maximumFractionDigits:0})}) · Max Loss: <strong>-$${maxLossUsd.toFixed(2)}</strong></div>
+                    <div class="at-muted"><strong>App-Managed Exits (NOT resting at Webull):</strong> Stop $${setup.stopPrice.toFixed(2)} → BE +1R → 1R Trail → ${setup.timeStopMin}m Time Stop → ${esc(setup.eodFlattenEt)} Flatten. Auto-cancel unfilled at ${esc(setup.autoCancelAt)}.</div>
+                    <div class="at-muted">Server dedupe (OperatorHubSetupClaim) + Hub :4060 revision r${setup.revision} verified.</div>
                   </div>
                   <div style="display:flex;gap:8px;">
                     <button type="button" class="at-btn at-btn-primary" style="flex:1;" data-action="confirm-live" data-id="${setup.id}">Confirm LIVE Order</button>
@@ -1027,33 +1051,34 @@
           <!-- Author Track Record & Promotion Gate (Right Beside the Setups!) -->
           <div class="at-panel">
             <div class="at-panel-head">
-              <div><h3>${esc(setup.publishedBy)} Track Record &amp; Gate</h3><p class="sub">1R = $149 risked · All setups graded live</p></div>
-              <span class="ex-badge warn">11 / 15 Days</span>
+              <div><h3>${esc(setup.publishedBy)} Track Record &amp; Gate</h3><p class="sub">1R = $149 risked · <strong>SAMPLE DATA (illustration)</strong></p></div>
+              <span class="ex-badge warn">SAMPLE DATA · 11/15d</span>
             </div>
             <div class="at-panel-body" style="display:grid;gap:8px;font-size:11.5px;">
               <div class="ex-facts">
                 <div class="ex-fact"><span class="k">${esc(setup.publishedBy)} Record</span><span class="v at-mono at-good">${setup.publishedBy==='Grok Purple'?'12W · 2BE · 4L':'5W · 2BE · 2L'}</span></div>
                 <div class="ex-fact"><span class="k">Bot Avg P&amp;L / Trade</span><span class="v at-mono at-good">${setup.publishedBy==='Grok Purple'?'+$46 (+0.31R)':'+$34 (+0.23R)'}</span></div>
-                <div class="ex-fact"><span class="k">Whole Team Avg</span><span class="v at-mono at-good">+$42 (need ≥ +$22 ✓)</span></div>
-                <div class="ex-fact"><span class="k">Worst Streak</span><span class="v at-mono">-$432 (≤ -$894 ✓)</span></div>
+                <div class="ex-fact"><span class="k">Whole Team Profit Factor</span><span class="v at-mono at-good">1.62 (need ≥ 1.35 ✓)</span></div>
+                <div class="ex-fact"><span class="k">Data / Ops Integrity</span><span class="v at-mono at-good">99.4% fresh · 0 err ✓</span></div>
               </div>
               <div style="display:grid;gap:3px;">
-                <div style="display:flex;justify-content:space-between;"><span class="at-muted">Promotion Gate Sample</span><strong class="at-mono">11/15d · 34/40 setups</strong></div>
+                <div style="display:flex;justify-content:space-between;"><span class="at-muted">All 8 §8.1 Promotion Gate Bars</span><strong class="at-mono">5 PASS · 2 IN PROG · 1 SIGN-OFF</strong></div>
                 <div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div>
               </div>
-              <span class="at-muted">Full plain-English trade scores (WIN / LOSS / BREAKEVEN / NO FILL) are directly below on this tab.</span>
+              <span class="at-muted">Full 8-row Promotion Gate &amp; plain-English trade scores are directly below on this tab.</span>
             </div>
           </div>
 
           <!-- Transport & Isolation Health (Gap #1, #7, #8) -->
           <div class="at-panel">
-            <div class="at-panel-head"><h3>Hub Transport &amp; Isolation</h3><span class="ex-badge good">Zero Public Ports</span></div>
+            <div class="at-panel-head"><h3>Hub Transport, Keys &amp; Quiet Hours</h3><span class="ex-badge good">Zero Public Ports</span></div>
             <div class="at-panel-body" style="display:grid;gap:5px;font-size:11.5px;">
-              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Grok Bot Ingress</span><span class="at-good">Outbound Pull (Default) · Ed25519</span></div>
-              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Hub Database (LD-3)</span><span class="at-mono">ardidtrade_team_hub</span></div>
-              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Stock / News Feed</span><span class="at-mono">Massive :4050 + Yellow</span></div>
-              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Options Feed (LD-8)</span><span class="at-mono">Local Theta :25504 ONLY (Display)</span></div>
+              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Grok Bot Ingress</span><span class="at-good">Outbound Pull · Ed25519</span></div>
+              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Bot Private Keys</span><span class="at-mono">~/.ardidtrade-hub-keys/</span></div>
+              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Hub DB (Insert-Only)</span><span class="at-mono">ardidtrade_team_hub</span></div>
+              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Options Feed (LD-8)</span><span class="at-mono">Theta :25504 ONLY (1 ct)</span></div>
               <div style="display:flex;justify-content:space-between;"><span class="at-muted">Deploy Freeze (LD-7)</span><span class="at-muted">Blocked 08:00–16:30 ET</span></div>
+              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Alerts / Quiet Hours</span><span class="at-muted">07:30–16:30 ET (crit always)</span></div>
             </div>
           </div>
         </aside>
@@ -1089,23 +1114,38 @@
         <div class="at-panel">
           <div class="at-panel-head">
             <div>
-              <h2>Ready to Turn On 1-Click Trading? (Phase 1 → Phase 2A Gate · §8.1)</h2>
-              <p class="sub">Trade button unlocks only when the Grok team clears all four live performance bars below and you sign off.</p>
+              <h2>Ready to Turn On 1-Click Trading? (All 8 §8.1 Promotion Gate Checks)</h2>
+              <p class="sub"><strong>SAMPLE DATA (synthetic wireframe numbers — not live results).</strong> Trade button unlocks only when all 8 live Phase 1 criteria pass and you sign off.</p>
             </div>
-            <span class="ex-badge warn">11 / 15 Days · 4 Days Left</span>
+            <span class="ex-badge warn">SAMPLE DATA · 5 PASS · 2 IN PROG · 1 SIGN-OFF</span>
           </div>
           <div class="at-panel-body ex-stack">
             <div class="at-four-col">
-              <div class="at-metric"><span class="lbl">Win / Breakeven / Loss</span><span class="big">17W · 4BE · 6L</span><span class="at-muted" style="font-size:11px;">27 filled of 34 setups · 78% avoided a loss</span></div>
-              <div class="at-metric"><span class="lbl">Simulated Profit (at $149/trade)</span><span class="big at-good">+$1,126</span><span class="at-good" style="font-size:11px;">Avg +$42/trade (+0.28R) · need ≥ +$22 ✓</span></div>
-              <div class="at-metric"><span class="lbl">Worst Losing Streak</span><span class="big at-good">-$432</span><span class="at-muted" style="font-size:11px;">2.9R drawdown · must stay ≤ -$894 (6R) ✓</span></div>
-              <div class="at-metric"><span class="lbl">Sample Required Before Live</span><span class="big">11/15d · 34/40</span><div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div></div>
+              <div class="at-metric"><span class="lbl">Sample Record (1R = $149)</span><span class="big">17W · 4BE · 6L</span><span class="at-muted" style="font-size:11px;">27 filled of 34 setups · 78% avoided a loss</span></div>
+              <div class="at-metric"><span class="lbl">Sample Sim Profit ($149/trade)</span><span class="big at-good">+$1,126</span><span class="at-good" style="font-size:11px;">Avg +$42/trade (+0.28R) · PF 1.62 ✓</span></div>
+              <div class="at-metric"><span class="lbl">Sample Worst Streak (DD)</span><span class="big at-good">-$432</span><span class="at-muted" style="font-size:11px;">2.9R drawdown · must stay ≤ -$894 (6R) ✓</span></div>
+              <div class="at-metric"><span class="lbl">Sample Days / Setups</span><span class="big">11/15d · 34/40</span><div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div></div>
+            </div>
+            <div class="at-table-wrap">
+              <table class="at-table">
+                <thead><tr><th>§8.1 Promotion Gate Criterion</th><th>Required Bar</th><th>Sample Value</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>1. Trading Sessions</strong></td><td class="at-mono">≥ 15 RTH sessions</td><td class="at-mono">11 / 15 sessions</td><td><span class="ex-badge warn">IN PROGRESS (4 left)</span></td></tr>
+                  <tr><td><strong>2. Scored &amp; Filled Setups</strong></td><td class="at-mono">≥ 40 total · ≥ 15 filled</td><td class="at-mono">34 total · 27 filled</td><td><span class="ex-badge warn">IN PROGRESS (6 left)</span></td></tr>
+                  <tr><td><strong>3. Causal Net Expectancy</strong></td><td class="at-mono">≥ +$22/trade (+0.15R)</td><td class="at-mono at-good">+$42/trade (+0.28R)</td><td><span class="ex-badge good">PASS</span></td></tr>
+                  <tr><td><strong>4. Profit Factor</strong></td><td class="at-mono">≥ 1.35</td><td class="at-mono at-good">1.62</td><td><span class="ex-badge good">PASS</span></td></tr>
+                  <tr><td><strong>5. Max Drawdown</strong></td><td class="at-mono">≤ -$894 (6.0R)</td><td class="at-mono at-good">-$432 (2.9R)</td><td><span class="ex-badge good">PASS</span></td></tr>
+                  <tr><td><strong>6. +1R Breakeven Reach Rate</strong></td><td class="at-mono">≥ 40% of filled</td><td class="at-mono at-good">52% reached +1R BE</td><td><span class="ex-badge good">PASS</span></td></tr>
+                  <tr><td><strong>7. Data &amp; Ops Integrity</strong></td><td class="at-mono">≥98% fresh · 100% TV · 0 err</td><td class="at-mono at-good">99.4% · 100% TV · 0 spoof · 0 bot err</td><td><span class="ex-badge good">PASS</span></td></tr>
+                  <tr><td><strong>8. Julian Written Sign-Off</strong></td><td class="at-mono">Explicit owner approval</td><td class="at-mono">Pending review</td><td><span class="ex-badge warn">REQUIRED</span></td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
         </div>
 
         <div class="at-panel">
-          <div class="at-panel-head"><h3>Did the Bots Make Money — And Did Skipping Help?</h3><span class="ex-badge accent">All Setups Scored · Zero Cherry-Picking</span></div>
+          <div class="at-panel-head"><h3>Did the Bots Make Money — And Did Skipping Help? (Sample Data)</h3><span class="ex-badge accent">SAMPLE DATA · Zero Cherry-Picking</span></div>
           <div class="at-table-wrap">
             <table class="at-table">
               <thead><tr><th>Group</th><th>Setups</th><th>Filled</th><th>Record (W / BE / L)</th><th>Avg P&amp;L per Trade ($149 risk)</th><th>Total Simulated P&amp;L</th><th>Takeaway</th></tr></thead>
@@ -1120,7 +1160,7 @@
         </div>
 
         <div class="at-panel">
-          <div class="at-panel-head"><h3>Individual Trade Scores (Dollars First · Real Live Prices)</h3><span class="ex-badge">Massive :4050 + Local ThetaData :25504</span></div>
+          <div class="at-panel-head"><h3>Individual Trade Scores · Sample Data (Dollars First · Real Live Prices)</h3><span class="ex-badge warn">SAMPLE DATA · Massive :4050 + Theta :25504</span></div>
           <div class="at-table-wrap">
             <table class="at-table">
               <thead><tr><th>Date</th><th>Trade</th><th>Your Action</th><th>Grade</th><th>Score ($ at $149 risk)</th><th>What Happened</th></tr></thead>
@@ -1259,7 +1299,7 @@
       <div class="at-panel"><div class="at-panel-head">
         <div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <h3>Team Hub · Live Intelligence &amp; Scorecard (v1.2)</h3>
+            <h3>Team Hub · Live Intelligence &amp; Scorecard (v1.3)</h3>
             <span class="ex-badge bad">Bearish Drift · SPY -0.62%</span>
             <span class="ex-badge accent">Scorecard: 17W·4BE·6L · Avg +$42/trade (11/15d)</span>
             <span class="ex-badge ${state.rolloutPhase==='P1_SHADOW'?'warn':'good'}">${state.rolloutPhase==='P1_SHADOW'?'Phase 1 · Trade OFF':'Phase 2A · Trade Ready'}</span>
@@ -1281,8 +1321,8 @@
       mainHtml = `
         <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
           <div>
-            <h1 style="font-size:22px;font-weight:600;letter-spacing:-0.3px;">Team Hub · Real-Time Intelligence, Scorecard &amp; 2-Step Trade (v1.2)</h1>
-            <p class="at-muted">Grok Bots via outbound pull / zero-port ingress · Massive + local ThetaData :25504 (display-only) · $149 max loss · $3k/$6k notional cap · 15:15 ET Flatten</p>
+            <h1 style="font-size:22px;font-weight:600;letter-spacing:-0.3px;">Team Hub · Real-Time Intelligence, Scorecard &amp; 2-Step Trade (v1.3)</h1>
+            <p class="at-muted">Opens in Phase 1 (Trade OFF) · Outbound Pull · Massive + local ThetaData :25504 (1 ct display-only) · $149 max loss · $3k/$6k notional · App-managed stops &amp; 15:15 ET Flatten</p>
           </div>
           <div style="display:flex;gap:7px;flex-wrap:wrap;">
             <button type="button" class="at-btn ${state.rolloutPhase==='P1_SHADOW'?'at-btn-primary':''}" data-action="phase" data-val="P1_SHADOW">Phase 1 · Shadow (Trade OFF)</button>
@@ -1312,14 +1352,14 @@
             <button type="button" class="at-nav-btn" data-action="nav" data-val="hub" aria-current="${state.page==='hub'?'page':'false'}"><span>Team Hub</span><span class="at-nav-pill">${activeCount}</span></button>
             <button type="button" class="at-nav-btn" data-action="nav" data-val="personal" aria-current="${state.page==='personal'?'page':'false'}"><span>Personal Order</span></button>
             <button type="button" class="at-nav-btn" data-action="nav" data-val="activity" aria-current="${state.page==='activity'?'page':'false'}"><span>Activity &amp; Positions</span><span class="ex-badge">${state.orders.length}</span></button>
-            <div class="at-nav-label">Spec v1.2 Wireframe</div>
-            <div style="padding:4px 8px;font-size:11px;color:var(--at-muted);line-height:1.45;">Synthetic preview for <strong>Team Hub Spec v1.2</strong>. Zero live broker mutations.</div>
+            <div class="at-nav-label">Spec v1.3 Wireframe</div>
+            <div style="padding:4px 8px;font-size:11px;color:var(--at-muted);line-height:1.45;">Synthetic preview for <strong>Team Hub Spec v1.3</strong>. Opens in Phase 1 (Trade OFF). Zero live broker mutations.</div>
           </nav>
           <div class="at-sidebar-bottom">
             <strong style="color:var(--at-text);">Shared Webull Account</strong>
             <div><span class="at-dot good"></span>Webull LIVE •••• AUO8</div>
             <div><span class="at-dot ${state.simulateHubDown?'':'pulse'}" style="${state.simulateHubDown?'background:var(--at-red)':''}"></span>team-hub :4060 (${state.simulateHubDown?'DOWN · 503':'Isolated DB'})</div>
-            <div><span class="at-dot good"></span>Theta :25504 (Display Only)</div>
+            <div><span class="at-dot good"></span>Theta :25504 (1 ct Display)</div>
             <div><span class="at-dot good"></span>Signer :4181 (Personal Only)</div>
           </div>
         </aside>
@@ -1327,7 +1367,7 @@
           <header class="at-topbar">
             <div class="at-top-left">
               <strong style="font-size:13px;">ArdidTrade</strong><span class="at-muted">/</span>
-              <span class="at-muted">${state.page==='hub'?'Manual Trading · Team Hub (v1.2)':state.page==='personal'?'Manual Trading · Personal Order':state.page==='activity'?'Manual Trading · Activity':'Dashboard'}</span>
+              <span class="at-muted">${state.page==='hub'?'Manual Trading · Team Hub (v1.3)':state.page==='personal'?'Manual Trading · Personal Order':state.page==='activity'?'Manual Trading · Activity':'Dashboard'}</span>
               <span class="ex-badge warn">Synthetic Wireframe · 10:42 ET</span>
             </div>
             <div class="at-top-right">
@@ -1363,9 +1403,29 @@
     else if (act === 'tf') { state.chartTf = btn.dataset.val; render(); }
     else if (act === 'size-mode') { state.sizeMode = btn.dataset.val; state.inlineConfirmFor = null; render(); }
     else if (act === 'news-filter') { state.newsFilter = btn.dataset.val; render(); }
-    else if (act === 'open-confirm') { state.inlineDismissFor = null; state.inlineConfirmFor = btn.dataset.id; render(); }
-    else if (act === 'open-dismiss') { state.inlineConfirmFor = null; state.inlineDismissFor = btn.dataset.id; render(); }
-    else if (act === 'cancel-inline') { state.inlineConfirmFor = null; state.inlineDismissFor = null; state.cancelConfirmFor = null; render(); }
+    else if (act === 'open-confirm') {
+      const s = state.setups.find(x => x.id === btn.dataset.id);
+      state.inlineDismissFor = null;
+      state.inlineConfirmFor = btn.dataset.id;
+      if (s) {
+        state.frozenSnap = {
+          capturedAt: '10:42:' + String(14 + (state.tickSec % 45)).padStart(2, '0') + ' ET',
+          bid: s.live.bid, ask: s.live.ask, last: s.live.last,
+          spreadBps: s.live.spreadBps, driftBps: s.live.driftBps
+        };
+      }
+      render();
+    }
+    else if (act === 'refresh-latest') {
+      const s = state.setups.find(x => x.id === btn.dataset.id);
+      if (s) { s.revision += 1; s.updatedAt = '10:42:22 ET (Refreshed)'; }
+      state.simulateSuperseded = false;
+      state.inlineConfirmFor = null;
+      state.frozenSnap = null;
+      showToast(`Refreshed ${s ? s.symbol : 'setup'} to latest revision r${s ? s.revision : ''} from Hub :4060.`);
+    }
+    else if (act === 'open-dismiss') { state.inlineConfirmFor = null; state.frozenSnap = null; state.inlineDismissFor = btn.dataset.id; render(); }
+    else if (act === 'cancel-inline') { state.inlineConfirmFor = null; state.frozenSnap = null; state.inlineDismissFor = null; state.cancelConfirmFor = null; render(); }
     else if (act === 'confirm-live') {
       const s = state.setups.find(x => x.id === btn.dataset.id);
       if (!s || s.state !== 'ACTIVE') return;
@@ -1471,6 +1531,12 @@
     } else if (e.target.dataset.action === 'toggle-hub-down') {
       state.simulateHubDown = e.target.checked;
       state.inlineConfirmFor = null;
+      state.frozenSnap = null;
+      render();
+    } else if (e.target.dataset.action === 'toggle-superseded') {
+      state.simulateSuperseded = e.target.checked;
+      state.inlineConfirmFor = null;
+      state.frozenSnap = null;
       render();
     }
   });
@@ -1489,6 +1555,13 @@
   });
 
   render();
+  setInterval(() => {
+    state.tickSec += 1;
+    document.querySelectorAll('[data-cd]').forEach(el => {
+      const s = state.setups.find(x => x.id === el.dataset.cd);
+      if (s) el.textContent = formatCountdown(s);
+    });
+  }, 1000);
 })();
 </script>
 </body>
