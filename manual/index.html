@@ -2551,32 +2551,33 @@ html&gt;body{padding:0}&lt;/style&gt;
 #ardidtrade-wireframes .hub-pill strong{font-weight:600}
 #ardidtrade-wireframes .hub-pill.short{border-color:color-mix(in srgb,var(--at-red) 35%,var(--at-line))}
 #ardidtrade-wireframes .hub-pill.long{border-color:color-mix(in srgb,var(--at-green) 35%,var(--at-line))}
-#ardidtrade-wireframes .hub-pill.blocked{opacity:.78}
-#ardidtrade-wireframes .hub-topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--at-line);border-radius:var(--at-radius);background:var(--at-panel);margin-bottom:12px}
-#ardidtrade-wireframes .hub-limits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
-#ardidtrade-wireframes .hub-limit-card{border:1px solid var(--at-line);border-radius:var(--at-radius);background:var(--at-panel);padding:9px 11px;display:grid;gap:3px}
+#ardidtrade-wireframes .hub-pill.blocked{opacity:.82}
+#ardidtrade-wireframes .hub-topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--at-line);border-radius:var(--at-radius);background:var(--at-panel);margin-bottom:10px}
+#ardidtrade-wireframes .hub-simbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border:1px dashed var(--at-line);border-radius:var(--at-radius);background:var(--at-soft);margin-bottom:12px;font-size:11.5px}
+#ardidtrade-wireframes .hub-limits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#ardidtrade-wireframes .hub-limit-card{border:1px solid var(--at-line);border-radius:var(--at-radius);background:var(--at-panel);padding:9px 10px;display:grid;gap:3px}
 #ardidtrade-wireframes .hub-limit-card.fail{border-color:var(--at-red);background:var(--at-red-soft)}
-#ardidtrade-wireframes .hub-limit-k{font-size:11px;color:var(--at-muted)}
-#ardidtrade-wireframes .hub-limit-v{font-size:14px;font-weight:600;font-family:var(--at-mono)}
+#ardidtrade-wireframes .hub-limit-k{font-size:10.5px;color:var(--at-muted)}
+#ardidtrade-wireframes .hub-limit-v{font-size:13.5px;font-weight:600;font-family:var(--at-mono)}
 #ardidtrade-wireframes .hub-subtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;border-bottom:1px solid var(--at-line);padding-bottom:8px}
 #ardidtrade-wireframes .hub-subtabs button{border:1px solid var(--at-line);background:var(--at-panel);color:var(--at-text);border-radius:6px;padding:6px 11px;font-size:12px;font-weight:500}
 #ardidtrade-wireframes .hub-subtabs button[aria-current=&quot;page&quot;]{border-color:var(--at-accent);background:var(--at-accent-soft);color:var(--at-accent);font-weight:600}
 #ardidtrade-wireframes .hub-queue-row{cursor:pointer}
 #ardidtrade-wireframes .hub-queue-row.is-selected{background:var(--at-accent-soft)}
+#ardidtrade-wireframes .hub-queue-row.is-dim{opacity:.72}
 #ardidtrade-wireframes .hub-ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 #ardidtrade-wireframes .hub-step{border:1px solid var(--at-line);border-radius:6px;padding:8px 9px;background:var(--at-soft);display:grid;gap:3px}
-#ardidtrade-wireframes .hub-step strong{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--at-muted)}
+#ardidtrade-wireframes .hub-step strong{font-size:10.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--at-muted)}
 #ardidtrade-wireframes .hub-step span{font-family:var(--at-mono);font-size:12px;font-weight:600}
 #ardidtrade-wireframes .hub-step small{font-size:11px;color:var(--at-muted)}
 #ardidtrade-wireframes .hub-confirm-box{border:1px solid var(--at-amber);background:var(--at-amber-soft);border-radius:var(--at-radius);padding:10px 12px;display:grid;gap:8px}
-#ardidtrade-wireframes .hub-confirm-box.danger{border-color:var(--at-red);background:var(--at-red-soft)}
 #ardidtrade-wireframes .hub-progress{height:8px;border-radius:99px;background:var(--at-soft);overflow:hidden;border:1px solid var(--at-line)}
 #ardidtrade-wireframes .hub-progress&gt;span{display:block;height:100%;background:var(--at-accent)}
 #ardidtrade-wireframes .hub-feed-item{border-top:1px solid var(--at-line);padding:10px 0;display:grid;gap:4px}
 #ardidtrade-wireframes .hub-feed-item:first-child{border-top:0;padding-top:0}
 #ardidtrade-wireframes .hub-btn-row{display:flex;flex-wrap:wrap;gap:6px}
 #ardidtrade-wireframes .hub-btn-row button{width:auto!important;flex:1 1 auto;padding:5px 8px;font-size:11px}
-@media (max-width:960px){
+@media (max-width:1050px){
   #ardidtrade-wireframes .hub-limits{grid-template-columns:repeat(2,minmax(0,1fr))}
   #ardidtrade-wireframes .hub-ladder{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -3176,7 +3177,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   function extensionHeader(s,original) {
     if(![&#x27;manual&#x27;,&#x27;quant&#x27;].includes(s.page)||s.entryOpen)return original;
     const {m,q}=ex(s),manual=s.page===&#x27;manual&#x27;,bound=manual?Boolean(m.account||q.portfolio===&#x27;mq-primary&#x27;):m.account===&#x27;main&#x27;;
-    return `&lt;header class=&quot;at-topbar&quot;&gt;&lt;div class=&quot;at-top-summary&quot;&gt;&lt;div class=&quot;at-context&quot;&gt;&lt;strong&gt;Workspace&lt;/strong&gt;&lt;span&gt;/&lt;/span&gt;&lt;span&gt;${manual?&#x27;Manual Trading&#x27;:q.workspace?&#x27;US research workspace&#x27;:&#x27;Quant&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;at-top-actions&quot;&gt;${exBadge(manual?&#x27;Source-scoped execution&#x27;:&#x27;Research only&#x27;,manual?&#x27;accent&#x27;:&#x27;&#x27;)}${exBadge(&#x27;Shared Webull account&#x27;)}${manual&amp;&amp;q.portfolio===&#x27;mq-primary&#x27;?exButton(&#x27;Freeze Quant entries&#x27;,&#x27;q-freeze&#x27;,&#x27;&#x27;,false,q.control):&#x27;&#x27;}&lt;/div&gt;&lt;div class=&quot;at-top-equity&quot; aria-label=&quot;Shared account equity&quot;&gt;&lt;span&gt;Account equity&lt;/span&gt;&lt;strong class=&quot;at-mono&quot; style=&quot;${bound?&#x27;&#x27;:&#x27;font-size:20px&#x27;}&quot;&gt;${bound?&#x27;$40,250.00&#x27;:manual?&#x27;Not selected&#x27;:&#x27;Unavailable&#x27;}&lt;/strong&gt;&lt;span&gt;${bound?&#x27;Webull · •••• 4821 · sample 10:42 ET&#x27;:manual?&#x27;No account capacity or execution authority implied&#x27;:&#x27;Shared Webull account · equity unavailable&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;/header&gt;`;
+    return `&lt;header class=&quot;at-topbar&quot;&gt;&lt;div class=&quot;at-top-summary&quot;&gt;&lt;div class=&quot;at-context&quot;&gt;&lt;strong&gt;Workspace&lt;/strong&gt;&lt;span&gt;/&lt;/span&gt;&lt;span&gt;${manual?&#x27;Manual Trading&#x27;:q.workspace?&#x27;US research workspace&#x27;:&#x27;Quant&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;at-top-actions&quot;&gt;${exBadge(manual?&#x27;Source-scoped execution&#x27;:&#x27;Research only&#x27;,manual?&#x27;accent&#x27;:&#x27;&#x27;)}${exBadge(&#x27;Shared Webull account&#x27;)}${manual&amp;&amp;q.portfolio===&#x27;mq-primary&#x27;?exButton(&#x27;Freeze Quant entries&#x27;,&#x27;q-freeze&#x27;,&#x27;&#x27;,false,q.control):&#x27;&#x27;}&lt;/div&gt;&lt;div class=&quot;at-top-equity&quot; aria-label=&quot;Shared account equity&quot;&gt;&lt;span&gt;Account equity&lt;/span&gt;&lt;strong class=&quot;at-mono&quot; style=&quot;${bound?&#x27;&#x27;:&#x27;font-size:20px&#x27;}&quot;&gt;${bound?&#x27;$40,250.00&#x27;:manual?&#x27;Not selected&#x27;:&#x27;Unavailable&#x27;}&lt;/strong&gt;&lt;span&gt;${bound?(manual&amp;&amp;m.tab===&#x27;team&#x27;?&#x27;Webull · •••• AUO8 · sample 10:42 ET&#x27;:&#x27;Webull · •••• 4821 · sample 10:42 ET&#x27;):manual?&#x27;No account capacity or execution authority implied&#x27;:&#x27;Shared Webull account · equity unavailable&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;/header&gt;`;
   }
   function extensionCurrentRoute(s) {
     const e=ex(s),m=e.m,q=e.q;
@@ -3285,7 +3286,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     host.insertAdjacentHTML(&#x27;afterbegin&#x27;,&#x27;&lt;a href=&quot;#ex-main-content&quot; class=&quot;ex-skip&quot;&gt;Skip to content&lt;/a&gt;&#x27;);
     if([&#x27;manual&#x27;,&#x27;quant&#x27;].includes(s.page)&amp;&amp;!s.entryOpen){
       const preview=host.querySelector(&#x27;.at-preview&#x27;);
-      preview.innerHTML=`&lt;span&gt;&lt;strong&gt;Calm workspace&lt;/strong&gt; · ${EXTENSION_KIND===&#x27;manual&#x27;?&#x27;Personal Manual + Team Hub&#x27;:&#x27;Full Quant Workspace&#x27;}&lt;/span&gt;&lt;span&gt;Interactive wireframe · synthetic examples · no broker connection&lt;/span&gt;${extensionScenarioControl(s)}`;
+      preview.innerHTML=`&lt;span&gt;&lt;strong&gt;Calm workspace&lt;/strong&gt; · ${EXTENSION_KIND===&#x27;manual&#x27;?&#x27;Personal Manual + Team Hub (v1.2)&#x27;:&#x27;Full Quant Workspace&#x27;}&lt;/span&gt;&lt;span&gt;Interactive wireframe · synthetic examples · no broker connection&lt;/span&gt;${extensionScenarioControl(s)}`;
       const foot=host.querySelector(&#x27;.at-footer&#x27;);foot.innerHTML=&#x27;&lt;span&gt;Illustrative session · 2026-11-09 · ET&lt;/span&gt;&lt;span&gt;Design simulation · No live capability implied&lt;/span&gt;&#x27;;
       const sidebar=host.querySelector(&#x27;.at-sidebar-bottom&#x27;);sidebar.innerHTML=&#x27;&lt;strong&gt;ArdidTrade design preview&lt;/strong&gt;&lt;span&gt;Shared application · explicit owner scope&lt;/span&gt;&lt;span&gt;No application or broker connection&lt;/span&gt;&#x27;;
     }
@@ -3334,7 +3335,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   function manualActionLabel(m) {return m.asset===&#x27;options&#x27;?m.optionAction:({&#x27;buy-open&#x27;:&#x27;Buy · Open long&#x27;,&#x27;sell-close&#x27;:&#x27;Sell · Close owned long&#x27;,&#x27;short-open&#x27;:&#x27;Sell short · Open short&#x27;,&#x27;buy-close&#x27;:&#x27;Buy · Cover owned short&#x27;}[m.action]||m.action);}
   function manualScope(m) {
     const bound=m.account===&#x27;main&#x27;&amp;&amp;m.scenario!==&#x27;unbound&#x27;;
-    return `&lt;div class=&quot;ex-scope&quot;&gt;&lt;div&gt;&lt;span class=&quot;ex-small&quot;&gt;Execution owner&lt;/span&gt;&lt;strong&gt;Operator (no bot)&lt;/strong&gt;&lt;span class=&quot;ex-small&quot;&gt;Separate Manual book · OPERATOR_MANUAL&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;ex-small&quot;&gt;Account&lt;/span&gt;&lt;strong&gt;${bound?&#x27;ArdidTrade main · •••• 4821&#x27;:&#x27;Authorized account unavailable&#x27;}&lt;/strong&gt;&lt;span class=&quot;ex-small&quot;&gt;${bound?&#x27;Only authorized account · selected automatically&#x27;:&#x27;Account access must be verified before order review&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ex-scope-end&quot;&gt;${exBadge(bound?&#x27;Verified account · example&#x27;:&#x27;Account verification unavailable&#x27;,bound?&#x27;accent&#x27;:&#x27;warn&#x27;)}&lt;span class=&quot;ex-small&quot;&gt;Synthetic binding · no broker connection or grant&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;`;
+    return `&lt;div class=&quot;ex-scope&quot;&gt;&lt;div&gt;&lt;span class=&quot;ex-small&quot;&gt;Execution owner&lt;/span&gt;&lt;strong&gt;Operator (no bot)&lt;/strong&gt;&lt;span class=&quot;ex-small&quot;&gt;Separate Manual book · OPERATOR_MANUAL&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span class=&quot;ex-small&quot;&gt;Account&lt;/span&gt;&lt;strong&gt;${bound?(m.tab===&#x27;team&#x27;?&#x27;Webull LIVE · •••• AUO8&#x27;:&#x27;ArdidTrade main · •••• 4821&#x27;):&#x27;Authorized account unavailable&#x27;}&lt;/strong&gt;&lt;span class=&quot;ex-small&quot;&gt;${bound?&#x27;Only authorized account · selected automatically&#x27;:&#x27;Account access must be verified before order review&#x27;}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ex-scope-end&quot;&gt;${exBadge(bound?&#x27;Verified account · example&#x27;:&#x27;Account verification unavailable&#x27;,bound?&#x27;accent&#x27;:&#x27;warn&#x27;)}&lt;span class=&quot;ex-small&quot;&gt;Synthetic binding · no broker connection or grant&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;`;
   }
   function manualNav(m) {
     return `&lt;nav class=&quot;ex-subnav&quot; aria-label=&quot;Manual Trading sections&quot;&gt;${[[&#x27;personal&#x27;,&#x27;Personal order&#x27;],[&#x27;team&#x27;,&#x27;Team Hub&#x27;],...(EXTENSION_KIND===&#x27;quant&#x27;?[[&#x27;quant&#x27;,&#x27;Quant trade&#x27;]]:[]),[&#x27;activity&#x27;,&#x27;Activity &amp; positions&#x27;],[&#x27;policies&#x27;,&#x27;Policies&#x27;],[&#x27;readiness&#x27;,&#x27;Readiness &amp; incidents&#x27;]].map(([key,label])=&gt;`&lt;button type=&quot;button&quot; class=&quot;cursor-interaction&quot; data-ex-action=&quot;m-tab&quot; data-ex-value=&quot;${key}&quot;${m.tab===key?&#x27; aria-current=&quot;page&quot;&#x27;:&#x27;&#x27;}&gt;${label}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/nav&gt;`;
@@ -3495,90 +3496,113 @@ html&gt;body{padding:0}&lt;/style&gt;
 
   const teamHubSetups = [
     {
-      id:&#x27;SETUP-NVDA-SHORT-01&#x27;, symbol:&#x27;NVDA&#x27;, asset:&#x27;stocks&#x27;, direction:&#x27;SHORT&#x27;, orderKind:&#x27;PLAIN_LIMIT&#x27;,
-      status:&#x27;ACTIVE&#x27;, author:&#x27;Grok Teal&#x27;, briefSource:&#x27;TradingView-confirmed · Massive NBBO&#x27;,
-      thesis:&#x27;Failed reclaim of VWAP ($137.42) after morning semis distribution; lower highs on 1m/5m with rising ask liquidity at $137.00.&#x27;,
-      entryLimit:136.85, refSpot:136.88, stopPrice:138.30, qty:150, notional:20527.50, maxLossUsd:217.50,
-      bePrice:135.40, trailRule:&#x27;1R dynamic trail ($1.45) after +1R&#x27;, timeStop:&#x27;120 min (12:42 ET)&#x27;, eodFlatten:&#x27;15:15 ET mandatory&#x27;,
-      validUntil:&#x27;10:45:00 ET&#x27;, spreadBps:2.2, vwap:&#x27;$137.42&#x27;, atr14:&#x27;$3.18&#x27;, relVol:&#x27;1.84×&#x27;,
-      shortability:&#x27;ETB · SSR PASS · Shortable&#x27;, dataSource:&#x27;Massive NBBO + TradingView brief&#x27;,
+      id:&#x27;SETUP-NVDA-SHORT-01&#x27;, symbol:&#x27;NVDA&#x27;, asset:&#x27;stocks&#x27;, direction:&#x27;SHORT&#x27;, orderKind:&#x27;PULLBACK_OR_AT_MARKET_LIMIT&#x27;,
+      status:&#x27;ACTIVE&#x27;, author:&#x27;Grok Purple&#x27;, collaborators:&#x27;Grok Yellow · Grok Orange&#x27;, briefSource:&#x27;NASDAQ:NVDA · TV Verified 10:38 ET · Massive :4050&#x27;,
+      thesis:&#x27;Semis leading downside after hot 08:30 ET Core PPI (+3.4% vs +3.2%). NVDA broke below OR15 low ($134.80) and rejected VWAP ($135.42) twice. Valid plain-LIMIT pullback short at $134.50.&#x27;,
+      entryLimit:134.50, refSpot:134.54, stopPrice:136.00, rUnit:1.50, qty:14, notional:1883.00, maxLossUsd:22.25,
+      bePrice:133.00, trailRule:&#x27;1.0R ($1.50) monotonic trail after +1R&#x27;, timeStop:&#x27;60 min (if &lt; +0.5R)&#x27;, eodFlatten:&#x27;15:15 ET mandatory&#x27;,
+      validUntil:&#x27;11:30:00 ET&#x27;, spreadBps:1.5, vwap:&#x27;$135.42 (-0.64%)&#x27;, atr14:&#x27;$2.84 (2.11%)&#x27;, relVol:&#x27;1.82×&#x27;,
+      shortability:&#x27;ETB · SSR PASS · Shortable&#x27;, dataSource:&#x27;Massive :4050 + TV brief&#x27;,
       blockedReason:&#x27;&#x27;, blockerCode:&#x27;&#x27;,
-      indicators:[[&#x27;VWAP&#x27;,&#x27;$137.42 (-0.42%)&#x27;],[&#x27;RSI(14) 5m&#x27;,&#x27;38.4 · weakening&#x27;],[&#x27;NBBO&#x27;,&#x27;$136.86 × $136.89 (2.2 bps)&#x27;],[&#x27;Rel Vol&#x27;,&#x27;1.84× · Ask-heavy&#x27;],[&#x27;Borrow / SSR&#x27;,&#x27;ETB · SSR PASS (LD-1 OK)&#x27;]]
+      indicators:[[&#x27;VWAP&#x27;,&#x27;$135.42 (-0.64%)&#x27;],[&#x27;RSI(14) · RVOL&#x27;,&#x27;37.4 · 1.82×&#x27;],[&#x27;NBBO (Massive :4050)&#x27;,&#x27;$134.54 × $134.56 (1.5 bps)&#x27;],[&#x27;Notional / Max Loss&#x27;,&#x27;$1,883.00 (&lt; $3k cap) · -$22.25 (&lt; $149 cap)&#x27;],[&#x27;Borrow / SSR (LD-1)&#x27;,&#x27;ETB · SSR PASS · Bots 1–5 flat NVDA&#x27;]]
     },
     {
-      id:&#x27;SETUP-META-LONG-02&#x27;, symbol:&#x27;META&#x27;, asset:&#x27;stocks&#x27;, direction:&#x27;LONG&#x27;, orderKind:&#x27;PLAIN_LIMIT&#x27;,
-      status:&#x27;ACTIVE&#x27;, author:&#x27;Grok Blue&#x27;, briefSource:&#x27;TradingView-confirmed · Massive NBBO&#x27;,
-      thesis:&#x27;Relative strength leader holding opening range high while QQQ pulls back; clean retest of $612.40 breakout shelf.&#x27;,
-      entryLimit:612.40, refSpot:612.46, stopPrice:605.90, qty:30, notional:18372.00, maxLossUsd:195.00,
-      bePrice:618.90, trailRule:&#x27;1R dynamic trail ($6.50) after +1R&#x27;, timeStop:&#x27;90 min (12:12 ET)&#x27;, eodFlatten:&#x27;15:15 ET mandatory&#x27;,
-      validUntil:&#x27;10:50:00 ET&#x27;, spreadBps:1.5, vwap:&#x27;$610.85&#x27;, atr14:&#x27;$9.40&#x27;, relVol:&#x27;1.52×&#x27;,
-      shortability:&#x27;N/A (Long)&#x27;, dataSource:&#x27;Massive NBBO + TradingView brief&#x27;,
-      blockedReason:&#x27;&#x27;, blockerCode:&#x27;&#x27;,
-      indicators:[[&#x27;VWAP&#x27;,&#x27;$610.85 (+0.25%)&#x27;],[&#x27;RSI(14) 5m&#x27;,&#x27;63.1 · trending&#x27;],[&#x27;NBBO&#x27;,&#x27;$612.41 × $612.50 (1.5 bps)&#x27;],[&#x27;Rel Vol&#x27;,&#x27;1.52× · Bid-supported&#x27;],[&#x27;Bot Conflicts&#x27;,&#x27;0 active bots on META&#x27;]]
-    },
-    {
-      id:&#x27;SETUP-QQQ-CALL-03&#x27;, symbol:&#x27;QQQ 0DTE 518C&#x27;, rawSymbol:&#x27;QQQ&#x27;, asset:&#x27;options&#x27;, direction:&#x27;LONG&#x27;, orderKind:&#x27;PLAIN_LIMIT&#x27;,
-      status:&#x27;ACTIVE&#x27;, author:&#x27;Grok Coral&#x27;, briefSource:&#x27;Local ThetaData 127.0.0.1:25504 Only · TV-confirmed spot&#x27;,
-      thesis:&#x27;Tactical bounce call off $517.20 gamma support; single-leg long call sized strictly under $250 max loss cap.&#x27;,
-      entryLimit:2.15, refSpot:2.15, stopPrice:1.50, qty:3, notional:645.00, maxLossUsd:195.00,
-      bePrice:2.80, trailRule:&#x27;1R dynamic trail ($0.65) after +1R&#x27;, timeStop:&#x27;45 min (11:27 ET)&#x27;, eodFlatten:&#x27;15:15 ET mandatory&#x27;,
-      validUntil:&#x27;10:35:00 ET&#x27;, spreadBps:9.3, vwap:&#x27;$517.80 (spot)&#x27;, atr14:&#x27;IV 19.4% · Δ 0.44&#x27;, relVol:&#x27;2.10×&#x27;,
-      shortability:&#x27;Defined-risk Long Call&#x27;, dataSource:&#x27;Local ThetaData (127.0.0.1:25504) ONLY&#x27;,
-      blockedReason:&#x27;&#x27;, blockerCode:&#x27;&#x27;,
-      indicators:[[&#x27;Contract&#x27;,&#x27;QQQ 2026-12-14 518 Call ×100&#x27;],[&#x27;Option Feed&#x27;,&#x27;Local ThetaData 127.0.0.1:25504 ONLY&#x27;],[&#x27;Bid / Ask&#x27;,&#x27;$2.14 × $2.16 (9.3 bps)&#x27;],[&#x27;Greeks&#x27;,&#x27;Δ 0.44 · Θ -0.18 · IV 19.4%&#x27;],[&#x27;Max Risk&#x27;,&#x27;3 contracts · $195 stop ($645 debit)&#x27;]]
-    },
-    {
-      id:&#x27;SETUP-AMD-BREAKDOWN-04&#x27;, symbol:&#x27;AMD&#x27;, asset:&#x27;stocks&#x27;, direction:&#x27;SHORT&#x27;, orderKind:&#x27;BREAKDOWN_TRIGGER&#x27;,
-      status:&#x27;BLOCKED_PHASE2B&#x27;, author:&#x27;Grok Teal&#x27;, briefSource:&#x27;TradingView-confirmed · Massive NBBO&#x27;,
-      thesis:&#x27;Short ONLY if $128.50 intraday support breaks. Spot is currently $129.40 (+70 bps above trigger) — a plain SELL LIMIT at $128.50 would fill immediately!&#x27;,
-      entryLimit:128.50, refSpot:129.40, stopPrice:130.10, qty:125, notional:16062.50, maxLossUsd:200.00,
-      bePrice:126.90, trailRule:&#x27;1R dynamic trail ($1.60) after +1R&#x27;, timeStop:&#x27;90 min&#x27;, eodFlatten:&#x27;15:15 ET mandatory&#x27;,
-      validUntil:&#x27;11:00:00 ET&#x27;, spreadBps:2.8, vwap:&#x27;$129.85&#x27;, atr14:&#x27;$3.40&#x27;, relVol:&#x27;1.41×&#x27;,
-      shortability:&#x27;ETB · SSR PASS&#x27;, dataSource:&#x27;Massive NBBO + TradingView brief&#x27;,
-      blockedReason:&#x27;PREMATURE_FILL_GUARD (LD-5): Uncrossed BREAKDOWN_TRIGGER ($128.50 &lt; spot $129.40) cannot route as plain SELL LIMIT in Phase 2A. Deferred to Phase 2B conditional triggers.&#x27;,
+      id:&#x27;SETUP-AMD-BREAKDOWN-02&#x27;, symbol:&#x27;AMD&#x27;, asset:&#x27;stocks&#x27;, direction:&#x27;SHORT&#x27;, orderKind:&#x27;BREAKDOWN_TRIGGER&#x27;,
+      status:&#x27;BLOCKED_PHASE2B&#x27;, author:&#x27;Grok Purple&#x27;, collaborators:&#x27;Grok Yellow&#x27;, briefSource:&#x27;NASDAQ:AMD · TV Verified 10:35 ET · Massive :4050&#x27;,
+      thesis:&#x27;Short ONLY if $131.00 support breaks. Live bid is $131.64 (+56.5 bps above $130.90 limit) — sending plain SELL LIMIT $130.90 now would fill immediately!&#x27;,
+      entryLimit:130.90, refSpot:131.64, stopPrice:132.40, rUnit:1.50, qty:15, notional:1963.50, maxLossUsd:23.75,
+      bePrice:129.40, trailRule:&#x27;1.0R ($1.50) monotonic trail after +1R&#x27;, timeStop:&#x27;45 min (if &lt; +0.5R)&#x27;, eodFlatten:&#x27;15:15 ET mandatory&#x27;,
+      validUntil:&#x27;11:45:00 ET&#x27;, spreadBps:1.5, vwap:&#x27;$132.45 (-0.60%)&#x27;, atr14:&#x27;$3.15 (2.39%)&#x27;, relVol:&#x27;1.64×&#x27;,
+      shortability:&#x27;ETB · SSR PASS&#x27;, dataSource:&#x27;Massive :4050 + TV brief&#x27;,
+      blockedReason:&#x27;PREMATURE_FILL_GUARD (409 · LD-5): Live bid ($131.64) is ABOVE breakdown trigger ($131.00). Plain SELL LIMIT would fill immediately; deferred to Phase 2B conditional triggers.&#x27;,
       blockerCode:&#x27;BREAKDOWN_GUARD&#x27;,
-      indicators:[[&#x27;Current Spot&#x27;,&#x27;$129.40 (+0.70% ABOVE trigger)&#x27;],[&#x27;Trigger Level&#x27;,&#x27;Break below $128.50&#x27;],[&#x27;Guard Reason&#x27;,&#x27;Plain SELL LIMIT would fill immediately&#x27;],[&#x27;Target Phase&#x27;,&#x27;Phase 2B conditional stop-limit&#x27;],[&#x27;Action&#x27;,&#x27;Observe / Scorecard only in Phase 2A&#x27;]]
+      indicators:[[&#x27;Current Live Bid&#x27;,&#x27;$131.64 (ABOVE $131.00 trigger)&#x27;],[&#x27;Guard Code&#x27;,&#x27;409 ENTRY_TRIGGER_NOT_MET_PLAIN_LIMIT&#x27;],[&#x27;Notional / Max Loss&#x27;,&#x27;$1,963.50 · -$23.75 (&lt; $149 cap)&#x27;],[&#x27;Target Phase&#x27;,&#x27;Phase 2B conditional trigger&#x27;],[&#x27;Scorecard&#x27;,&#x27;Tracked causally in Scorecard&#x27;]]
     },
     {
-      id:&#x27;SETUP-SMCI-HTB-05&#x27;, symbol:&#x27;SMCI&#x27;, asset:&#x27;stocks&#x27;, direction:&#x27;SHORT&#x27;, orderKind:&#x27;PLAIN_LIMIT&#x27;,
-      status:&#x27;BLOCKED_HTB&#x27;, author:&#x27;Grok Teal&#x27;, briefSource:&#x27;TradingView-confirmed · Massive NBBO&#x27;,
-      thesis:&#x27;Exhaustion fade off morning parabolic spike, but broker shortability feed marks SMCI Hard-to-Borrow (HTB).&#x27;,
-      entryLimit:44.80, refSpot:44.82, stopPrice:46.10, qty:150, notional:6720.00, maxLossUsd:195.00,
-      bePrice:43.50, trailRule:&#x27;1R dynamic trail ($1.30) after +1R&#x27;, timeStop:&#x27;60 min&#x27;, eodFlatten:&#x27;15:15 ET mandatory&#x27;,
-      validUntil:&#x27;10:40:00 ET&#x27;, spreadBps:4.5, vwap:&#x27;$44.10&#x27;, atr14:&#x27;$2.95&#x27;, relVol:&#x27;2.65×&#x27;,
-      shortability:&#x27;HARD-TO-BORROW (HTB) · BLOCKED&#x27;, dataSource:&#x27;Massive NBBO + Webull borrow status&#x27;,
-      blockedReason:&#x27;HTB_SHORT_BLOCKED (LD-1): Hard-to-borrow shorts are excluded from one-click execution. Easy-to-borrow + SSR PASS required.&#x27;,
+      id:&#x27;SETUP-SMCI-HTB-03&#x27;, symbol:&#x27;SMCI&#x27;, asset:&#x27;stocks&#x27;, direction:&#x27;SHORT&#x27;, orderKind:&#x27;PULLBACK_OR_AT_MARKET_LIMIT&#x27;,
+      status:&#x27;BLOCKED_HTB&#x27;, author:&#x27;Grok Purple&#x27;, collaborators:&#x27;Grok Orange&#x27;, briefSource:&#x27;NASDAQ:SMCI · TV Verified 10:32 ET · Massive :4050&#x27;,
+      thesis:&#x27;Weak bounce fade at $38.40, but Webull shortability reports easy_to_borrow = false (HTB). Blocked fail-closed under Locked Decision LD-1.&#x27;,
+      entryLimit:38.40, refSpot:38.41, stopPrice:39.60, rUnit:1.20, qty:39, notional:1497.60, maxLossUsd:48.05,
+      bePrice:37.20, trailRule:&#x27;1.0R ($1.20) monotonic trail after +1R&#x27;, timeStop:&#x27;45 min (if &lt; +0.5R)&#x27;, eodFlatten:&#x27;15:15 ET mandatory&#x27;,
+      validUntil:&#x27;11:30:00 ET&#x27;, spreadBps:5.2, vwap:&#x27;$39.10 (-1.74%)&#x27;, atr14:&#x27;$2.10 (5.46%)&#x27;, relVol:&#x27;1.95×&#x27;,
+      shortability:&#x27;HARD-TO-BORROW (HTB) · BLOCKED&#x27;, dataSource:&#x27;Massive :4050 + Webull borrow facts&#x27;,
+      blockedReason:&#x27;HTB_SHORT_BLOCKED (409 · LD-1): Webull easy_to_borrow = false. Hard-to-borrow shorts are excluded from one-click execution; easy-to-borrow + SSR PASS required.&#x27;,
       blockerCode:&#x27;HTB_BLOCKED&#x27;,
-      indicators:[[&#x27;Borrow Status&#x27;,&#x27;HTB · Reject (LD-1)&#x27;],[&#x27;SSR Status&#x27;,&#x27;PASS&#x27;],[&#x27;NBBO&#x27;,&#x27;$44.79 × $44.83&#x27;],[&#x27;Max Loss&#x27;,&#x27;$195.00 (150 sh)&#x27;],[&#x27;Scorecard&#x27;,&#x27;Tracked as blocked / informational&#x27;]]
+      indicators:[[&#x27;Borrow / SSR&#x27;,&#x27;HTB (REJECTED · LD-1) · SSR PASS&#x27;],[&#x27;NBBO (Massive :4050)&#x27;,&#x27;$38.41 × $38.43 (5.2 bps)&#x27;],[&#x27;Notional / Max Loss&#x27;,&#x27;$1,497.60 · -$48.05 (&lt; $149 cap)&#x27;],[&#x27;Control-API Guard&#x27;,&#x27;409 OPERATOR_SHORT_HTB_BLOCKED&#x27;],[&#x27;Scorecard&#x27;,&#x27;Tracked causally in Scorecard&#x27;]]
     },
     {
-      id:&#x27;SETUP-SOXL-CONFLICT-06&#x27;, symbol:&#x27;SOXL&#x27;, asset:&#x27;stocks&#x27;, direction:&#x27;LONG&#x27;, orderKind:&#x27;PLAIN_LIMIT&#x27;,
-      status:&#x27;BLOCKED_BOT&#x27;, author:&#x27;Grok Blue&#x27;, briefSource:&#x27;TradingView-confirmed · Massive NBBO&#x27;,
-      thesis:&#x27;Mean-reversion bounce candidate at $28.10, automatically blocked because Bot 2A owns SOXL in the shared Webull account.&#x27;,
-      entryLimit:28.10, refSpot:28.11, stopPrice:27.45, qty:250, notional:7025.00, maxLossUsd:162.50,
-      bePrice:28.75, trailRule:&#x27;1R dynamic trail ($0.65) after +1R&#x27;, timeStop:&#x27;90 min&#x27;, eodFlatten:&#x27;15:15 ET mandatory&#x27;,
-      validUntil:&#x27;10:55:00 ET&#x27;, spreadBps:3.5, vwap:&#x27;$28.24&#x27;, atr14:&#x27;$1.85&#x27;, relVol:&#x27;1.32×&#x27;,
-      shortability:&#x27;N/A (Long)&#x27;, dataSource:&#x27;Massive NBBO + Bot Ownership Registry&#x27;,
-      blockedReason:&#x27;ALL_BOT_EXCLUSION: SOXL is owned by active Bot 2A (shared Webull account). Manual Hub cannot trade active bot symbols.&#x27;,
+      id:&#x27;SETUP-QQQ-OPT-04&#x27;, symbol:&#x27;QQQ 0DTE 517P&#x27;, rawSymbol:&#x27;QQQ&#x27;, asset:&#x27;options&#x27;, optionStrategy:&#x27;Single-Leg Long Put&#x27;, optionNetEffect:&#x27;NET DEBIT $1.65&#x27;,
+      legs:[
+        {legNo:1, action:&#x27;BUY_TO_OPEN&#x27;, contract:&#x27;QQQ 2026-12-14 517.00 Put ×100&#x27;, occ:&#x27;QQQ261214P00517000&#x27;, expiry:&#x27;2026-12-14 (0DTE)&#x27;, strike:&#x27;$517&#x27;, right:&#x27;P&#x27;, ratio:&#x27;1&#x27;, bid:&#x27;$1.64&#x27;, ask:&#x27;$1.67&#x27;, delta:&#x27;-0.46&#x27;, iv:&#x27;18.6%&#x27;}
+      ],
+      direction:&#x27;LONG&#x27;, orderKind:&#x27;DISPLAY_ONLY_OPTION&#x27;,
+      status:&#x27;DISPLAY_ONLY&#x27;, author:&#x27;Grok Purple&#x27;, collaborators:&#x27;Grok Teal&#x27;, briefSource:&#x27;Local ThetaData 127.0.0.1:25504 ONLY · TV Verified 10:33 ET&#x27;,
+      thesis:&#x27;Defined-risk bearish QQQ 0DTE 517 Put priced strictly through Julian’s local ThetaData bridge (127.0.0.1:25504). Under v1.2 baseline default (OC-3), options setups are DISPLAY-ONLY &amp; Scorecard-tracked in Phase 1–2A (one-click disabled).&#x27;,
+      entryLimit:1.65, refSpot:1.66, stopPrice:1.15, rUnit:0.50, qty:2, notional:330.00, maxLossUsd:102.10,
+      bePrice:2.15, trailRule:&#x27;1.0R ($0.50) trail · D18 15:35 ET cutover&#x27;, timeStop:&#x27;45 min&#x27;, eodFlatten:&#x27;D18 15:35 ET&#x27;,
+      validUntil:&#x27;11:30:00 ET&#x27;, spreadBps:18.0, vwap:&#x27;$517.80 (spot)&#x27;, atr14:&#x27;IV 18.6% · Δ -0.46&#x27;, relVol:&#x27;1.22×&#x27;,
+      shortability:&#x27;Options Display-Only (OC-3)&#x27;, dataSource:&#x27;Local ThetaData (127.0.0.1:25504) ONLY&#x27;,
+      blockedReason:&#x27;OPTIONS_DISPLAY_ONLY (409 · OC-3): Options are priced strictly via local ThetaData 127.0.0.1:25504 (LD-8) for intelligence &amp; Scorecard only. One-click option execution is disabled in Phase 2A (plain LIMIT equities first).&#x27;,
+      blockerCode:&#x27;OPTIONS_DISPLAY_ONLY&#x27;,
+      indicators:[[&#x27;Strategy / Type&#x27;,&#x27;OPTION (1-Leg) · Single-Leg Long Put&#x27;],[&#x27;Option Feed (LD-8)&#x27;,&#x27;Local ThetaData 127.0.0.1:25504 ONLY (2s fresh)&#x27;],[&#x27;Bid / Ask&#x27;,&#x27;$1.64 × $1.67 · IV 18.6% · Δ -0.46&#x27;],[&#x27;Modeled Risk&#x27;,&#x27;$330 debit · -$102.10 stop (&lt; $149 cap)&#x27;],[&#x27;Phase 2A Policy (OC-3)&#x27;,&#x27;Display-Only · 409 OPERATOR_HUB_OPTIONS_DISPLAY_ONLY&#x27;]]
+    },
+    {
+      id:&#x27;SETUP-SPY-VERT-07&#x27;, symbol:&#x27;SPY 586/584P&#x27;, rawSymbol:&#x27;SPY&#x27;, asset:&#x27;options&#x27;, optionStrategy:&#x27;Bear Put Debit Vertical (2-Leg)&#x27;, optionNetEffect:&#x27;NET DEBIT $0.82&#x27;,
+      legs:[
+        {legNo:1, action:&#x27;BUY_TO_OPEN&#x27;, contract:&#x27;SPY 2026-12-14 586.00 Put ×100&#x27;, occ:&#x27;SPY261214P00586000&#x27;, expiry:&#x27;2026-12-14 (0DTE)&#x27;, strike:&#x27;$586&#x27;, right:&#x27;P&#x27;, ratio:&#x27;1&#x27;, bid:&#x27;$1.52&#x27;, ask:&#x27;$1.55&#x27;, delta:&#x27;-0.44&#x27;, iv:&#x27;15.2%&#x27;},
+        {legNo:2, action:&#x27;SELL_TO_OPEN&#x27;, contract:&#x27;SPY 2026-12-14 584.00 Put ×100&#x27;, occ:&#x27;SPY261214P00584000&#x27;, expiry:&#x27;2026-12-14 (0DTE)&#x27;, strike:&#x27;$584&#x27;, right:&#x27;P&#x27;, ratio:&#x27;1&#x27;, bid:&#x27;$0.71&#x27;, ask:&#x27;$0.74&#x27;, delta:&#x27;-0.24&#x27;, iv:&#x27;15.8%&#x27;}
+      ],
+      direction:&#x27;SHORT&#x27;, orderKind:&#x27;DISPLAY_ONLY_OPTION&#x27;,
+      status:&#x27;DISPLAY_ONLY&#x27;, author:&#x27;Grok Purple&#x27;, collaborators:&#x27;Grok Teal · Grok Orange&#x27;, briefSource:&#x27;Local ThetaData 127.0.0.1:25504 ONLY · TV Verified 10:36 ET&#x27;,
+      thesis:&#x27;Defined-risk 2-leg Bear Put Vertical priced exclusively via local ThetaData (127.0.0.1:25504). Leg 1 Long 586P + Leg 2 Short 584P (native package only, no sequential legging). DISPLAY-ONLY &amp; Scorecard-tracked under v1.2 OC-3 default.&#x27;,
+      entryLimit:0.82, refSpot:0.82, stopPrice:0.42, rUnit:0.40, qty:1, notional:82.00, maxLossUsd:42.10,
+      bePrice:1.22, trailRule:&#x27;NET_CREDIT_TO_CLOSE · D18 15:35 ET&#x27;, timeStop:&#x27;45 min&#x27;, eodFlatten:&#x27;D18 15:35 ET&#x27;,
+      validUntil:&#x27;11:30:00 ET&#x27;, spreadBps:7.3, vwap:&#x27;$587.15 (spot)&#x27;, atr14:&#x27;Net Δ -0.20 · Max Gain $118&#x27;, relVol:&#x27;1.31×&#x27;,
+      shortability:&#x27;Options Display-Only (OC-3)&#x27;, dataSource:&#x27;Local ThetaData (127.0.0.1:25504) ONLY&#x27;,
+      blockedReason:&#x27;OPTIONS_DISPLAY_ONLY (409 · OC-3): Multi-leg option strategies are priced via local ThetaData 127.0.0.1:25504 (LD-8) for display &amp; Scorecard only in Phase 1–2A.&#x27;,
+      blockerCode:&#x27;OPTIONS_DISPLAY_ONLY&#x27;,
+      indicators:[[&#x27;Strategy / Type&#x27;,&#x27;OPTION (2-Leg) · Bear Put Debit Vertical&#x27;],[&#x27;Option Feed (LD-8)&#x27;,&#x27;Local ThetaData 127.0.0.1:25504 ONLY (2s fresh)&#x27;],[&#x27;Net Price / Spread&#x27;,&#x27;NET DEBIT $0.82 (Bid $0.78 × Ask $0.84)&#x27;],[&#x27;Modeled Risk&#x27;,&#x27;$82 max debit · -$42.10 stop (&lt; $149 cap)&#x27;],[&#x27;Phase 2A Policy (OC-3)&#x27;,&#x27;Display-Only · 409 OPERATOR_HUB_OPTIONS_DISPLAY_ONLY&#x27;]]
+    },
+    {
+      id:&#x27;SETUP-SOXL-BOT-05&#x27;, symbol:&#x27;SOXL&#x27;, asset:&#x27;stocks&#x27;, direction:&#x27;LONG&#x27;, orderKind:&#x27;PULLBACK_OR_AT_MARKET_LIMIT&#x27;,
+      status:&#x27;BLOCKED_BOT&#x27;, author:&#x27;Grok Teal&#x27;, collaborators:&#x27;Grok Purple&#x27;, briefSource:&#x27;AMEX:SOXL · TV Verified 10:34 ET · Massive :4050&#x27;,
+      thesis:&#x27;Oversold bounce candidate at $29.80, automatically blocked by Oct 15 All-Bot Bidirectional Exclusion because Bot 1 holds an active SOXL position in Webull •••• AUO8.&#x27;,
+      entryLimit:29.80, refSpot:29.82, stopPrice:28.90, rUnit:0.90, qty:50, notional:1490.00, maxLossUsd:46.25,
+      bePrice:30.70, trailRule:&#x27;1.0R ($0.90) monotonic trail after +1R&#x27;, timeStop:&#x27;45 min&#x27;, eodFlatten:&#x27;15:15 ET mandatory&#x27;,
+      validUntil:&#x27;11:15:00 ET&#x27;, spreadBps:6.7, vwap:&#x27;$30.85 (-3.34%)&#x27;, atr14:&#x27;$1.32 (4.41%)&#x27;, relVol:&#x27;2.10×&#x27;,
+      shortability:&#x27;N/A (Long)&#x27;, dataSource:&#x27;Massive :4050 + control-api Bot Registry&#x27;,
+      blockedReason:&#x27;ALL_BOT_EXCLUSION (409): Bot 1 holds an open SOXL position in shared Webull •••• AUO8. Manual Hub cannot open active bot symbols.&#x27;,
       blockerCode:&#x27;BOT_CONFLICT&#x27;,
-      indicators:[[&#x27;Conflict Owner&#x27;,&#x27;Bot 2A (LIVE · active session)&#x27;],[&#x27;Policy&#x27;,&#x27;Strict All-Bot Symbol Exclusion&#x27;],[&#x27;NBBO&#x27;,&#x27;$28.10 × $28.12&#x27;],[&#x27;Control-API Guard&#x27;,&#x27;409 SYMBOL_OWNED_BY_BOT&#x27;],[&#x27;Scorecard&#x27;,&#x27;Tracked for hypothetical attribution&#x27;]]
+      indicators:[[&#x27;Conflict Owner&#x27;,&#x27;Bot 1 (LIVE · open SOXL position)&#x27;],[&#x27;Policy&#x27;,&#x27;Oct 15 All-Bot Bidirectional Exclusion (7 owners)&#x27;],[&#x27;Notional / Max Loss&#x27;,&#x27;$1,490.00 · -$46.25 (&lt; $149 cap)&#x27;],[&#x27;Control-API Guard&#x27;,&#x27;409 SYMBOL_OWNED_BY_BOT&#x27;],[&#x27;Scorecard&#x27;,&#x27;Tracked causally in Scorecard&#x27;]]
+    },
+    {
+      id:&#x27;SETUP-TSLA-EXP-06&#x27;, symbol:&#x27;TSLA&#x27;, asset:&#x27;stocks&#x27;, direction:&#x27;SHORT&#x27;, orderKind:&#x27;PULLBACK_OR_AT_MARKET_LIMIT&#x27;,
+      status:&#x27;EXPIRED&#x27;, author:&#x27;Grok Purple&#x27;, collaborators:&#x27;Grok Yellow&#x27;, briefSource:&#x27;NASDAQ:TSLA · TV Verified 09:45 ET · Massive :4050&#x27;,
+      thesis:&#x27;Opening range fade at $418.00 whose entry window closed at 10:15:00 ET. Demonstrates server-side EXPIRED rejection (409 OPERATOR_HUB_SETUP_EXPIRED) while Scorecard still scores the setup causally.&#x27;,
+      entryLimit:418.00, refSpot:415.85, stopPrice:423.50, rUnit:5.50, qty:4, notional:1672.00, maxLossUsd:23.25,
+      bePrice:412.50, trailRule:&#x27;1.0R ($5.50) monotonic trail after +1R&#x27;, timeStop:&#x27;45 min&#x27;, eodFlatten:&#x27;15:15 ET mandatory&#x27;,
+      validUntil:&#x27;10:15:00 ET (EXPIRED)&#x27;, spreadBps:2.4, vwap:&#x27;$417.40 (-0.36%)&#x27;, atr14:&#x27;$12.40 (2.98%)&#x27;, relVol:&#x27;1.44×&#x27;,
+      shortability:&#x27;ETB · SSR PASS&#x27;, dataSource:&#x27;Massive :4050 + TV brief&#x27;,
+      blockedReason:&#x27;SETUP_EXPIRED (409 OPERATOR_HUB_SETUP_EXPIRED): validUntilUtc (10:15:00 ET) elapsed. Rejected in both UI and control-api admission transaction; unfilled orders auto-cancel at window close.&#x27;,
+      blockerCode:&#x27;EXPIRED&#x27;,
+      indicators:[[&#x27;Window Status&#x27;,&#x27;EXPIRED at 10:15:00 ET (now 10:42 ET)&#x27;],[&#x27;Server Rejection&#x27;,&#x27;409 OPERATOR_HUB_SETUP_EXPIRED&#x27;],[&#x27;Notional / Max Loss&#x27;,&#x27;$1,672.00 · -$23.25 (&lt; $149 cap)&#x27;],[&#x27;Live Drift vs Limit&#x27;,&#x27;51.4 bps (&gt; 15 bps symmetric cap)&#x27;],[&#x27;Scorecard&#x27;,&#x27;Causal replay tracked as EXPIRED&#x27;]]
     }
   ];
 
   const teamHubNews = [
-    {time:&#x27;10:39 ET&#x27;, bot:&#x27;Grok Yellow&#x27;, source:&#x27;Massive News + Yellow Desk&#x27;, tag:&#x27;BREAKING&#x27;, tone:&#x27;bad&#x27;, title:&#x27;Semiconductor export headline hits NVDA / AMD tape; SOX slips -1.35% below VWAP&#x27;, detail:&#x27;Prices confirmed on TradingView (NVDA $136.88, AMD $129.40, SMH $241.10). Triggered NVDA short setup proposal.&#x27;},
-    {time:&#x27;10:28 ET&#x27;, bot:&#x27;Grok Blue&#x27;, source:&#x27;Market Internals · TV-confirmed&#x27;, tag:&#x27;REGIME&#x27;, tone:&#x27;warn&#x27;, title:&#x27;Regime update: Risk-Off / Mega-Cap Distribution (ADV/DEC 0.42, TICK -480)&#x27;, detail:&#x27;Leadership narrowing to META (+1.8%) and defensive utilities; small-cap breadth deteriorating (IWM -1.1%).&#x27;},
-    {time:&#x27;10:15 ET&#x27;, bot:&#x27;Grok Coral&#x27;, source:&#x27;Local ThetaData 127.0.0.1:25504&#x27;, tag:&#x27;OPTIONS&#x27;, tone:&#x27;accent&#x27;, title:&#x27;QQQ 0DTE 518C sweep cluster detected near $517.20 gamma shelf&#x27;, detail:&#x27;Evaluated strictly from local ThetaData bridge (:25504); spreads tight at 2¢ ($2.14×$2.16).&#x27;},
-    {time:&#x27;09:42 ET&#x27;, bot:&#x27;Grok Yellow&#x27;, source:&#x27;Massive News&#x27;, tag:&#x27;MACRO&#x27;, tone:&#x27;&#x27;, title:&#x27;Pre-open macro brief: Treasury 10Y steady at 4.24%; no scheduled FOMC speaker until 14:00 ET&#x27;, detail:&#x27;Phase 1 feed uses Massive News + Grok Yellow manual briefs (LD-4). Automated external Fed &amp; Earnings calendar APIs queued for Phase 2B.&#x27;}
+    {time:&#x27;10:38 ET&#x27;, bot:&#x27;Grok Teal&#x27;, source:&#x27;Direction Brief · TV Confirmed (07:51 / 10:38 ET)&#x27;, tag:&#x27;REGIME&#x27;, tone:&#x27;bad&#x27;, title:&#x27;Bearish Drift / Risk-Off: Hot 08:30 ET Core PPI (+3.4% vs 3.2%) lifts 10Y +7 bps; SMH -1.85%&#x27;, detail:&#x27;Brief levels confirmed on TradingView (NVDA $134.55, AMD $131.65, QQQ $517.80). Defensive rotation into AAPL/XLP.&#x27;},
+    {time:&#x27;10:18 ET&#x27;, bot:&#x27;Massive News&#x27;, source:&#x27;Massive News API (60s poll · LD-4)&#x27;, tag:&#x27;BREAKING&#x27;, tone:&#x27;warn&#x27;, title:&#x27;Cloud GPU export licensing review headline pressures NVDA / SMH tape below VWAP&#x27;, detail:&#x27;Automatically ingested &amp; deduplicated by ardidtrade-team-hub (:4060). Triggered Grok Purple NVDA pullback short proposal.&#x27;},
+    {time:&#x27;09:48 ET&#x27;, bot:&#x27;Grok Yellow&#x27;, source:&#x27;Outbound Pull Relay · Ed25519 Signed&#x27;, tag:&#x27;NEWS&#x27;, tone:&#x27;accent&#x27;, title:&#x27;Morning macro &amp; earnings notes posted via Grok Yellow (Phase 1 feed scope · LD-4)&#x27;, detail:&#x27;Phase 1 runs Massive News + Grok Yellow manual pushes; automated Nasdaq Earnings &amp; FRED/Fed calendar APIs ship in Phase 2B.&#x27;},
+    {time:&#x27;09:35 ET&#x27;, bot:&#x27;Grok Gold&#x27;, source:&#x27;Scorecard Engine · Massive + Theta :25504&#x27;, tag:&#x27;SCORECARD&#x27;, tone:&#x27;good&#x27;, title:&#x27;Running Phase 1 Promotion Gate: 11/15 sessions · 34/40 setups · +0.28R net expectancy · PF 1.62&#x27;, detail:&#x27;Scores 100% of taken, skipped, and expired setups causally at $149 risk unit with zero selection bias.&#x27;}
   ];
 
   const teamHubScorecardBase = [
-    {id:&#x27;SETUP-MSFT-LONG-11&#x27;, date:&#x27;Dec 12&#x27;, symbol:&#x27;MSFT&#x27;, dir:&#x27;LONG&#x27;, author:&#x27;Grok Blue&#x27;, disposition:&#x27;TAKEN&#x27;, outcome:&#x27;+1.45R&#x27;, pnl:&#x27;+$319&#x27;, exit:&#x27;1R Trail Hit&#x27;, rule:&#x27;Hit +1R BE, trailed to +1.45R&#x27;},
-    {id:&#x27;SETUP-TSLA-SHORT-09&#x27;, date:&#x27;Dec 12&#x27;, symbol:&#x27;TSLA&#x27;, dir:&#x27;SHORT&#x27;, author:&#x27;Grok Teal&#x27;, disposition:&#x27;SKIPPED&#x27;, outcome:&#x27;+0.85R&#x27;, pnl:&#x27;Hyp. +$187&#x27;, exit:&#x27;15:15 ET Flatten&#x27;, rule:&#x27;Skipped by Julian (spread wide); scored causally via Massive&#x27;},
-    {id:&#x27;SETUP-AVGO-LONG-07&#x27;, date:&#x27;Dec 12&#x27;, symbol:&#x27;AVGO&#x27;, dir:&#x27;LONG&#x27;, author:&#x27;Grok Teal&#x27;, disposition:&#x27;EXPIRED&#x27;, outcome:&#x27;+1.20R&#x27;, pnl:&#x27;Hyp. +$240&#x27;, exit:&#x27;1R Trail Hit&#x27;, rule:&#x27;Unfilled at validUntil auto-cancel; hypothetical fill tracked&#x27;},
-    {id:&#x27;SETUP-PLTR-SHORT-04&#x27;, date:&#x27;Dec 11&#x27;, symbol:&#x27;PLTR&#x27;, dir:&#x27;SHORT&#x27;, author:&#x27;Grok Yellow&#x27;, disposition:&#x27;SKIPPED&#x27;, outcome:&#x27;-1.00R&#x27;, pnl:&#x27;Hyp. -$210&#x27;, exit:&#x27;Initial Stop&#x27;, rule:&#x27;Skipped by Julian (chasing); avoided -1R stop-out&#x27;},
-    {id:&#x27;SETUP-SPY-PUT-02&#x27;, date:&#x27;Dec 11&#x27;, symbol:&#x27;SPY 590P&#x27;, dir:&#x27;LONG&#x27;, author:&#x27;Grok Coral&#x27;, disposition:&#x27;TAKEN&#x27;, outcome:&#x27;+0.00R&#x27;, pnl:&#x27;$0&#x27;, exit:&#x27;+1R Breakeven&#x27;, rule:&#x27;Local ThetaData (:25504) fill; hit +1R then stopped at BE&#x27;},
-    {id:&#x27;SETUP-NFLX-LONG-01&#x27;, date:&#x27;Dec 10&#x27;, symbol:&#x27;NFLX&#x27;, dir:&#x27;LONG&#x27;, author:&#x27;Grok Blue&#x27;, disposition:&#x27;TAKEN&#x27;, outcome:&#x27;+1.80R&#x27;, pnl:&#x27;+$396&#x27;, exit:&#x27;1R Trail Hit&#x27;, rule:&#x27;Clean trend day; trailed +1R until 14:40 ET&#x27;}
+    {id:&#x27;SC-1&#x27;, date:&#x27;Dec 12&#x27;, symbol:&#x27;NVDA&#x27;, dir:&#x27;SHORT&#x27;, author:&#x27;Grok Purple&#x27;, disposition:&#x27;TAKEN&#x27;, outcome:&#x27;+1.48R&#x27;, pnl:&#x27;+$220&#x27;, exit:&#x27;1R Trail @ $135.10&#x27;, rule:&#x27;Hit +1R BE, trailed to +1.48R ($149 risk unit)&#x27;},
+    {id:&#x27;SC-2&#x27;, date:&#x27;Dec 12&#x27;, symbol:&#x27;TSLA&#x27;, dir:&#x27;SHORT&#x27;, author:&#x27;Grok Purple&#x27;, disposition:&#x27;SKIPPED&#x27;, outcome:&#x27;+0.85R&#x27;, pnl:&#x27;Hyp. +$126&#x27;, exit:&#x27;15:15 ET Flatten&#x27;, rule:&#x27;Skipped by Julian; scored causally via Massive :4050&#x27;},
+    {id:&#x27;SC-3&#x27;, date:&#x27;Dec 12&#x27;, symbol:&#x27;AVGO&#x27;, dir:&#x27;LONG&#x27;, author:&#x27;Grok Teal&#x27;, disposition:&#x27;EXPIRED&#x27;, outcome:&#x27;+1.20R&#x27;, pnl:&#x27;Hyp. +$179&#x27;, exit:&#x27;1R Trail Hit&#x27;, rule:&#x27;Window closed unfilled; hypothetical causal replay&#x27;},
+    {id:&#x27;SC-4&#x27;, date:&#x27;Dec 11&#x27;, symbol:&#x27;PLTR&#x27;, dir:&#x27;SHORT&#x27;, author:&#x27;Grok Yellow&#x27;, disposition:&#x27;SKIPPED&#x27;, outcome:&#x27;-1.00R&#x27;, pnl:&#x27;Hyp. -$149&#x27;, exit:&#x27;Initial Stop&#x27;, rule:&#x27;Skipped (chasing); avoided -1.0R stop-out&#x27;},
+    {id:&#x27;SC-5&#x27;, date:&#x27;Dec 11&#x27;, symbol:&#x27;QQQ 517P&#x27;, dir:&#x27;LONG&#x27;, author:&#x27;Grok Purple&#x27;, disposition:&#x27;DISPLAY ONLY&#x27;, outcome:&#x27;+0.00R&#x27;, pnl:&#x27;Hyp. $0&#x27;, exit:&#x27;+1R Breakeven&#x27;, rule:&#x27;Local ThetaData (:25504); display-only scored causally&#x27;},
+    {id:&#x27;SC-6&#x27;, date:&#x27;Dec 10&#x27;, symbol:&#x27;META&#x27;, dir:&#x27;SHORT&#x27;, author:&#x27;Grok Purple&#x27;, disposition:&#x27;TAKEN&#x27;, outcome:&#x27;+1.65R&#x27;, pnl:&#x27;+$246&#x27;, exit:&#x27;1R Trail Hit&#x27;, rule:&#x27;Clean VWAP reject; trailed 1R until 14:35 ET&#x27;}
   ];
 
   function hubEnsureState(m) {
@@ -3588,8 +3612,10 @@ html&gt;body{padding:0}&lt;/style&gt;
     if (typeof m.hubConfirmFor !== &#x27;string&#x27;) m.hubConfirmFor = &#x27;&#x27;;
     if (typeof m.hubDismissFor !== &#x27;string&#x27;) m.hubDismissFor = &#x27;&#x27;;
     if (typeof m.hubLimitsUnset !== &#x27;boolean&#x27;) m.hubLimitsUnset = false;
+    if (typeof m.hubStaleQuote !== &#x27;boolean&#x27;) m.hubStaleQuote = false;
+    if (typeof m.hubDown !== &#x27;boolean&#x27;) m.hubDown = false;
     if (typeof m.hubKillSwitch !== &#x27;boolean&#x27;) m.hubKillSwitch = false;
-    if (typeof m.hubSpotDriftBps !== &#x27;number&#x27;) m.hubSpotDriftBps = 2;
+    if (typeof m.hubSpotDriftBps !== &#x27;number&#x27;) m.hubSpotDriftBps = 3;
     if (!m.hubClaimed) m.hubClaimed = {};
     if (!m.hubDismissed) m.hubDismissed = {};
     if (!m.hubDuplicateMsg) m.hubDuplicateMsg = {};
@@ -3603,20 +3629,20 @@ html&gt;body{padding:0}&lt;/style&gt;
     return `&lt;section class=&quot;hub-strip&quot; aria-label=&quot;ArdidTrade Team Hub quick summary&quot;&gt;
       &lt;div class=&quot;hub-strip-top&quot;&gt;
         &lt;div class=&quot;hub-strip-meta&quot;&gt;
-          &lt;strong style=&quot;color:var(--at-text);font-size:13px&quot;&gt;Team Hub · Grok Desk&lt;/strong&gt;
-          ${exBadge(phaseLabel, m.hubPhase === &#x27;phase1&#x27; ? &#x27;warn&#x27; : &#x27;accent&#x27;)}
-          ${exBadge(&#x27;Regime: Risk-Off / Semis Distribution&#x27;, &#x27;bad&#x27;)}
-          &lt;span&gt;TV-confirmed · Scorecard 14/15 sessions (+0.34R · PF 1.62)&lt;/span&gt;
+          &lt;strong style=&quot;color:var(--at-text);font-size:13px&quot;&gt;Team Hub · Grok Desk (:4060 · Webull •••• AUO8)&lt;/strong&gt;
+          ${exBadge(m.hubDown ? &#x27;HUB DOWN :4060 (503 Fail-Closed)&#x27; : phaseLabel, m.hubDown ? &#x27;bad&#x27; : m.hubPhase === &#x27;phase1&#x27; ? &#x27;warn&#x27; : &#x27;accent&#x27;)}
+          ${exBadge(&#x27;Regime: Bearish Drift / Risk-Off&#x27;, &#x27;bad&#x27;)}
+          &lt;span&gt;TV-confirmed · Limits $149/trade · $3k/$6k notional · $300/day · 2 max · Scorecard 11/15d (+0.28R)&lt;/span&gt;
         &lt;/div&gt;
         &lt;div class=&quot;at-inline&quot;&gt;
           ${exButton(&#x27;Open Team Hub →&#x27;, &#x27;open-hub&#x27;, &#x27;&#x27;, true)}
         &lt;/div&gt;
       &lt;/div&gt;
       &lt;div class=&quot;hub-strip-pills&quot;&gt;
-        &lt;span class=&quot;hub-pill short&quot;&gt;&lt;strong&gt;NVDA SHORT&lt;/strong&gt; $136.85 · Stop $138.30 · $217.50 max${m.hubClaimed[&#x27;SETUP-NVDA-SHORT-01&#x27;] ? &#x27; · &lt;strong&gt;CLAIMED&lt;/strong&gt;&#x27; : &#x27;&#x27;}&lt;/span&gt;
-        &lt;span class=&quot;hub-pill long&quot;&gt;&lt;strong&gt;META LONG&lt;/strong&gt; $612.40 · Stop $605.90 · $195.00 max${m.hubClaimed[&#x27;SETUP-META-LONG-02&#x27;] ? &#x27; · &lt;strong&gt;CLAIMED&lt;/strong&gt;&#x27; : &#x27;&#x27;}&lt;/span&gt;
-        &lt;span class=&quot;hub-pill long&quot;&gt;&lt;strong&gt;QQQ 518C&lt;/strong&gt; $2.15 · ThetaData :25504${m.hubClaimed[&#x27;SETUP-QQQ-CALL-03&#x27;] ? &#x27; · &lt;strong&gt;CLAIMED&lt;/strong&gt;&#x27; : &#x27;&#x27;}&lt;/span&gt;
-        &lt;span class=&quot;hub-pill blocked&quot;&gt;3 Guarded: AMD (Breakdown P2B) · SMCI (HTB) · SOXL (Bot 2A)${claimedCount ? &#x27; · &#x27; + claimedCount + &#x27; live claimed&#x27; : &#x27;&#x27;}&lt;/span&gt;
+        &lt;span class=&quot;hub-pill short&quot;&gt;${exBadge(&#x27;STOCK&#x27;,&#x27;&#x27;)} &lt;strong&gt;NVDA SHORT&lt;/strong&gt; 14 sh @ $134.50 ($1,883) · Stop $136.00 · -$22.25 max${m.hubClaimed[&#x27;SETUP-NVDA-SHORT-01&#x27;] ? &#x27; · &lt;strong&gt;CLAIMED&lt;/strong&gt;&#x27; : &#x27;&#x27;}&lt;/span&gt;
+        &lt;span class=&quot;hub-pill blocked&quot;&gt;${exBadge(&#x27;OPT · 1L&#x27;,&#x27;accent&#x27;)} &lt;strong&gt;QQQ 517P&lt;/strong&gt; Display-Only (Theta :25504)&lt;/span&gt;
+        &lt;span class=&quot;hub-pill blocked&quot;&gt;${exBadge(&#x27;OPT · 2L&#x27;,&#x27;accent&#x27;)} &lt;strong&gt;SPY 586/584P&lt;/strong&gt; Vertical · Display-Only&lt;/span&gt;
+        &lt;span class=&quot;hub-pill blocked&quot;&gt;${exBadge(&#x27;STOCK&#x27;,&#x27;&#x27;)} 4 Guarded: AMD · SMCI (HTB) · SOXL (Bot 1) · TSLA (Expired 409)${claimedCount ? &#x27; · &#x27; + claimedCount + &#x27; claimed&#x27; : &#x27;&#x27;}&lt;/span&gt;
       &lt;/div&gt;
     &lt;/section&gt;`;
   }
@@ -3629,15 +3655,24 @@ html&gt;body{padding:0}&lt;/style&gt;
     const dismissed = m.hubDismissed[sel.id];
     const driftExceeded = m.hubSpotDriftBps &gt; 15;
     const limitsMissing = m.hubLimitsUnset;
+    const staleQuote = m.hubStaleQuote;
+    const hubDown = m.hubDown;
     const killHalted = m.hubKillSwitch;
-    const canTradeBase = !isPhase1 &amp;&amp; !sel.blockedReason &amp;&amp; !claimed &amp;&amp; !dismissed &amp;&amp; !limitsMissing &amp;&amp; !killHalted &amp;&amp; !driftExceeded;
+    const claimedNotional = Object.keys(m.hubClaimed).reduce((acc, id) =&gt; {
+      const x = teamHubSetups.find(t =&gt; t.id === id);
+      return acc + (x ? x.notional : 0);
+    }, 1450);
+    const openPositionsCount = 1 + Object.keys(m.hubClaimed).length;
+    const maxPosReached = openPositionsCount &gt;= 2;
+    const notionalBreach = sel.notional &gt; 3000 || (claimedNotional + sel.notional) &gt; 6000;
+    const canTradeBase = !isPhase1 &amp;&amp; !sel.blockedReason &amp;&amp; !claimed &amp;&amp; !dismissed &amp;&amp; !limitsMissing &amp;&amp; !staleQuote &amp;&amp; !hubDown &amp;&amp; !killHalted &amp;&amp; !driftExceeded &amp;&amp; !maxPosReached &amp;&amp; !notionalBreach;
 
     const topBar = `&lt;div class=&quot;hub-topbar&quot;&gt;
       &lt;div class=&quot;ex-stagebar&quot;&gt;
-        &lt;strong&gt;ArdidTrade Team Hub v1.1&lt;/strong&gt;
-        ${exBadge(&#x27;Grok Bots · Private Zero-Trust Ingest&#x27;, &#x27;accent&#x27;)}
-        ${exBadge(&#x27;Regime: Risk-Off · TV-confirmed&#x27;, &#x27;warn&#x27;)}
-        ${exBadge(&#x27;Deploys blocked 08:45–16:15 ET (LD-7)&#x27;, &#x27;&#x27;)}
+        &lt;strong&gt;ArdidTrade Team Hub v1.2&lt;/strong&gt;
+        ${exBadge(hubDown ? &#x27;Hub :4060 DOWN (503)&#x27; : &#x27;Hub :4060 · Outbound Pull (Default)&#x27;, hubDown ? &#x27;bad&#x27; : &#x27;accent&#x27;)}
+        ${exBadge(&#x27;Webull LIVE •••• AUO8&#x27;, &#x27;&#x27;)}
+        ${exBadge(&#x27;Deploy Freeze: 08:00–16:30 ET (LD-7)&#x27;, &#x27;&#x27;)}
       &lt;/div&gt;
       &lt;div class=&quot;at-inline&quot;&gt;
         ${exButton(&#x27;Phase 1: Shadow (Trade OFF)&#x27;, &#x27;hub-phase&#x27;, &#x27;phase1&#x27;, isPhase1)}
@@ -3645,29 +3680,41 @@ html&gt;body{padding:0}&lt;/style&gt;
       &lt;/div&gt;
     &lt;/div&gt;`;
 
-    const limitsBar = `&lt;div class=&quot;hub-limits&quot; aria-label=&quot;Mandatory Personal risk guardrails&quot;&gt;
+    const simBar = `&lt;div class=&quot;hub-simbar&quot; role=&quot;region&quot; aria-label=&quot;Fail-closed state simulators&quot;&gt;
+      &lt;span&gt;&lt;strong&gt;Fail-Closed State Demos (Spec v1.2):&lt;/strong&gt; Toggle to verify server + UI lockouts&lt;/span&gt;
+      &lt;div class=&quot;at-inline&quot;&gt;
+        ${exButton(limitsMissing ? &#x27;✓ Unset Limit (409)&#x27; : &#x27;Sim Unset Limit&#x27;, &#x27;hub-unset-toggle&#x27;, &#x27;&#x27;, limitsMissing)}
+        ${exButton(staleQuote ? &#x27;✓ Stale Quote &gt;10s (409)&#x27; : &#x27;Sim Stale Quote&#x27;, &#x27;hub-stale-toggle&#x27;, &#x27;&#x27;, staleQuote)}
+        ${exButton(hubDown ? &#x27;✓ Hub :4060 Down (503)&#x27; : &#x27;Sim Hub Down (:4060)&#x27;, &#x27;hub-down-toggle&#x27;, &#x27;&#x27;, hubDown)}
+        ${exButton(killHalted ? &#x27;✓ Kill Switch HALTED&#x27; : &#x27;Kill Switch&#x27;, &#x27;hub-kill-toggle&#x27;, &#x27;&#x27;, killHalted)}
+      &lt;/div&gt;
+    &lt;/div&gt;`;
+
+    const limitsBar = `&lt;div class=&quot;hub-limits&quot; aria-label=&quot;Mandatory Personal risk guardrails (5 fail-closed controls)&quot;&gt;
       &lt;div class=&quot;hub-limit-card${limitsMissing ? &#x27; fail&#x27; : &#x27;&#x27;}&quot;&gt;
-        &lt;span class=&quot;hub-limit-k&quot;&gt;Max Loss / Trade (Mandatory)&lt;/span&gt;
-        &lt;span class=&quot;hub-limit-v&quot;&gt;${limitsMissing ? &#x27;UNSET — BLOCKED&#x27; : &#x27;$250.00&#x27;}&lt;/span&gt;
-        &lt;span class=&quot;ex-small&quot;&gt;${limitsMissing ? &#x27;Fail-closed: set limit before trading&#x27; : &#x27;Every setup requires stop ≤ $250&#x27;}&lt;/span&gt;
+        &lt;span class=&quot;hub-limit-k&quot;&gt;Max Loss / Trade (Team &amp;lt;$150)&lt;/span&gt;
+        &lt;span class=&quot;hub-limit-v&quot;&gt;${limitsMissing ? &#x27;UNSET — 409&#x27; : &#x27;$149.00&#x27;}&lt;/span&gt;
+        &lt;span class=&quot;ex-small&quot;&gt;${limitsMissing ? &#x27;Fail-closed until set&#x27; : &#x27;Mandatory stop ≤ $149&#x27;}&lt;/span&gt;
       &lt;/div&gt;
-      &lt;div class=&quot;hub-limit-card&quot;&gt;
-        &lt;span class=&quot;hub-limit-k&quot;&gt;Daily Loss Halt (Realized + Open)&lt;/span&gt;
-        &lt;span class=&quot;hub-limit-v&quot;&gt;$120 / $750&lt;/span&gt;
-        &lt;span class=&quot;ex-small&quot;&gt;$630 remaining today&lt;/span&gt;
+      &lt;div class=&quot;hub-limit-card${limitsMissing || notionalBreach ? &#x27; fail&#x27; : &#x27;&#x27;}&quot;&gt;
+        &lt;span class=&quot;hub-limit-k&quot;&gt;Notional Cap (Trade / Open)&lt;/span&gt;
+        &lt;span class=&quot;hub-limit-v&quot;&gt;${limitsMissing ? &#x27;UNSET — 409&#x27; : &#x27;$3,000 / $6,000&#x27;}&lt;/span&gt;
+        &lt;span class=&quot;ex-small&quot;&gt;Open: $${claimedNotional.toLocaleString(&#x27;en-US&#x27;,{maximumFractionDigits:0})} / $6,000&lt;/span&gt;
       &lt;/div&gt;
-      &lt;div class=&quot;hub-limit-card&quot;&gt;
+      &lt;div class=&quot;hub-limit-card${limitsMissing ? &#x27; fail&#x27; : &#x27;&#x27;}&quot;&gt;
+        &lt;span class=&quot;hub-limit-k&quot;&gt;Daily Loss Halt&lt;/span&gt;
+        &lt;span class=&quot;hub-limit-v&quot;&gt;$0 / $300&lt;/span&gt;
+        &lt;span class=&quot;ex-small&quot;&gt;Sticky ET day halt&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;hub-limit-card${limitsMissing || maxPosReached ? &#x27; fail&#x27; : &#x27;&#x27;}&quot;&gt;
         &lt;span class=&quot;hub-limit-k&quot;&gt;Max Open Positions&lt;/span&gt;
-        &lt;span class=&quot;hub-limit-v&quot;&gt;${1 + Object.keys(m.hubClaimed).length} / 3&lt;/span&gt;
-        &lt;span class=&quot;ex-small&quot;&gt;Shared Personal Manual cap&lt;/span&gt;
+        &lt;span class=&quot;hub-limit-v&quot;&gt;${openPositionsCount} / 2&lt;/span&gt;
+        &lt;span class=&quot;ex-small&quot;&gt;${maxPosReached ? &#x27;Cap reached (blocks open)&#x27; : &#x27;1 slot available&#x27;}&lt;/span&gt;
       &lt;/div&gt;
-      &lt;div class=&quot;hub-limit-card${killHalted ? &#x27; fail&#x27; : &#x27;&#x27;}&quot;&gt;
-        &lt;span class=&quot;hub-limit-k&quot;&gt;Personal Kill Switch&lt;/span&gt;
-        &lt;span class=&quot;hub-limit-v&quot;&gt;${killHalted ? &#x27;HALTED&#x27; : &#x27;ARMED · READY&#x27;}&lt;/span&gt;
-        &lt;div class=&quot;at-inline&quot; style=&quot;margin-top:2px&quot;&gt;
-          ${exButton(limitsMissing ? &#x27;Restore Limit&#x27; : &#x27;Sim Unset Limit&#x27;, &#x27;hub-unset-toggle&#x27;, &#x27;&#x27;)}
-          ${exButton(killHalted ? &#x27;Reset Kill Switch&#x27; : &#x27;Kill Switch&#x27;, &#x27;hub-kill-toggle&#x27;, &#x27;&#x27;)}
-        &lt;/div&gt;
+      &lt;div class=&quot;hub-limit-card${killHalted || hubDown || staleQuote ? &#x27; fail&#x27; : &#x27;&#x27;}&quot;&gt;
+        &lt;span class=&quot;hub-limit-k&quot;&gt;Kill Switch · Hub Health&lt;/span&gt;
+        &lt;span class=&quot;hub-limit-v&quot;&gt;${killHalted ? &#x27;HALTED&#x27; : hubDown ? &#x27;HUB 503 DOWN&#x27; : staleQuote ? &#x27;QUOTE STALE&#x27; : &#x27;ARMED · OK&#x27;}&lt;/span&gt;
+        &lt;span class=&quot;ex-small&quot;&gt;${hubDown ? &#x27;Exits &amp; 15:15 flat stay ON&#x27; : &#x27;control-api :4001 · Signer :4181&#x27;}&lt;/span&gt;
       &lt;/div&gt;
     &lt;/div&gt;`;
 
@@ -3676,17 +3723,17 @@ html&gt;body{padding:0}&lt;/style&gt;
         [&#x27;setups&#x27;, `Trade Setups (${teamHubSetups.length})`],
         [&#x27;news&#x27;, `Grok Intelligence &amp; News (${teamHubNews.length})`],
         [&#x27;scorecard&#x27;, &#x27;Scorecard &amp; Promotion Gate&#x27;],
-        [&#x27;infra&#x27;, &#x27;Guardrails &amp; Architecture&#x27;]
+        [&#x27;infra&#x27;, &#x27;Guardrails &amp; Open Calls&#x27;]
       ].map(([k, lbl]) =&gt; `&lt;button type=&quot;button&quot; class=&quot;cursor-interaction&quot; data-ex-action=&quot;hub-tab&quot; data-ex-value=&quot;${k}&quot;${m.hubTab === k ? &#x27; aria-current=&quot;page&quot;&#x27; : &#x27;&#x27;}&gt;${lbl}&lt;/button&gt;`).join(&#x27;&#x27;)}
     &lt;/div&gt;`;
 
-    const phaseNotice = isPhase1
-      ? exAlert(&#x27;&lt;strong&gt;Phase 1 Shadow &amp;amp; Scorecard Mode (Trade Button OFF):&lt;/strong&gt; Grok bots stream briefs and setups into &lt;code&gt;ardidtrade-team-hub&lt;/code&gt; while the Scorecard evaluates taken, skipped, and expired setups causally. One-click execution unlocks in Phase 2A only after clearing the written Promotion Gate.&#x27;, &#x27;warning&#x27;, &#x27;shield-check&#x27;)
-      : limitsMissing
-        ? exAlert(&#x27;&lt;strong&gt;FAIL-CLOSED GUARD ACTIVE:&lt;/strong&gt; One or more mandatory Personal risk limits (&lt;code&gt;maxLossPerTradeUsd&lt;/code&gt;, &lt;code&gt;maxDailyLossUsd&lt;/code&gt;, &lt;code&gt;maxOpenPositions&lt;/code&gt;, or Kill Switch) is UNSET. Both UI and &lt;code&gt;control-api&lt;/code&gt; refuse execution.&#x27;, &#x27;danger&#x27;, &#x27;alert-triangle&#x27;)
-        : killHalted
-          ? exAlert(&#x27;&lt;strong&gt;PERSONAL KILL SWITCH ENGAGED:&lt;/strong&gt; All new Team Hub &amp;amp; Personal Manual entries are halted in &lt;code&gt;control-api&lt;/code&gt;. Active exits and 15:15 ET flatten protection remain armed.&#x27;, &#x27;danger&#x27;, &#x27;alert-triangle&#x27;)
-          : &#x27;&#x27;;
+    const topBanners = [
+      hubDown ? exAlert(&#x27;&lt;strong&gt;HUB DOWN — FAIL-CLOSED (503 OPERATOR_HUB_UNAVAILABLE):&lt;/strong&gt; &lt;code&gt;ardidtrade-team-hub&lt;/code&gt; (&lt;code&gt;127.0.0.1:4060&lt;/code&gt;) is unreachable. ALL new Hub openings fail closed in both UI and &lt;code&gt;control-api&lt;/code&gt;. &lt;strong&gt;Existing open positions’ R-trails, stops, manual closes, and 15:15 ET flatten in &lt;code&gt;control-api&lt;/code&gt; continue running independently!&lt;/strong&gt;&#x27;, &#x27;danger&#x27;, &#x27;alert-triangle&#x27;) : &#x27;&#x27;,
+      staleQuote ? exAlert(&#x27;&lt;strong&gt;STALE MARKET DATA — FAIL-CLOSED (409 OPERATOR_QUOTE_STALE):&lt;/strong&gt; Live Massive (:4050) quote age is &lt;code&gt;14s &amp;gt; 10s&lt;/code&gt; (or local ThetaData :25504 &lt;code&gt;&amp;gt; 5s&lt;/code&gt;). Openings blocked until fresh quotes resume.&#x27;, &#x27;danger&#x27;, &#x27;alert-triangle&#x27;) : &#x27;&#x27;,
+      limitsMissing ? exAlert(&#x27;&lt;strong&gt;MANDATORY PERSONAL LIMIT UNSET (409 OPERATOR_RISK_LIMITS_UNCONFIGURED):&lt;/strong&gt; One or more of the 5 mandatory controls (&lt;code&gt;$149&lt;/code&gt; max loss, &lt;code&gt;$3k/$6k&lt;/code&gt; notional cap, &lt;code&gt;$300&lt;/code&gt; daily halt, &lt;code&gt;2&lt;/code&gt; max open, kill switch) is UNSET. Trade button hard-disabled fail-closed.&#x27;, &#x27;danger&#x27;, &#x27;alert-triangle&#x27;) : &#x27;&#x27;,
+      killHalted ? exAlert(&#x27;&lt;strong&gt;PERSONAL KILL SWITCH ENGAGED:&lt;/strong&gt; All new Team Hub &amp;amp; Personal Manual entries are halted in &lt;code&gt;control-api&lt;/code&gt;. Active R-exits &amp;amp; 15:15 ET flatten remain armed.&#x27;, &#x27;danger&#x27;, &#x27;alert-triangle&#x27;) : &#x27;&#x27;,
+      isPhase1 ? exAlert(&#x27;&lt;strong&gt;Phase 1 Shadow &amp;amp; Scorecard Mode (Trade Button OFF):&lt;/strong&gt; Grok bots stream briefs and setups into &lt;code&gt;ardidtrade-team-hub&lt;/code&gt; (:4060) while the Scorecard evaluates taken, skipped, and expired setups causally. One-click plain LIMIT equities unlock in Phase 2A only after clearing the written Promotion Gate.&#x27;, &#x27;warning&#x27;, &#x27;shield-check&#x27;) : &#x27;&#x27;
+    ].filter(Boolean).join(&#x27;&#x27;);
 
     let content = &#x27;&#x27;;
     if (m.hubTab === &#x27;setups&#x27;) {
@@ -3696,49 +3743,71 @@ html&gt;body{padding:0}&lt;/style&gt;
           ? exBadge(&#x27;LIVE CLAIMED&#x27;, &#x27;good&#x27;)
           : m.hubDismissed[s.id]
             ? exBadge(&#x27;SKIPPED · SCORED&#x27;, &#x27;&#x27;)
-            : s.blockerCode === &#x27;BREAKDOWN_GUARD&#x27;
-              ? exBadge(&#x27;PHASE 2B · BREAKDOWN&#x27;, &#x27;warn&#x27;)
-              : s.blockerCode === &#x27;HTB_BLOCKED&#x27;
-                ? exBadge(&#x27;BLOCKED · HTB&#x27;, &#x27;bad&#x27;)
-                : s.blockerCode === &#x27;BOT_CONFLICT&#x27;
-                  ? exBadge(&#x27;BLOCKED · BOT 2A&#x27;, &#x27;bad&#x27;)
-                  : isPhase1
-                    ? exBadge(&#x27;SHADOW · TRADE OFF&#x27;, &#x27;warn&#x27;)
-                    : exBadge(&#x27;READY · 2-STEP&#x27;, &#x27;good&#x27;);
-        return `&lt;tr class=&quot;hub-queue-row${isSel ? &#x27; is-selected&#x27; : &#x27;&#x27;}&quot; data-ex-action=&quot;hub-setup&quot; data-ex-value=&quot;${s.id}&quot;&gt;
-          &lt;td&gt;&lt;strong&gt;${esc(s.symbol)}&lt;/strong&gt;&lt;div class=&quot;ex-small&quot;&gt;${esc(s.author)} · ${esc(s.orderKind)}&lt;/div&gt;&lt;/td&gt;
+            : s.blockerCode === &#x27;EXPIRED&#x27;
+              ? exBadge(&#x27;EXPIRED · 409&#x27;, &#x27;bad&#x27;)
+              : s.blockerCode === &#x27;OPTIONS_DISPLAY_ONLY&#x27;
+                ? exBadge(&#x27;DISPLAY ONLY · OC-3&#x27;, &#x27;accent&#x27;)
+                : s.blockerCode === &#x27;BREAKDOWN_GUARD&#x27;
+                  ? exBadge(&#x27;PHASE 2B · BREAKDOWN&#x27;, &#x27;warn&#x27;)
+                  : s.blockerCode === &#x27;HTB_BLOCKED&#x27;
+                    ? exBadge(&#x27;BLOCKED · HTB&#x27;, &#x27;bad&#x27;)
+                    : s.blockerCode === &#x27;BOT_CONFLICT&#x27;
+                      ? exBadge(&#x27;BLOCKED · BOT 1&#x27;, &#x27;bad&#x27;)
+                      : hubDown
+                        ? exBadge(&#x27;HUB DOWN · 503&#x27;, &#x27;bad&#x27;)
+                        : staleQuote
+                          ? exBadge(&#x27;QUOTE STALE · 409&#x27;, &#x27;warn&#x27;)
+                          : isPhase1
+                            ? exBadge(&#x27;SHADOW · TRADE OFF&#x27;, &#x27;warn&#x27;)
+                            : exBadge(&#x27;READY · 2-STEP&#x27;, &#x27;good&#x27;);
+        const typeBadge = s.asset === &#x27;options&#x27;
+          ? exBadge(`OPT · ${s.legs ? s.legs.length : 1}L`, &#x27;accent&#x27;)
+          : exBadge(&#x27;STOCK&#x27;, &#x27;&#x27;);
+        const legsSub = s.asset === &#x27;options&#x27; &amp;&amp; s.legs
+          ? s.legs.map(l =&gt; `${l.action===&#x27;BUY_TO_OPEN&#x27;?&#x27;+&#x27;:&#x27;-&#x27;}${l.ratio} ${l.strike}${l.right}`).join(&#x27; / &#x27;)
+          : `$${s.notional.toLocaleString(&#x27;en-US&#x27;,{maximumFractionDigits:0})}`;
+        return `&lt;tr class=&quot;hub-queue-row${isSel ? &#x27; is-selected&#x27; : &#x27;&#x27;}${s.blockerCode === &#x27;EXPIRED&#x27; || m.hubDismissed[s.id] ? &#x27; is-dim&#x27; : &#x27;&#x27;}&quot; data-ex-action=&quot;hub-setup&quot; data-ex-value=&quot;${s.id}&quot;&gt;
+          &lt;td&gt;&lt;strong&gt;${esc(s.symbol)}&lt;/strong&gt; ${typeBadge}&lt;div class=&quot;ex-small&quot;&gt;${esc(s.author)} · ${esc(legsSub)}&lt;/div&gt;&lt;/td&gt;
           &lt;td&gt;${exBadge(s.direction, s.direction === &#x27;SHORT&#x27; ? &#x27;bad&#x27; : &#x27;good&#x27;)}&lt;/td&gt;
           &lt;td class=&quot;at-mono&quot;&gt;$${s.entryLimit.toFixed(2)}&lt;div class=&quot;ex-small&quot;&gt;Stop $${s.stopPrice.toFixed(2)}&lt;/div&gt;&lt;/td&gt;
-          &lt;td class=&quot;at-mono&quot;&gt;$${s.maxLossUsd.toFixed(2)}&lt;div class=&quot;ex-small&quot;&gt;until ${esc(s.validUntil)}&lt;/div&gt;&lt;/td&gt;
+          &lt;td class=&quot;at-mono&quot;&gt;-$${s.maxLossUsd.toFixed(2)}&lt;div class=&quot;ex-small&quot;&gt;${esc(s.validUntil)}&lt;/div&gt;&lt;/td&gt;
           &lt;td&gt;${stBadge}&lt;/td&gt;
         &lt;/tr&gt;`;
       }).join(&#x27;&#x27;);
 
       const simSpot = (sel.entryLimit * (1 + (sel.direction === &#x27;SHORT&#x27; ? -1 : 1) * (m.hubSpotDriftBps / 10000))).toFixed(2);
-      const driftBadge = driftExceeded
-        ? exBadge(`DRIFT ${m.hubSpotDriftBps} bps &gt; 15 bps BLOCKED`, &#x27;bad&#x27;)
-        : exBadge(`DRIFT ${m.hubSpotDriftBps} bps ≤ 15 bps OK`, &#x27;good&#x27;);
+      const driftBadge = staleQuote
+        ? exBadge(&#x27;QUOTE STALE (14s &gt; 10s)&#x27;, &#x27;bad&#x27;)
+        : driftExceeded
+          ? exBadge(`DRIFT ${m.hubSpotDriftBps} bps &gt; 15 bps BLOCKED`, &#x27;bad&#x27;)
+          : exBadge(`DRIFT ${m.hubSpotDriftBps} bps ≤ 15 bps OK`, &#x27;good&#x27;);
 
       let actionBlock = &#x27;&#x27;;
       if (claimed) {
-        actionBlock = `${exAlert(`&lt;strong&gt;LIVE ORDER CLAIMED (${esc(claimed.orderId)}):&lt;/strong&gt; Server-side &lt;code&gt;OperatorHubSetupClaim&lt;/code&gt; locked setup &lt;code&gt;${esc(sel.id)}&lt;/code&gt; at ${esc(claimed.at)}. Auto-cancel armed at ${esc(sel.validUntil)}; 5-step Dynamic R-Exit + 15:15 ET flatten active in &lt;code&gt;control-api&lt;/code&gt;.`, &#x27;positive&#x27;, &#x27;check-circle&#x27;)}
+        actionBlock = `${exAlert(`&lt;strong&gt;LIVE ORDER CLAIMED (${esc(claimed.orderId)}):&lt;/strong&gt; Server-side &lt;code&gt;OperatorHubSetupClaim&lt;/code&gt; locked &lt;code&gt;${esc(sel.id)}&lt;/code&gt; at ${esc(claimed.at)} on Webull •••• AUO8. Auto-cancel armed at ${esc(sel.validUntil)}; 5-step Dynamic R-Exit + 15:15 ET flatten active in &lt;code&gt;control-api&lt;/code&gt;.`, &#x27;positive&#x27;, &#x27;check-circle&#x27;)}
           ${m.hubDuplicateMsg[sel.id] ? exAlert(esc(m.hubDuplicateMsg[sel.id]), &#x27;danger&#x27;, &#x27;alert-triangle&#x27;) : &#x27;&#x27;}
           &lt;div class=&quot;at-inline&quot;&gt;${exButton(&#x27;Test Duplicate Click (Server 409)&#x27;, &#x27;hub-dup-test&#x27;, sel.id)}&lt;/div&gt;`;
       } else if (dismissed) {
-        actionBlock = exAlert(`&lt;strong&gt;SKIPPED &amp;amp; RECORDED IN SCORECARD:&lt;/strong&gt; Reason: &quot;${esc(dismissed.reason)}&quot;. Hub Scorecard continues tracking ${esc(sel.symbol)} causally via ${esc(sel.asset === &#x27;options&#x27; ? &#x27;local ThetaData :25504&#x27; : &#x27;Massive NBBO&#x27;)} to measure recommendation quality.`, &#x27;&#x27;, &#x27;info&#x27;);
+        actionBlock = exAlert(`&lt;strong&gt;SKIPPED &amp;amp; RECORDED IN SCORECARD:&lt;/strong&gt; Reason: &quot;${esc(dismissed.reason)}&quot;. Hub Scorecard continues tracking ${esc(sel.symbol)} causally via ${esc(sel.asset === &#x27;options&#x27; ? &#x27;local ThetaData :25504&#x27; : &#x27;Massive :4050&#x27;)}.`, &#x27;&#x27;, &#x27;info&#x27;);
+      } else if (hubDown) {
+        actionBlock = exAlert(&#x27;&lt;strong&gt;HUB DOWN (503 OPERATOR_HUB_UNAVAILABLE):&lt;/strong&gt; New Hub openings fail closed while &lt;code&gt;127.0.0.1:4060&lt;/code&gt; is unreachable. Existing open R-exits &amp;amp; 15:15 ET flatten stay armed in &lt;code&gt;control-api&lt;/code&gt;.&#x27;, &#x27;danger&#x27;, &#x27;alert-triangle&#x27;);
+      } else if (staleQuote) {
+        actionBlock = exAlert(`&lt;strong&gt;STALE QUOTE (409 OPERATOR_QUOTE_STALE):&lt;/strong&gt; Live ${sel.asset === &#x27;options&#x27; ? &#x27;local ThetaData :25504 (&gt;5s)&#x27; : &#x27;Massive :4050 (&gt;10s)&#x27;} feed is stale. Trade button hard-disabled fail-closed.`, &#x27;danger&#x27;, &#x27;alert-triangle&#x27;);
       } else if (sel.blockedReason) {
-        actionBlock = exAlert(esc(sel.blockedReason), sel.blockerCode === &#x27;BREAKDOWN_GUARD&#x27; ? &#x27;warning&#x27; : &#x27;danger&#x27;, &#x27;shield-alert&#x27;);
+        actionBlock = exAlert(esc(sel.blockedReason), sel.blockerCode === &#x27;BREAKDOWN_GUARD&#x27; || sel.blockerCode === &#x27;OPTIONS_DISPLAY_ONLY&#x27; ? &#x27;warning&#x27; : &#x27;danger&#x27;, &#x27;shield-alert&#x27;);
       } else if (isPhase1) {
         actionBlock = exAlert(&#x27;&lt;strong&gt;Trade Button Disabled in Phase 1:&lt;/strong&gt; Setup is logged for live causal Scorecard evaluation only. Switch to Phase 2A preview above to inspect the 2-step confirmation flow.&#x27;, &#x27;warning&#x27;, &#x27;lock&#x27;);
       } else if (limitsMissing || killHalted) {
-        actionBlock = exAlert(&#x27;&lt;strong&gt;Execution Blocked by Personal Guardrails:&lt;/strong&gt; Resolve unset limit or active kill switch in the guardrails bar above.&#x27;, &#x27;danger&#x27;, &#x27;shield-alert&#x27;);
+        actionBlock = exAlert(&#x27;&lt;strong&gt;Execution Blocked by Personal Guardrails:&lt;/strong&gt; Resolve unset limit (409) or active kill switch in the guardrails bar above.&#x27;, &#x27;danger&#x27;, &#x27;shield-alert&#x27;);
+      } else if (maxPosReached || notionalBreach) {
+        actionBlock = exAlert(&#x27;&lt;strong&gt;Capacity Cap Reached:&lt;/strong&gt; Max Open Positions (2/2) or Notional Exposure Cap ($3,000/trade · $6,000 open) blocks additional openings.&#x27;, &#x27;danger&#x27;, &#x27;shield-alert&#x27;);
       } else if (driftExceeded) {
-        actionBlock = exAlert(`&lt;strong&gt;PRICE DRIFT EXCEEDED (${m.hubSpotDriftBps} bps &amp;gt; 15 bps unified limit, LD-6):&lt;/strong&gt; Entry disabled in both UI and &lt;code&gt;control-api&lt;/code&gt;. Reset drift or customize in Personal Order.`, &#x27;danger&#x27;, &#x27;alert-triangle&#x27;);
+        actionBlock = exAlert(`&lt;strong&gt;SYMMETRIC DRIFT EXCEEDED (${m.hubSpotDriftBps} bps &amp;gt; 15 bps · LD-6):&lt;/strong&gt; &lt;code&gt;|refPrice - limitPrice| / limitPrice × 10000 &amp;gt; 15&lt;/code&gt;. Entry disabled in UI &amp;amp; &lt;code&gt;control-api&lt;/code&gt;.`, &#x27;danger&#x27;, &#x27;alert-triangle&#x27;);
       } else if (m.hubConfirmFor === sel.id) {
         actionBlock = `&lt;div class=&quot;hub-confirm-box&quot;&gt;
           &lt;strong&gt;Step 2 of 2 · Confirm LIVE ${esc(sel.direction)} Order (LD-2)&lt;/strong&gt;
-          &lt;div class=&quot;ex-small&quot;&gt;${esc(sel.symbol)} · ${sel.qty} ${sel.asset === &#x27;options&#x27; ? &#x27;contracts&#x27; : &#x27;shares&#x27;} · PLAIN LIMIT $${sel.entryLimit.toFixed(2)} · Mandatory Stop $${sel.stopPrice.toFixed(2)} (Max Loss $${sel.maxLossUsd.toFixed(2)}) · Auto-cancel unfilled at ${esc(sel.validUntil)} · 15:15 ET flatten.&lt;/div&gt;
-          &lt;div class=&quot;ex-small&quot;&gt;Routes through existing loopback Human Signer (&lt;code&gt;127.0.0.1:4181&lt;/code&gt;) + server-side &lt;code&gt;OperatorHubSetupClaim&lt;/code&gt; lock.&lt;/div&gt;
+          &lt;div class=&quot;ex-small&quot;&gt;Webull •••• AUO8 · ${esc(sel.symbol)} · ${sel.qty} sh · PLAIN LIMIT $${sel.entryLimit.toFixed(2)} ($${sel.notional.toLocaleString(&#x27;en-US&#x27;,{minimumFractionDigits:2})} &amp;lt; $3k cap) · Mandatory Stop $${sel.stopPrice.toFixed(2)} (Max Loss -$${sel.maxLossUsd.toFixed(2)} &amp;lt; $149 cap) · Auto-cancel ${esc(sel.validUntil)} · 15:15 ET flatten.&lt;/div&gt;
+          &lt;div class=&quot;ex-small&quot;&gt;Loopback Human Signer (&lt;code&gt;127.0.0.1:4181&lt;/code&gt;) + server-side &lt;code&gt;OperatorHubSetupClaim&lt;/code&gt; + Hub &lt;code&gt;:4060&lt;/code&gt; attestation check.&lt;/div&gt;
           &lt;div class=&quot;at-inline&quot;&gt;
             ${exButton(&#x27;Confirm LIVE Order&#x27;, &#x27;hub-confirm-live&#x27;, sel.id, true)}
             ${exButton(&#x27;Cancel&#x27;, &#x27;hub-confirm-cancel&#x27;, &#x27;&#x27;)}
@@ -3746,7 +3815,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         &lt;/div&gt;`;
       } else {
         actionBlock = `&lt;div class=&quot;ex-stack&quot; style=&quot;gap:6px&quot;&gt;
-          ${exButton(`Approve &amp; Trade (${sel.direction})`, &#x27;hub-confirm-open&#x27;, sel.id, true, !canTradeBase)}
+          ${exButton(`Approve &amp; Trade (${sel.direction} · ${sel.qty} sh)`, &#x27;hub-confirm-open&#x27;, sel.id, true, !canTradeBase)}
           &lt;div class=&quot;hub-btn-row&quot;&gt;
             ${exButton(&#x27;Dismiss / Skip&#x27;, &#x27;hub-dismiss-open&#x27;, sel.id)}
             ${exButton(&#x27;Customize in Personal&#x27;, &#x27;hub-customize&#x27;, sel.id)}
@@ -3757,51 +3826,72 @@ html&gt;body{padding:0}&lt;/style&gt;
       const dismissPanel = m.hubDismissFor === sel.id &amp;&amp; !dismissed &amp;&amp; !claimed ? `&lt;div class=&quot;hub-confirm-box&quot; style=&quot;margin-top:8px&quot;&gt;
         &lt;strong&gt;Skip setup &amp;amp; log reason for Scorecard&lt;/strong&gt;
         &lt;div class=&quot;at-inline&quot;&gt;
-          ${[&#x27;Too extended / chasing&#x27;, &#x27;Spread too wide&#x27;, &#x27;Disagree with thesis&#x27;, &#x27;Near daily risk cap&#x27;].map(r =&gt;
+          ${[&#x27;Price ran&#x27;, &#x27;Bad R:R&#x27;, &#x27;Too risky&#x27;, &#x27;Near $300 daily cap&#x27;].map(r =&gt;
             exButton(r, &#x27;hub-dismiss-confirm&#x27;, sel.id + &#x27;|&#x27; + r)
           ).join(&#x27;&#x27;)}
           ${exButton(&#x27;Cancel&#x27;, &#x27;hub-dismiss-cancel&#x27;, &#x27;&#x27;)}
         &lt;/div&gt;
       &lt;/div&gt;` : &#x27;&#x27;;
 
+      const optionLegsPanel = sel.asset === &#x27;options&#x27; &amp;&amp; sel.legs ? panel(
+        `Option Legs · ${sel.optionStrategy || &#x27;Option&#x27;} (${sel.legs.length} Leg${sel.legs.length &gt; 1 ? &#x27;s&#x27; : &#x27;&#x27;})`,
+        exTable(
+          &#x27;Option legs&#x27;,
+          [&#x27;Leg&#x27;, &#x27;Action&#x27;, &#x27;Exact Contract (OCC)&#x27;, &#x27;Expiry&#x27;, &#x27;Ratio&#x27;, &#x27;Bid × Ask&#x27;, &#x27;Δ / IV&#x27;],
+          sel.legs.map(l =&gt; `&lt;tr&gt;
+            &lt;td class=&quot;at-mono&quot;&gt;&lt;strong&gt;#${l.legNo}&lt;/strong&gt;&lt;/td&gt;
+            &lt;td&gt;${exBadge(l.action, l.action === &#x27;BUY_TO_OPEN&#x27; ? &#x27;good&#x27; : &#x27;bad&#x27;)}&lt;/td&gt;
+            &lt;td&gt;&lt;strong&gt;${esc(l.contract)}&lt;/strong&gt;&lt;div class=&quot;ex-small at-mono&quot;&gt;${esc(l.occ)}&lt;/div&gt;&lt;/td&gt;
+            &lt;td class=&quot;at-mono&quot;&gt;${esc(l.expiry)}&lt;/td&gt;
+            &lt;td class=&quot;at-mono&quot;&gt;×${esc(l.ratio)}&lt;/td&gt;
+            &lt;td class=&quot;at-mono&quot;&gt;${esc(l.bid)} × ${esc(l.ask)}&lt;/td&gt;
+            &lt;td class=&quot;at-mono&quot;&gt;${esc(l.delta)} · ${esc(l.iv)}&lt;/td&gt;
+          &lt;/tr&gt;`).join(&#x27;&#x27;)
+        ),
+        `${sel.optionNetEffect || &#x27;&#x27;} · Priced exclusively via local ThetaData 127.0.0.1:25504 (LD-8) · Display-Only in Phase 2A (OC-3)`
+      ) : &#x27;&#x27;;
+
       content = `&lt;div class=&quot;ex-research-layout&quot;&gt;
         &lt;div class=&quot;ex-stack&quot;&gt;
-          ${panel(&#x27;Live Grok Setup Proposals · 10:42:00 ET&#x27;, exTable(&#x27;Grok setup queue&#x27;, [&#x27;Setup / Grok Bot&#x27;, &#x27;Side&#x27;, &#x27;Limit / Stop&#x27;, &#x27;Max Loss / Expiry&#x27;, &#x27;Gate State&#x27;], queueRows), &#x27;Click any row to inspect thesis, telemetry, R-exit ladder, and server-side guardrails&#x27;)}
+          ${panel(&#x27;Live Grok Setup Proposals · 10:42:00 ET&#x27;, exTable(&#x27;Grok setup queue&#x27;, [&#x27;Setup / Type / Legs&#x27;, &#x27;Side&#x27;, &#x27;Limit / Stop&#x27;, &#x27;Max Loss / Expiry&#x27;, &#x27;Gate State&#x27;], queueRows), &#x27;Explicit STOCK vs OPT (1L / 2L) indicators on every row · click any row to inspect option legs, telemetry, R-exit ladder &amp; server guards&#x27;)}
+          ${optionLegsPanel}
           ${panel(`${sel.symbol} · ${sel.direction} Brief &amp; Live Telemetry`, `&lt;div class=&quot;ex-body ex-stack&quot;&gt;
             &lt;div class=&quot;ex-stagebar&quot;&gt;
+              ${sel.asset === &#x27;options&#x27; ? exBadge(`OPTION · ${sel.legs ? sel.legs.length : 1}-LEG`, &#x27;accent&#x27;) : exBadge(&#x27;STOCK&#x27;, &#x27;&#x27;)}
               ${exBadge(sel.author, &#x27;accent&#x27;)}
               ${exBadge(sel.briefSource, &#x27;&#x27;)}
-              ${sel.asset === &#x27;options&#x27; ? exBadge(&#x27;Local ThetaData 127.0.0.1:25504 ONLY (LD-8)&#x27;, &#x27;accent&#x27;) : exBadge(sel.shortability, sel.blockerCode === &#x27;HTB_BLOCKED&#x27; ? &#x27;bad&#x27; : &#x27;good&#x27;)}
+              ${sel.asset === &#x27;options&#x27; ? exBadge(&#x27;Local ThetaData 127.0.0.1:25504 ONLY (LD-8 · Display-Only)&#x27;, &#x27;accent&#x27;) : exBadge(sel.shortability, sel.blockerCode === &#x27;HTB_BLOCKED&#x27; ? &#x27;bad&#x27; : &#x27;good&#x27;)}
             &lt;/div&gt;
             &lt;p class=&quot;ex-lead&quot;&gt;${esc(sel.thesis)}&lt;/p&gt;
             ${exFacts(sel.indicators)}
           &lt;/div&gt;`)}
-          ${panel(&#x27;Mandatory Dynamic R-Exit Ladder (Enforced in control-api)&#x27;, `&lt;div class=&quot;ex-body ex-stack&quot;&gt;
+          ${panel(&#x27;Mandatory Dynamic R-Exit Ladder (Enforced in control-api :4001)&#x27;, `&lt;div class=&quot;ex-body ex-stack&quot;&gt;
             &lt;div class=&quot;hub-ladder&quot;&gt;
               &lt;div class=&quot;hub-step&quot;&gt;&lt;strong&gt;1. Initial Stop&lt;/strong&gt;&lt;span&gt;$${sel.stopPrice.toFixed(2)}&lt;/span&gt;&lt;small&gt;Max -$${sel.maxLossUsd.toFixed(2)} (-1.0R)&lt;/small&gt;&lt;/div&gt;
               &lt;div class=&quot;hub-step&quot;&gt;&lt;strong&gt;2. Breakeven (+1R)&lt;/strong&gt;&lt;span&gt;$${sel.bePrice.toFixed(2)}&lt;/span&gt;&lt;small&gt;Move stop to $${sel.entryLimit.toFixed(2)}&lt;/small&gt;&lt;/div&gt;
               &lt;div class=&quot;hub-step&quot;&gt;&lt;strong&gt;3. 1R Dynamic Trail&lt;/strong&gt;&lt;span&gt;Active &amp;gt; +1R&lt;/span&gt;&lt;small&gt;${esc(sel.trailRule)}&lt;/small&gt;&lt;/div&gt;
               &lt;div class=&quot;hub-step&quot;&gt;&lt;strong&gt;4. Time Stop&lt;/strong&gt;&lt;span&gt;${esc(sel.timeStop)}&lt;/span&gt;&lt;small&gt;Exit stale trade&lt;/small&gt;&lt;/div&gt;
-              &lt;div class=&quot;hub-step&quot;&gt;&lt;strong&gt;5. EOD Flatten&lt;/strong&gt;&lt;span&gt;${esc(sel.eodFlatten)}&lt;/span&gt;&lt;small&gt;Server worker · flat&lt;/small&gt;&lt;/div&gt;
+              &lt;div class=&quot;hub-step&quot;&gt;&lt;strong&gt;5. EOD Flatten&lt;/strong&gt;&lt;span&gt;${esc(sel.eodFlatten)}&lt;/span&gt;&lt;small&gt;Runs if Hub down&lt;/small&gt;&lt;/div&gt;
             &lt;/div&gt;
-            &lt;p class=&quot;ex-small&quot;&gt;No static profit targets. Every approved Hub order attaches an immutable &lt;code&gt;PersonalExitPlan&lt;/code&gt; managed inside &lt;code&gt;control-api&lt;/code&gt;; unfilled entry orders auto-cancel at &lt;strong&gt;${esc(sel.validUntil)}&lt;/strong&gt;.&lt;/p&gt;
+            &lt;p class=&quot;ex-small&quot;&gt;No static profit targets. Every approved Hub order attaches an immutable &lt;code&gt;PersonalExitPlan&lt;/code&gt; inside &lt;code&gt;control-api&lt;/code&gt; (:4001) independent of &lt;code&gt;ardidtrade-team-hub&lt;/code&gt; (:4060); unfilled entries auto-cancel at &lt;strong&gt;${esc(sel.validUntil)}&lt;/strong&gt;.&lt;/p&gt;
           &lt;/div&gt;`)}
         &lt;/div&gt;
         &lt;aside class=&quot;ex-research-actions ex-stack&quot;&gt;
           ${panel(`Execution Rail · ${sel.symbol}`, `&lt;div class=&quot;ex-body ex-stack&quot;&gt;
-            &lt;div class=&quot;ex-stagebar&quot;&gt;${exBadge(sel.orderKind, sel.blockerCode === &#x27;BREAKDOWN_GUARD&#x27; ? &#x27;warn&#x27; : &#x27;accent&#x27;)}${driftBadge}&lt;/div&gt;
+            &lt;div class=&quot;ex-stagebar&quot;&gt;${sel.asset === &#x27;options&#x27; ? exBadge(`OPTION · ${sel.legs ? sel.legs.length : 1}L`, &#x27;accent&#x27;) : exBadge(&#x27;STOCK&#x27;, &#x27;&#x27;)}${exBadge(sel.orderKind, sel.blockerCode ? &#x27;warn&#x27; : &#x27;accent&#x27;)}${driftBadge}&lt;/div&gt;
+            ${sel.asset === &#x27;options&#x27; &amp;&amp; sel.legs ? `&lt;div class=&quot;ex-small&quot; style=&quot;padding:7px 9px;border:1px solid var(--at-line);border-radius:6px;background:var(--at-soft)&quot;&gt;&lt;strong&gt;Legs (${sel.legs.length}):&lt;/strong&gt; ${sel.legs.map(l =&gt; `${l.action===&#x27;BUY_TO_OPEN&#x27;?&#x27;BUY&#x27;:&#x27;SELL&#x27;} ${l.ratio}× ${esc(l.contract)}`).join(&#x27; · &#x27;)}&lt;/div&gt;` : &#x27;&#x27;}
             ${exFacts([
-              [&#x27;Account Book&#x27;, &#x27;Personal Manual · Webull •••• 4821&#x27;],
-              [&#x27;Entry Limit&#x27;, `&lt;span class=&quot;at-mono&quot;&gt;$${sel.entryLimit.toFixed(2)}&lt;/span&gt; (Sim spot $${simSpot})`],
-              [&#x27;Size &amp; Notional&#x27;, `&lt;span class=&quot;at-mono&quot;&gt;${sel.qty} ${sel.asset === &#x27;options&#x27; ? &#x27;contracts&#x27; : &#x27;sh&#x27;} · $${sel.notional.toLocaleString(&#x27;en-US&#x27;, {minimumFractionDigits:2})}&lt;/span&gt;`],
-              [&#x27;Mandatory Max Loss&#x27;, `&lt;span class=&quot;at-mono at-bad&quot;&gt;-$${sel.maxLossUsd.toFixed(2)} (-1.0R)&lt;/span&gt; · cap $250`],
+              [&#x27;Account Book&#x27;, &#x27;PERSONAL_MANUAL · Webull LIVE •••• AUO8&#x27;],
+              [&#x27;Entry Limit&#x27;, `&lt;span class=&quot;at-mono&quot;&gt;$${sel.entryLimit.toFixed(2)}&lt;/span&gt; (${staleQuote ? &#x27;&lt;span class=&quot;at-bad&quot;&gt;STALE 14s&lt;/span&gt;&#x27; : &#x27;Sim ref $&#x27; + simSpot})`],
+              [&#x27;Size &amp; Notional&#x27;, `&lt;span class=&quot;at-mono&quot;&gt;${sel.qty} ${sel.asset === &#x27;options&#x27; ? &#x27;ct&#x27; : &#x27;sh&#x27;} · $${sel.notional.toLocaleString(&#x27;en-US&#x27;, {minimumFractionDigits:2})}&lt;/span&gt; (cap $3k)`],
+              [&#x27;Mandatory Max Loss&#x27;, `&lt;span class=&quot;at-mono at-bad&quot;&gt;-$${sel.maxLossUsd.toFixed(2)}&lt;/span&gt; (team cap $149)`],
               [&#x27;Entry Auto-Cancel&#x27;, `&lt;span class=&quot;at-mono&quot;&gt;${esc(sel.validUntil)}&lt;/span&gt; (server worker)`],
-              [&#x27;Double-Click Lock&#x27;, claimed ? &#x27;LOCKED (OperatorHubSetupClaim)&#x27; : &#x27;Server DB unique claim on submit&#x27;]
+              [&#x27;Hub Verify (:4060)&#x27;, hubDown ? &#x27;&lt;span class=&quot;at-bad&quot;&gt;503 UNREACHABLE&lt;/span&gt;&#x27; : &#x27;Signed attestation + DB claim lock&#x27;]
             ])}
             &lt;div class=&quot;ex-stack&quot; style=&quot;gap:6px&quot;&gt;
-              &lt;span class=&quot;ex-small&quot;&gt;&lt;strong&gt;Unified 15 bps Drift Simulator (LD-6):&lt;/strong&gt;&lt;/span&gt;
+              &lt;span class=&quot;ex-small&quot;&gt;&lt;strong&gt;Symmetric 15 bps Drift (&lt;code&gt;|ref-limit|/limit×10⁴&lt;/code&gt;):&lt;/strong&gt;&lt;/span&gt;
               &lt;div class=&quot;hub-btn-row&quot;&gt;
-                ${exButton(&#x27;2 bps (PASS)&#x27;, &#x27;hub-drift&#x27;, &#x27;2&#x27;, m.hubSpotDriftBps === 2)}
+                ${exButton(&#x27;3 bps (PASS)&#x27;, &#x27;hub-drift&#x27;, &#x27;3&#x27;, m.hubSpotDriftBps === 3)}
                 ${exButton(&#x27;12 bps (PASS)&#x27;, &#x27;hub-drift&#x27;, &#x27;12&#x27;, m.hubSpotDriftBps === 12)}
                 ${exButton(&#x27;22 bps (BLOCK)&#x27;, &#x27;hub-drift&#x27;, &#x27;22&#x27;, m.hubSpotDriftBps === 22)}
               &lt;/div&gt;
@@ -3823,11 +3913,12 @@ html&gt;body{padding:0}&lt;/style&gt;
         &lt;p class=&quot;ex-small&quot; style=&quot;margin:0&quot;&gt;${esc(n.detail)}&lt;/p&gt;
       &lt;/div&gt;`).join(&#x27;&#x27;);
       const moversRows = [
-        [&#x27;META&#x27;, &#x27;+1.84%&#x27;, &#x27;$612.46&#x27;, &#x27;1.52×&#x27;, &#x27;Leading mega-cap · Long setup active&#x27;],
-        [&#x27;XLU&#x27;, &#x27;+0.92%&#x27;, &#x27;$81.30&#x27;, &#x27;1.21×&#x27;, &#x27;Defensive rotation bid&#x27;],
-        [&#x27;NVDA&#x27;, &#x27;-2.18%&#x27;, &#x27;$136.88&#x27;, &#x27;1.84×&#x27;, &#x27;Failed VWAP · Short setup active&#x27;],
-        [&#x27;AMD&#x27;, &#x27;-1.75%&#x27;, &#x27;$129.40&#x27;, &#x27;1.41×&#x27;, &#x27;Watching $128.50 breakdown (Phase 2B)&#x27;],
-        [&#x27;SMCI&#x27;, &#x27;-3.40%&#x27;, &#x27;$44.82&#x27;, &#x27;2.65×&#x27;, &#x27;HTB short blocked by LD-1&#x27;]
+        [&#x27;AAPL&#x27;, &#x27;+0.70%&#x27;, &#x27;$248.40&#x27;, &#x27;1.12×&#x27;, &#x27;Defensive rotation bid&#x27;],
+        [&#x27;XLP&#x27;, &#x27;+0.50%&#x27;, &#x27;$82.10&#x27;, &#x27;1.08×&#x27;, &#x27;Staples outperforming&#x27;],
+        [&#x27;NVDA&#x27;, &#x27;-2.14%&#x27;, &#x27;$134.55&#x27;, &#x27;1.82×&#x27;, &#x27;Failed VWAP · Pullback Short READY&#x27;],
+        [&#x27;AMD&#x27;, &#x27;-2.20%&#x27;, &#x27;$131.65&#x27;, &#x27;1.64×&#x27;, &#x27;Watching $131.00 breakdown (Phase 2B)&#x27;],
+        [&#x27;SMCI&#x27;, &#x27;-4.12%&#x27;, &#x27;$38.42&#x27;, &#x27;1.95×&#x27;, &#x27;HTB short blocked by LD-1&#x27;],
+        [&#x27;SOXL&#x27;, &#x27;-5.40%&#x27;, &#x27;$29.82&#x27;, &#x27;2.10×&#x27;, &#x27;Blocked — Bot 1 open position&#x27;]
       ].map(([sym, chg, px, rv, note]) =&gt; `&lt;tr&gt;&lt;td&gt;&lt;strong&gt;${sym}&lt;/strong&gt;&lt;/td&gt;&lt;td class=&quot;at-mono ${chg.startsWith(&#x27;+&#x27;) ? &#x27;at-good&#x27; : &#x27;at-bad&#x27;}&quot;&gt;${chg}&lt;/td&gt;&lt;td class=&quot;at-mono&quot;&gt;${px}&lt;/td&gt;&lt;td class=&quot;at-mono&quot;&gt;${rv}&lt;/td&gt;&lt;td&gt;${esc(note)}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;);
       content = `&lt;div class=&quot;ex-grid&quot;&gt;
         &lt;div class=&quot;ex-stack&quot;&gt;${panel(&#x27;Real-Time Grok Bot Intelligence &amp; News Feed (LD-4)&#x27;, `&lt;div class=&quot;ex-body&quot;&gt;${feedHtml}&lt;/div&gt;`, &#x27;Phase 1: Massive News + Grok Yellow manual briefs · Automated Fed &amp; Earnings APIs deferred to Phase 2B&#x27;)}&lt;/div&gt;
@@ -3840,30 +3931,32 @@ html&gt;body{padding:0}&lt;/style&gt;
           liveRows.push({id:s.id, date:&#x27;Today&#x27;, symbol:s.symbol, dir:s.direction, author:s.author, disposition:&#x27;TAKEN (LIVE)&#x27;, outcome:&#x27;OPEN&#x27;, pnl:&#x27;Active&#x27;, exit:&#x27;Monitoring R-Ladder&#x27;, rule:&#x27;Claimed in this wireframe session&#x27;});
         } else if (m.hubDismissed[s.id]) {
           liveRows.push({id:s.id, date:&#x27;Today&#x27;, symbol:s.symbol, dir:s.direction, author:s.author, disposition:&#x27;SKIPPED&#x27;, outcome:&#x27;TRACKING&#x27;, pnl:&#x27;Causal live&#x27;, exit:&#x27;Hypothetical R-Ladder&#x27;, rule:`Skipped (&quot;${m.hubDismissed[s.id].reason}&quot;); scored causally`});
+        } else if (s.blockerCode === &#x27;EXPIRED&#x27;) {
+          liveRows.push({id:s.id, date:&#x27;Today&#x27;, symbol:s.symbol, dir:s.direction, author:s.author, disposition:&#x27;EXPIRED&#x27;, outcome:&#x27;TRACKING&#x27;, pnl:&#x27;Causal live&#x27;, exit:&#x27;Window Closed 10:15&#x27;, rule:&#x27;Expired setup scored causally in Scorecard&#x27;});
         }
       }
       const allScoreRows = [...liveRows, ...teamHubScorecardBase].map(r =&gt; `&lt;tr&gt;
-        &lt;td&gt;&lt;strong&gt;${esc(r.symbol)}&lt;/strong&gt;&lt;div class=&quot;ex-small&quot;&gt;${esc(r.date)} · ${esc(r.author)}&lt;/div&gt;&lt;/td&gt;
+        &lt;td&gt;&lt;strong&gt;${esc(r.symbol)}&lt;/strong&gt; ${exBadge(r.symbol.includes(&#x27;517P&#x27;) || r.symbol.includes(&#x27;586/&#x27;) ? &#x27;OPTION&#x27; : &#x27;STOCK&#x27;, r.symbol.includes(&#x27;517P&#x27;) || r.symbol.includes(&#x27;586/&#x27;) ? &#x27;accent&#x27; : &#x27;&#x27;)}&lt;div class=&quot;ex-small&quot;&gt;${esc(r.date)} · ${esc(r.author)}&lt;/div&gt;&lt;/td&gt;
         &lt;td&gt;${exBadge(r.dir, r.dir === &#x27;SHORT&#x27; ? &#x27;bad&#x27; : &#x27;good&#x27;)}&lt;/td&gt;
         &lt;td&gt;${exBadge(r.disposition, r.disposition.startsWith(&#x27;TAKEN&#x27;) ? &#x27;accent&#x27; : r.disposition === &#x27;EXPIRED&#x27; ? &#x27;warn&#x27; : &#x27;&#x27;)}&lt;/td&gt;
         &lt;td class=&quot;at-mono ${r.outcome.startsWith(&#x27;+&#x27;) ? &#x27;at-good&#x27; : r.outcome.startsWith(&#x27;-&#x27;) ? &#x27;at-bad&#x27; : &#x27;&#x27;}&quot;&gt;${esc(r.outcome)}&lt;div class=&quot;ex-small&quot;&gt;${esc(r.pnl)}&lt;/div&gt;&lt;/td&gt;
         &lt;td&gt;${esc(r.exit)}&lt;div class=&quot;ex-small&quot;&gt;${esc(r.rule)}&lt;/div&gt;&lt;/td&gt;
       &lt;/tr&gt;`).join(&#x27;&#x27;);
       const gates = [
-        [&#x27;Completed Sessions&#x27;, &#x27;14 / 15&#x27;, 93, &#x27;warn&#x27;, &#x27;1 session remaining&#x27;],
-        [&#x27;Scored Setups (All Dispositions)&#x27;, &#x27;42 / 40&#x27;, 100, &#x27;good&#x27;, &#x27;PASS&#x27;],
-        [&#x27;Net Expectancy (after est. slippage)&#x27;, &#x27;+0.34R ≥ +0.15R&#x27;, 100, &#x27;good&#x27;, &#x27;PASS&#x27;],
+        [&#x27;Completed Sessions&#x27;, &#x27;11 / 15&#x27;, 73, &#x27;warn&#x27;, &#x27;4 sessions remaining&#x27;],
+        [&#x27;Scored Setups (All Dispositions)&#x27;, &#x27;34 / 40&#x27;, 85, &#x27;warn&#x27;, &#x27;6 setups remaining&#x27;],
+        [&#x27;Net Expectancy (at $149 unit)&#x27;, &#x27;+0.28R ≥ +0.15R&#x27;, 100, &#x27;good&#x27;, &#x27;PASS&#x27;],
         [&#x27;Profit Factor&#x27;, &#x27;1.62 ≥ 1.35&#x27;, 100, &#x27;good&#x27;, &#x27;PASS&#x27;],
-        [&#x27;Max Peak-to-Trough Drawdown&#x27;, &#x27;2.8R ≤ 6.0R&#x27;, 100, &#x27;good&#x27;, &#x27;PASS&#x27;],
-        [&#x27;+1R Breakeven Reach Rate&#x27;, &#x27;47.6% ≥ 40%&#x27;, 100, &#x27;good&#x27;, &#x27;PASS&#x27;],
+        [&#x27;Max Peak-to-Trough Drawdown&#x27;, &#x27;2.9R ≤ 6.0R&#x27;, 100, &#x27;good&#x27;, &#x27;PASS&#x27;],
+        [&#x27;+1R Breakeven Reach Rate&#x27;, &#x27;52.0% ≥ 40%&#x27;, 100, &#x27;good&#x27;, &#x27;PASS&#x27;],
         [&#x27;Julian Written Sign-Off&#x27;, &#x27;PENDING&#x27;, 0, &#x27;warn&#x27;, &#x27;Required to unlock Phase 2A&#x27;]
       ];
       content = `&lt;div class=&quot;ex-grid&quot;&gt;
         &lt;div class=&quot;ex-stack&quot;&gt;
-          ${panel(&#x27;Causal Recommendation Scorecard · Taken, Skipped &amp; Expired&#x27;, exTable(&#x27;Scorecard&#x27;, [&#x27;Setup&#x27;, &#x27;Side&#x27;, &#x27;Disposition&#x27;, &#x27;Outcome&#x27;, &#x27;R-Rule Evaluation&#x27;], allScoreRows), &#x27;Every setup (taken, skipped, or expired) is causally simulated against live Massive / local ThetaData (:25504) using Julian’s exact Stop → +1R BE → 1R Trail → Time Stop → 15:15 ET Flatten rules&#x27;)}
+          ${panel(&#x27;Causal Recommendation Scorecard · Taken, Skipped &amp; Expired&#x27;, exTable(&#x27;Scorecard&#x27;, [&#x27;Setup&#x27;, &#x27;Side&#x27;, &#x27;Disposition&#x27;, &#x27;Outcome&#x27;, &#x27;R-Rule Evaluation&#x27;], allScoreRows), &#x27;Every setup (taken, skipped, expired, or display-only) is causally simulated against live Massive :4050 / local ThetaData :25504 using Stop → +1R BE → 1R Trail → Time Stop → 15:15 ET Flatten at $149 risk unit&#x27;)}
         &lt;/div&gt;
         &lt;div class=&quot;ex-stack&quot;&gt;
-          ${panel(&#x27;Phase 1 → Phase 2A Promotion Gate&#x27;, `&lt;div class=&quot;ex-body ex-stack&quot;&gt;
+          ${panel(&#x27;Phase 1 → Phase 2A Promotion Gate (§8.1)&#x27;, `&lt;div class=&quot;ex-body ex-stack&quot;&gt;
             ${gates.map(([k, v, pct, tone, st]) =&gt; `&lt;div class=&quot;ex-stack&quot; style=&quot;gap:4px&quot;&gt;
               &lt;div class=&quot;at-row-between&quot;&gt;&lt;span class=&quot;ex-small&quot;&gt;&lt;strong&gt;${esc(k)}&lt;/strong&gt;&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;at-mono ex-small&quot;&gt;${esc(v)}&lt;/span&gt; ${exBadge(st, tone)}&lt;/span&gt;&lt;/div&gt;
               &lt;div class=&quot;hub-progress&quot;&gt;&lt;span style=&quot;width:${pct}%&quot;&gt;&lt;/span&gt;&lt;/div&gt;
@@ -3873,26 +3966,26 @@ html&gt;body{padding:0}&lt;/style&gt;
       &lt;/div&gt;`;
     } else {
       content = `&lt;div class=&quot;ex-two&quot;&gt;
-        ${panel(&#x27;Grok-to-Host Private Transport &amp; Key Custody&#x27;, `&lt;div class=&quot;ex-body&quot;&gt;${exFacts([
-          [&#x27;Public Ports Opened&#x27;, &#x27;ZERO (0) — Hub binds 127.0.0.1:4190 only&#x27;],
-          [&#x27;Transport Route&#x27;, &#x27;Cloudflare Zero-Trust Tunnel (cloudflared) + Access Service Token (or Host Outbound Relay Poller)&#x27;],
-          [&#x27;Bot Authentication&#x27;, &#x27;Per-bot Ed25519 signatures (X-Hub-Bot-Id, X-Hub-Timestamp, X-Hub-Nonce, X-Hub-Signature)&#x27;],
-          [&#x27;Private Key Custody&#x27;, &#x27;Grok bot host only (mode 0600); never stored on Julian’s ArdidTrade host&#x27;],
-          [&#x27;Public Key Custody&#x27;, &#x27;Julian’s host config /mnt/ardidtrade-storage/team-hub/bot-pubkeys.json (read-only)&#x27;],
-          [&#x27;Database Isolation (LD-3)&#x27;, &#x27;Dedicated DB ardidtrade_team_hub (role team_hub_app); zero access to ardidtrade_control&#x27;]
+        ${panel(&#x27;Grok-to-Host Private Transport &amp; Key Custody (§2.2–2.3)&#x27;, `&lt;div class=&quot;ex-body&quot;&gt;${exFacts([
+          [&#x27;Hub Bind &amp; DB (LD-3)&#x27;, &#x27;127.0.0.1:4060 · Dedicated DB ardidtrade_team_hub (zero access to ardidtrade_control)&#x27;],
+          [&#x27;Transport Default (OC-1)&#x27;, &#x27;Host-Side Outbound Pull (ardidtrade-team-hub-relay) — zero inbound surface (Cloudflare Tunnel alt)&#x27;],
+          [&#x27;Bot Authentication&#x27;, &#x27;Per-bot Ed25519 (Yellow, Purple, Teal, Orange, Gold, Pink) + nonce replay + 64 KB / 60 rpm caps&#x27;],
+          [&#x27;Private Key Custody&#x27;, &#x27;Grok bot host only (mode 0600); never stored on Julian’s host or shared records/&#x27;],
+          [&#x27;Public Key Custody&#x27;, &#x27;Julian’s host /home/hoyosj/.ardidtrade/hub-keys/ (:ro) + TeamHubPublisherKey&#x27;],
+          [&#x27;Account Binding&#x27;, &#x27;Webull LIVE •••• AUO8 (7LGQQJH5HVN4DESM82MJIFAUO8) · Loopback Signer :4181&#x27;]
         ])}&lt;/div&gt;`)}
-        ${panel(&#x27;Server-Side Execution &amp; Rollout Safety (control-api)&#x27;, `&lt;div class=&quot;ex-body&quot;&gt;${exFacts([
-          [&#x27;Double-Click &amp; Expiry Lock&#x27;, &#x27;Unique DB claim OperatorHubSetupClaim + validUntilUtc check + signed Hub attestation verify&#x27;],
-          [&#x27;Entry Order Discipline (LD-5)&#x27;, &#x27;Phase 2A = plain LIMIT only + Premature-Fill Breakdown Guard + unfilled validUntilUtc auto-cancel&#x27;],
-          [&#x27;Unified Drift Cap (LD-6)&#x27;, &#x27;Single 15 bps max drift between setup limit and fresh live quote (UI + control-api)&#x27;],
-          [&#x27;HTB Short Block (LD-1)&#x27;, &#x27;Personal shorting requires shortable=true &amp;&amp; ssr=PASS &amp;&amp; easy_to_borrow=true&#x27;],
-          [&#x27;Options Data Exclusivity (LD-8)&#x27;, &#x27;Local ThetaData bridge (127.0.0.1:25504) ONLY — zero external option feeds&#x27;],
-          [&#x27;Market-Hours Freeze (LD-7)&#x27;, &#x27;ZERO deploys or restarts 08:45–16:15 ET across ALL services including ardidtrade-team-hub&#x27;]
+        ${panel(&#x27;Server-Side Guards &amp; Rollout Policy (§4 &amp; §7)&#x27;, `&lt;div class=&quot;ex-body&quot;&gt;${exFacts([
+          [&#x27;5 Mandatory Fail-Closed Limits&#x27;, &#x27;$149 max loss/trade · $3k/$6k notional cap · $300 daily halt · 2 max open · Kill Switch&#x27;],
+          [&#x27;Hub-Down Fail-Closed&#x27;, &#x27;If :4060 is down/timeout (&gt;500ms) → 503 OPERATOR_HUB_UNAVAILABLE; active exits &amp; 15:15 flat stay ON&#x27;],
+          [&#x27;Double-Click / Expiry / Drift&#x27;, &#x27;OperatorHubSetupClaim DB lock · validUntilUtc auto-cancel · |ref-limit|/limit×10⁴ ≤ 15 bps&#x27;],
+          [&#x27;Options Policy (OC-3 + LD-8)&#x27;, &#x27;Local ThetaData 127.0.0.1:25504 ONLY · Display-Only in Phase 1–2A (equities plain LIMIT first)&#x27;],
+          [&#x27;Pink &amp; Decision Journal (OC-4)&#x27;, &#x27;Pink daily recap + hubProvenance attribution for scripts/journal/cli.mjs (pending confirm)&#x27;],
+          [&#x27;Deploy Freeze (LD-7)&#x27;, &#x27;ZERO deploys or restarts 08:00–16:30 ET across ALL services including ardidtrade-team-hub&#x27;]
         ])}&lt;/div&gt;`)}
       &lt;/div&gt;`;
     }
 
-    return `${topBar}${limitsBar}${phaseNotice}${subTabs}${content}`;
+    return `${topBar}${simBar}${limitsBar}${topBanners}${subTabs}${content}`;
   }
 
   function manualTeamApprovalPanel(m,id,symbol,revision) {
@@ -4001,7 +4094,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     manualRestorePresentation(m);
     const body=m.tab===&#x27;quant&#x27;&amp;&amp;full?manualQuantProposals(q):m.tab===&#x27;team&#x27;?manualTeam(m):m.tab===&#x27;activity&#x27;?(full?manualUnifiedActivity(m,q):manualActivity(m)):m.tab===&#x27;policies&#x27;?(full?manualQuantManagement(m,q,&#x27;policies&#x27;):manualPolicies(m)):m.tab===&#x27;readiness&#x27;?(full?manualQuantManagement(m,q,&#x27;readiness&#x27;):manualReadiness(m)):manualPersonal(m);
     const scope=full?`&lt;div class=&quot;ex-scope&quot;&gt;&lt;div&gt;&lt;span class=&quot;ex-small&quot;&gt;One shared Webull account&lt;/span&gt;&lt;strong&gt;ArdidTrade main · •••• 4821&lt;/strong&gt;&lt;span class=&quot;ex-small&quot;&gt;Personal · TEAM · Quant · separate source authority and books&lt;/span&gt;&lt;/div&gt;${m.tab===&#x27;personal&#x27;||m.tab===&#x27;team&#x27;?manualScope(m):&#x27;&#x27;}&lt;/div&gt;`:manualScope(m);
-    return `${heading(full&amp;&amp;m.tab===&#x27;quant&#x27;?(q.intent&amp;&amp;q.intentRecord?.sourceRecommendation===q.candidate?&#x27;Quant trade · order status&#x27;:&#x27;Review trade&#x27;):&#x27;Manual Trading&#x27;,full&amp;&amp;m.tab===&#x27;quant&#x27;?(q.intent&amp;&amp;q.intentRecord?.sourceRecommendation===q.candidate?&#x27;Original confirmed request · status &amp; reconciliation&#x27;:&#x27;Quant · Shared Webull •••• 4821 · not submitted&#x27;):full?&#x27;One execution workspace · your orders, TEAM cards and Quant trades&#x27;:&#x27;Personal Manual + Team Hub · Grok bots intelligence, Scorecard &amp; 2-step manual execution&#x27;)}${full&amp;&amp;m.tab===&#x27;quant&#x27;?&#x27;&#x27;:scope}${manualNav(m)}${m.notice?exAlert(esc(m.notice),&#x27;positive&#x27;):&#x27;&#x27;}${q.notice&amp;&amp;m.tab!==&#x27;personal&#x27;&amp;&amp;m.tab!==&#x27;team&#x27;?exAlert(esc(q.notice),&#x27;positive&#x27;):&#x27;&#x27;}${body}${manualModal(m)}${full?quantModal(q):&#x27;&#x27;}&lt;div class=&quot;ex-route&quot;&gt;Design route: ${esc(extensionCurrentRoute(s))}&lt;/div&gt;`;
+    return `${heading(full&amp;&amp;m.tab===&#x27;quant&#x27;?(q.intent&amp;&amp;q.intentRecord?.sourceRecommendation===q.candidate?&#x27;Quant trade · order status&#x27;:&#x27;Review trade&#x27;):&#x27;Manual Trading&#x27;,full&amp;&amp;m.tab===&#x27;quant&#x27;?(q.intent&amp;&amp;q.intentRecord?.sourceRecommendation===q.candidate?&#x27;Original confirmed request · status &amp; reconciliation&#x27;:&#x27;Quant · Shared Webull •••• 4821 · not submitted&#x27;):full?&#x27;One execution workspace · your orders, TEAM cards and Quant trades&#x27;:&#x27;Personal Manual + Team Hub v1.2 · Grok bots intelligence, Scorecard &amp; 2-step manual execution&#x27;)}${full&amp;&amp;m.tab===&#x27;quant&#x27;?&#x27;&#x27;:scope}${manualNav(m)}${m.notice?exAlert(esc(m.notice),&#x27;positive&#x27;):&#x27;&#x27;}${q.notice&amp;&amp;m.tab!==&#x27;personal&#x27;&amp;&amp;m.tab!==&#x27;team&#x27;?exAlert(esc(q.notice),&#x27;positive&#x27;):&#x27;&#x27;}${body}${manualModal(m)}${full?quantModal(q):&#x27;&#x27;}&lt;div class=&quot;ex-route&quot;&gt;Design route: ${esc(extensionCurrentRoute(s))}&lt;/div&gt;`;
   }
   function manualModal(m) {
     if(!m.modal)return &#x27;&#x27;;
@@ -4860,26 +4953,28 @@ html&gt;body{padding:0}&lt;/style&gt;
     if(action===&#x27;open-manual&#x27;){s.page=&#x27;manual&#x27;;s.entryOpen=false;m.modal=&#x27;&#x27;;}
     else if(action===&#x27;open-hub&#x27;){s.page=&#x27;manual&#x27;;s.entryOpen=false;m.tab=&#x27;team&#x27;;m.modal=&#x27;&#x27;;m.detail=&#x27;&#x27;;}
     else if(action===&#x27;hub-tab&#x27;){hubEnsureState(m);m.hubTab=value;}
-    else if(action===&#x27;hub-phase&#x27;){hubEnsureState(m);m.hubPhase=value;m.hubConfirmFor=&#x27;&#x27;;m.hubDismissFor=&#x27;&#x27;;m.notice=value===&#x27;phase1&#x27;?&#x27;Switched to Phase 1 Shadow &amp; Scorecard mode — trade buttons disabled while causal scoring runs.&#x27;:&#x27;Switched to Phase 2A Live 2-Step Plain LIMIT preview mode.&#x27;;}
+    else if(action===&#x27;hub-phase&#x27;){hubEnsureState(m);m.hubPhase=value;m.hubConfirmFor=&#x27;&#x27;;m.hubDismissFor=&#x27;&#x27;;m.notice=value===&#x27;phase1&#x27;?&#x27;Switched to Phase 1 Shadow &amp; Scorecard mode — trade buttons disabled while causal scoring runs.&#x27;:&#x27;Switched to Phase 2A Live 2-Step Plain LIMIT equities preview mode.&#x27;;}
     else if(action===&#x27;hub-setup&#x27;){hubEnsureState(m);m.hubSetup=value;m.detail=value;m.hubConfirmFor=&#x27;&#x27;;m.hubDismissFor=&#x27;&#x27;;}
-    else if(action===&#x27;hub-drift&#x27;){hubEnsureState(m);m.hubSpotDriftBps=Number(value)||2;m.hubConfirmFor=&#x27;&#x27;;}
-    else if(action===&#x27;hub-unset-toggle&#x27;){hubEnsureState(m);m.hubLimitsUnset=!m.hubLimitsUnset;m.hubConfirmFor=&#x27;&#x27;;m.notice=m.hubLimitsUnset?&#x27;Simulated unset Personal risk limit — fail-closed execution block active.&#x27;:&#x27;Restored mandatory Personal risk limits ($250/trade, $750/day, 3 max open).&#x27;;}
+    else if(action===&#x27;hub-drift&#x27;){hubEnsureState(m);m.hubSpotDriftBps=Number(value)||3;m.hubConfirmFor=&#x27;&#x27;;}
+    else if(action===&#x27;hub-unset-toggle&#x27;){hubEnsureState(m);m.hubLimitsUnset=!m.hubLimitsUnset;m.hubConfirmFor=&#x27;&#x27;;m.notice=m.hubLimitsUnset?&#x27;Simulated unset Personal risk limit — 409 OPERATOR_RISK_LIMITS_UNCONFIGURED fail-closed active.&#x27;:&#x27;Restored all 5 mandatory Personal risk limits ($149/trade, $3k/$6k notional, $300/day, 2 max open).&#x27;;}
+    else if(action===&#x27;hub-stale-toggle&#x27;){hubEnsureState(m);m.hubStaleQuote=!m.hubStaleQuote;m.hubConfirmFor=&#x27;&#x27;;m.notice=m.hubStaleQuote?&#x27;Simulated STALE quote (&gt;10s Massive / &gt;5s ThetaData) — 409 OPERATOR_QUOTE_STALE fail-closed active.&#x27;:&#x27;Restored fresh live quotes (1s Massive :4050 / 2s ThetaData :25504).&#x27;;}
+    else if(action===&#x27;hub-down-toggle&#x27;){hubEnsureState(m);m.hubDown=!m.hubDown;m.hubConfirmFor=&#x27;&#x27;;m.notice=m.hubDown?&#x27;Simulated Hub :4060 DOWN — 503 OPERATOR_HUB_UNAVAILABLE blocks all new Hub openings; active R-exits &amp; 15:15 ET flatten in control-api remain ON!&#x27;:&#x27;Restored ardidtrade-team-hub (127.0.0.1:4060) health.&#x27;;}
     else if(action===&#x27;hub-kill-toggle&#x27;){hubEnsureState(m);m.hubKillSwitch=!m.hubKillSwitch;m.hubConfirmFor=&#x27;&#x27;;m.notice=m.hubKillSwitch?&#x27;Personal Kill Switch HALTED — all new Hub &amp; Personal entries blocked; active R-exits &amp; 15:15 ET flatten remain armed.&#x27;:&#x27;Personal Kill Switch reset to ARMED · READY.&#x27;;}
     else if(action===&#x27;hub-confirm-open&#x27;){hubEnsureState(m);m.hubConfirmFor=value;m.hubDismissFor=&#x27;&#x27;;}
     else if(action===&#x27;hub-confirm-cancel&#x27;){hubEnsureState(m);m.hubConfirmFor=&#x27;&#x27;;}
     else if(action===&#x27;hub-confirm-live&#x27;){
       hubEnsureState(m);
       const sel=teamHubSetups.find(x=&gt;x.id===value);
-      if(sel &amp;&amp; !m.hubClaimed[sel.id] &amp;&amp; m.hubPhase===&#x27;phase2a&#x27; &amp;&amp; !m.hubLimitsUnset &amp;&amp; !m.hubKillSwitch &amp;&amp; m.hubSpotDriftBps&lt;=15 &amp;&amp; !sel.blockedReason){
+      if(sel &amp;&amp; !m.hubClaimed[sel.id] &amp;&amp; m.hubPhase===&#x27;phase2a&#x27; &amp;&amp; !m.hubLimitsUnset &amp;&amp; !m.hubStaleQuote &amp;&amp; !m.hubDown &amp;&amp; !m.hubKillSwitch &amp;&amp; m.hubSpotDriftBps&lt;=15 &amp;&amp; !sel.blockedReason){
         const ordId=&#x27;HUB-ORD-&#x27;+String(101+Object.keys(m.hubClaimed).length);
         m.hubClaimed[sel.id]={orderId:ordId,at:&#x27;10:42:18 ET&#x27;};
         m.hubConfirmFor=&#x27;&#x27;;
-        m.notice=`LIVE ${sel.direction} order ${ordId} claimed for ${sel.symbol} via loopback Human Signer (127.0.0.1:4181). OperatorHubSetupClaim locked; R-exit ladder &amp; 15:15 ET flatten armed.`;
+        m.notice=`LIVE ${sel.direction} order ${ordId} claimed on Webull •••• AUO8 for ${sel.symbol} (${sel.qty} sh @ $${sel.entryLimit.toFixed(2)}, -$${sel.maxLossUsd.toFixed(2)} max) via loopback Signer :4181. OperatorHubSetupClaim locked; R-exit ladder &amp; 15:15 ET flatten armed.`;
       }
     }
     else if(action===&#x27;hub-dup-test&#x27;){
       hubEnsureState(m);
-      m.hubDuplicateMsg[value]=`409 DUPLICATE_CLAIM (control-api): Setup ${value} was already claimed (${m.hubClaimed[value]?.orderId||&#x27;claimed&#x27;}). Server rejected duplicate submission.`;
+      m.hubDuplicateMsg[value]=`409 OPERATOR_HUB_SETUP_ALREADY_CONSUMED (control-api): Setup ${value} was already claimed (${m.hubClaimed[value]?.orderId||&#x27;claimed&#x27;}). Server rejected duplicate submission.`;
     }
     else if(action===&#x27;hub-dismiss-open&#x27;){hubEnsureState(m);m.hubDismissFor=value;m.hubConfirmFor=&#x27;&#x27;;}
     else if(action===&#x27;hub-dismiss-cancel&#x27;){hubEnsureState(m);m.hubDismissFor=&#x27;&#x27;;}
@@ -4900,7 +4995,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         m.limit=sel.entryLimit.toFixed(2);
         m.stop=sel.stopPrice.toFixed(2);
         m.note=`From Team Hub ${sel.id} (${sel.author})`;
-        m.notice=`Copied ${sel.symbol} (${sel.direction} @ $${sel.entryLimit.toFixed(2)}, stop $${sel.stopPrice.toFixed(2)}) into Personal order ticket for customization.`;
+        m.notice=`Copied ${sel.symbol} (${sel.direction} ${sel.qty} @ $${sel.entryLimit.toFixed(2)}, stop $${sel.stopPrice.toFixed(2)}) into Personal order ticket for customization.`;
       }
     }
     else if(action===&#x27;m-guide-start&#x27;){

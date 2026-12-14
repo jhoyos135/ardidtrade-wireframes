@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ArdidTrade · Team Hub &amp; One-Click Manual Execution Wireframe (v1.1)</title>
+<title>ArdidTrade · Team Hub &amp; One-Click Manual Execution Wireframe (v1.2)</title>
 <style>
   :root {
     --at-bg: #f5f7fa;
@@ -224,6 +224,8 @@
     hubTab: 'setups',      // 'setups' | 'scorecard' | 'news' | 'movers'
     rolloutPhase: 'P2A',   // 'P1_SHADOW' (trade OFF) | 'P2A' (2-step inline trade preview)
     simulateUnsetLimit: false,
+    simulateStaleQuote: false,
+    simulateHubDown: false,
     killSwitchHalted: false,
     newsFilter: 'ALL',
     chartTf: '1m',
@@ -242,7 +244,10 @@
       limitPrice: '134.50', stopLoss: '136.00', timeStopMin: '60', fromSetup: null
     },
     limits: {
-      maxLossPerTradeUsd: 150,
+      maxLossPerTradeUsd: 149,
+      maxOrderNotionalUsd: 3000,
+      openNotionalUsd: 1450,
+      maxTotalOpenNotionalUsd: 6000,
       dailyLossUsedUsd: 0,
       maxDailyLossUsd: 300,
       openPositions: 1,
@@ -299,7 +304,7 @@
           'Unfilled entry auto-cancels at 11:30:00 ET; any filled shares flatten at 15:15 ET'
         ],
         invalidation: '1m close back above $135.60 VWAP before fill.',
-        orangeAdvisory: '14 sh × $1.50 R + $1.25 est fees = $22.25 max modeled loss (well under $150/trade limit).',
+        orangeAdvisory: '14 sh × $1.50 R + $1.25 est fees = $22.25 max modeled loss (well under $149/trade cap; $1,883 notional < $3,000 cap).',
         bars1m: [137.1,136.8,136.5,136.9,136.2,135.8,135.5,135.7,135.3,135.4,135.1,134.9,135.2,134.8,134.6,134.7,134.55],
         vwapLine: [136.9,136.8,136.6,136.5,136.3,136.1,135.95,135.9,135.8,135.72,135.65,135.58,135.55,135.5,135.46,135.44,135.42]
       },
@@ -403,7 +408,12 @@
         revision: 1,
         symbol: 'QQQ',
         instrumentType: 'OPTION',
+        optionStrategyLabel: 'Single-Leg Long Put',
         optionLabel: 'QQQ 0DTE 517 Put (Local ThetaData :25504 Only)',
+        optionNetEffect: 'NET DEBIT $1.65',
+        legs: [
+          { legNo: 1, action: 'BUY_TO_OPEN', contract: 'QQQ 2026-12-14 517.00 Put ×100', occ: 'QQQ261214P00517000', expiry: '2026-12-14 (0DTE)', strike: '$517.00', right: 'Put', ratio: '1', bid: '$1.64', ask: '$1.67', delta: '-0.46', iv: '18.6%' }
+        ],
         direction: 'LONG',
         entryStyle: 'PULLBACK_OR_AT_MARKET_LIMIT',
         title: 'QQQ 0DTE 517 Put — Bearish Drift Continuation',
@@ -436,13 +446,66 @@
         },
         botConflict: { blocked: false, text: 'Clear · Bots 1–5 flat QQQ' },
         shortCheck: null,
-        thesis: 'Defined-risk bearish QQQ play priced strictly through Julian’s existing local ThetaData connection (127.0.0.1:25504). Enforces 5s 0DTE quote freshness (D19) and D18 15:35 ET cutover.',
+        thesis: 'Defined-risk bearish QQQ play priced strictly through Julian’s existing local ThetaData connection (127.0.0.1:25504). Under v1.2 default (OC-3), options setups are DISPLAY-ONLY & Scorecard-tracked in Phase 1–2A (one-click disabled).',
         catalysts: ['QQQ trading below VWAP ($518.30) after hot PPI'],
-        risks: ['0DTE theta decay; if 127.0.0.1:25504 is stale (>5s) or down, 1-click blocks fail-closed'],
+        risks: ['0DTE options display-only in Phase 2A (OC-3 default); 5s local ThetaData :25504 freshness enforced'],
         invalidation: 'QQQ reclaiming $519.20.',
-        orangeAdvisory: '2 contracts × $50 stop risk + $2.10 fees = $102.10 max stop loss (< $150/trade cap).',
+        orangeAdvisory: 'Display-only in Phase 2A (OC-3): 2 contracts × $50 stop risk + $2.10 fees = $102.10 modeled risk (< $149 cap). Scored causally.',
         bars1m: [519.2,518.8,518.4,517.9,517.6,517.8,518.1,517.9,517.5,517.7,518.0,517.8,517.6,517.7,517.9,517.85,517.80],
         vwapLine: [518.9,518.7,518.5,518.3,518.1,518.0,518.0,517.95,517.9,517.88,517.86,517.84,517.83,517.82,517.81,517.81,517.80]
+      },
+      {
+        id: 'SETUP-SPY-VERT-07',
+        externalId: 'purple:2026-12-14:SPY-0DTE-PUT-VERT-07',
+        revision: 1,
+        symbol: 'SPY',
+        instrumentType: 'OPTION',
+        optionStrategyLabel: 'Bear Put Debit Vertical (2-Leg)',
+        optionLabel: 'SPY 0DTE 586 / 584 Put Vertical (Local ThetaData :25504 Only)',
+        optionNetEffect: 'NET DEBIT $0.82',
+        legs: [
+          { legNo: 1, action: 'BUY_TO_OPEN', contract: 'SPY 2026-12-14 586.00 Put ×100', occ: 'SPY261214P00586000', expiry: '2026-12-14 (0DTE)', strike: '$586.00', right: 'Put', ratio: '1', bid: '$1.52', ask: '$1.55', delta: '-0.44', iv: '15.2%' },
+          { legNo: 2, action: 'SELL_TO_OPEN', contract: 'SPY 2026-12-14 584.00 Put ×100', occ: 'SPY261214P00584000', expiry: '2026-12-14 (0DTE)', strike: '$584.00', right: 'Put', ratio: '1', bid: '$0.71', ask: '$0.74', delta: '-0.24', iv: '15.8%' }
+        ],
+        direction: 'SHORT',
+        entryStyle: 'PULLBACK_OR_AT_MARKET_LIMIT',
+        title: 'SPY 0DTE 586/584 Put Vertical — Defined-Risk 2-Leg Spread',
+        category: 'OPTIONS_INCOME',
+        conviction: 'MEDIUM',
+        timeframe: '0DTE',
+        publishedBy: 'Grok Purple',
+        collaborators: ['Grok Teal', 'Grok Orange'],
+        updatedAt: '10:37:00 ET',
+        validWindow: '10:25 – 11:30 ET',
+        autoCancelAt: '11:30:00 ET',
+        remainingMin: 48,
+        state: 'ACTIVE',
+        entryPrice: 0.82,
+        stopPrice: 0.42,
+        rUnit: 0.40,
+        breakevenTrigger: 1.22,
+        timeStopMin: 45,
+        eodFlattenEt: 'D18 15:35 ET',
+        exitBasis: 'NET_CREDIT_TO_CLOSE (Local ThetaData :25504)',
+        suggestedBudget: '300',
+        suggestedQty: '1',
+        tvConfirmed: 'AMEX:SPY · TV Verified 10:36 ET',
+        live: {
+          last: 0.82, bid: 0.78, bidSize: 90, ask: 0.84, askSize: 85,
+          spreadUsd: '0.06', spreadBps: 'Net spread', driftBps: 7.3,
+          vwap: 'SPY 587.15', ema9: 'Net Δ -0.20', ema20: 'Max Gain $118', ema50: 'Max Loss $82',
+          rsi14: '40.1', atr14: 'SPY $3.85', rvol: '1.31x', or15: '585.80 – 588.60',
+          sessionRange: 'D18 Cutover 15:35 ET', prevCloseChg: '-0.62%', quoteAge: '2s ago · Local ThetaData 127.0.0.1:25504 ONLY'
+        },
+        botConflict: { blocked: false, text: 'Clear · Bots 1–5 flat SPY' },
+        shortCheck: null,
+        thesis: 'Defined-risk 2-leg Bear Put Vertical priced exclusively from Julian’s local ThetaData bridge (127.0.0.1:25504). Shows explicit multi-leg structure (Leg 1 Long 586P + Leg 2 Short 584P); DISPLAY-ONLY & Scorecard-tracked under v1.2 OC-3 default.',
+        catalysts: ['SPY below VWAP ($587.15) with weak breadth'],
+        risks: ['Options display-only in Phase 2A (OC-3); multi-leg native package required (no sequential legging)'],
+        invalidation: 'SPY reclaim above $587.60.',
+        orangeAdvisory: '1 spread = $82 max debit / $42.10 stop loss (< $149 cap). Display-only in Phase 2A.',
+        bars1m: [588.4,588.1,587.8,587.5,587.2,587.4,587.6,587.3,587.0,586.8,587.1,586.9,586.6,586.5,586.7,586.5,586.42],
+        vwapLine: [588.1,588.0,587.9,587.8,587.7,587.65,587.6,587.55,587.5,587.45,587.4,587.35,587.3,587.25,587.2,587.18,587.15]
       },
       {
         id: 'SETUP-SOXL-BOT-05',
@@ -489,6 +552,52 @@
         orangeAdvisory: 'Entry blocked by shared GeneralAdmissionCohort until Bot 1 is flat.',
         bars1m: [31.6,31.3,31.0,30.8,30.9,30.5,30.3,30.4,30.1,29.9,30.0,29.85,29.78,29.88,29.95,29.90,29.82],
         vwapLine: [31.5,31.4,31.3,31.22,31.18,31.1,31.04,31.0,30.96,30.93,30.91,30.89,30.88,30.87,30.86,30.85,30.85]
+      },
+      {
+        id: 'SETUP-TSLA-EXP-06',
+        externalId: 'purple:2026-12-14:TSLA-SHORT-06',
+        revision: 1,
+        symbol: 'TSLA',
+        instrumentType: 'STOCK',
+        direction: 'SHORT',
+        entryStyle: 'PULLBACK_OR_AT_MARKET_LIMIT',
+        title: 'TSLA Opening Pop Fade (Expired Window Demo · 409)',
+        category: 'REVERSAL',
+        conviction: 'MEDIUM',
+        timeframe: 'SCALP',
+        publishedBy: 'Grok Purple',
+        collaborators: ['Grok Yellow'],
+        updatedAt: '09:46:00 ET',
+        validWindow: '09:45 – 10:15 ET (EXPIRED)',
+        autoCancelAt: '10:15:00 ET',
+        remainingMin: 0,
+        state: 'EXPIRED',
+        entryPrice: 418.00,
+        stopPrice: 423.50,
+        rUnit: 5.50,
+        breakevenTrigger: 412.50,
+        timeStopMin: 45,
+        eodFlattenEt: '15:15 ET',
+        exitBasis: 'Executable ASK (Short Cover)',
+        suggestedBudget: '2000',
+        suggestedQty: '4',
+        tvConfirmed: 'NASDAQ:TSLA · TV Verified 09:45 ET',
+        live: {
+          last: 415.90, bid: 415.85, bidSize: 200, ask: 415.95, askSize: 200,
+          spreadUsd: '0.10', spreadBps: '2.4 bps', driftBps: 51.4,
+          vwap: '417.40 (-0.36%)', ema9: '416.20', ema20: '416.90', ema50: '418.10',
+          rsi14: '43.2', atr14: '$12.40 (2.98%)', rvol: '1.44x', or15: '$415.10 – $421.80',
+          sessionRange: '$414.90 – $422.10', prevCloseChg: '-1.32%', quoteAge: '1s ago · Massive :4050'
+        },
+        botConflict: { blocked: false, text: 'Clear · Bots 1–5 flat TSLA' },
+        shortCheck: { shortable: 'PASS', ssr: 'PASS', etb: 'ETB' },
+        thesis: 'Demonstrates server-side EXPIRED setup rejection: validUntilUtc (10:15:00 ET) has passed. Both UI and control-api reject with 409 OPERATOR_HUB_SETUP_EXPIRED; Scorecard still scores the missed trade causally.',
+        catalysts: ['Opening range rejection at $418.00'],
+        risks: ['Window closed at 10:15:00 ET — never tradable after expiry'],
+        invalidation: 'Expired at 10:15:00 ET.',
+        orangeAdvisory: '4 sh = $1,672 notional, $23.25 modeled stop risk. Expired setups stay read-only for Scorecard grading.',
+        bars1m: [421.2,420.5,419.8,419.1,418.4,418.1,417.6,417.9,417.2,416.8,416.5,416.9,416.3,416.1,415.8,416.0,415.90],
+        vwapLine: [420.0,419.6,419.3,419.0,418.7,418.5,418.3,418.1,417.9,417.8,417.7,417.6,417.55,417.5,417.45,417.42,417.40]
       }
     ],
     scorecardRows: [
@@ -531,7 +640,8 @@
     const budget = parseFloat(state.dollarBudget || setup.suggestedBudget || '2000');
     const fee = setup.instrumentType === 'OPTION' ? 2.10 : 1.25;
     if (!Number.isFinite(budget) || budget <= fee) return 0;
-    const byBudget = Math.floor((budget - fee) / (setup.entryPrice * mult));
+    const capBudget = state.simulateUnsetLimit ? 0 : Math.min(budget, state.limits.maxOrderNotionalUsd, Math.max(0, state.limits.maxTotalOpenNotionalUsd - state.limits.openNotionalUsd));
+    const byBudget = capBudget > fee ? Math.floor((capBudget - fee) / (setup.entryPrice * mult)) : 0;
     const maxLossCap = state.simulateUnsetLimit ? 0 : state.limits.maxLossPerTradeUsd;
     const byRisk = maxLossCap > fee ? Math.floor((maxLossCap - fee) / (setup.rUnit * mult)) : 0;
     return Math.max(0, Math.min(byBudget, byRisk));
@@ -543,18 +653,32 @@
     return (setup.rUnit * mult * units) + (units > 0 ? fee : 0);
   }
 
+  function calcNotionalUsd(setup, units) {
+    const mult = setup.instrumentType === 'OPTION' ? 100 : 1;
+    return setup.entryPrice * mult * units;
+  }
+
   function tradeBlockers(setup, units) {
     const reasons = [];
+    const notionalUsd = calcNotionalUsd(setup, units);
+    const maxLossUsd = calcMaxLossUsd(setup, units);
     if (state.rolloutPhase === 'P1_SHADOW') reasons.push('Phase 1 Shadow Mode: Trade button is OFF until the Recommendation Scorecard clears the pre-written Promotion Bar (§8.1).');
-    if (state.simulateUnsetLimit) reasons.push('Personal Risk Limit Unset (maxLossPerTradeUsd = NULL): server & UI fail closed until all 4 limits are configured.');
+    if (state.simulateHubDown) reasons.push('HUB DOWN (503 OPERATOR_HUB_UNAVAILABLE): ardidtrade-team-hub (127.0.0.1:4060) is unreachable. All new Hub openings fail closed; existing R-exits & 15:15 ET flatten in control-api remain armed.');
+    if (state.simulateStaleQuote) reasons.push(`STALE QUOTE (409 OPERATOR_QUOTE_STALE): Live ${setup.instrumentType === 'OPTION' ? 'local ThetaData :25504 (>5s)' : 'Massive :4050 (>10s)'} quote is stale. Openings fail closed.`);
+    if (state.simulateUnsetLimit) reasons.push('Personal Risk Limit Unset (maxLossPerTradeUsd = NULL): server & UI fail closed until all 5 limits (max loss, notional cap, daily halt, open pos, kill switch) are configured.');
     if (state.killSwitchHalted) reasons.push('Manual Kill Switch / Intake PAUSED: new openings blocked; exits & 15:15 flatten stay active.');
+    if (setup.state === 'EXPIRED') reasons.push(`EXPIRED SETUP (409 OPERATOR_HUB_SETUP_EXPIRED): Setup window closed at ${setup.autoCancelAt}. Rejected by UI & control-api; still scored causally in Scorecard.`);
     if (setup.state === 'APPROVED_ORDER_SUBMITTED') reasons.push('Already consumed on server (OperatorHubSetupClaim prevents double-click / duplicate orders).');
     if (setup.state === 'DISMISSED') reasons.push('Setup dismissed.');
+    if (setup.instrumentType === 'OPTION') reasons.push('OPTIONS DISPLAY-ONLY (409 OPERATOR_HUB_OPTIONS_DISPLAY_ONLY · OC-3): Options are priced via local ThetaData :25504 for intelligence & Scorecard only; 1-click options disabled in Phase 2A.');
     if (setup.botConflict.blocked) reasons.push(setup.botConflict.text);
     if (setup.shortCheck && setup.shortCheck.etb === 'HTB') reasons.push('HTB Short Blocked (LD-1): Webull easy_to_borrow = false. Hard-to-borrow shorts are blocked from one-click trading.');
     if (setup.prematureTriggerBlock) reasons.push(setup.prematureTriggerBlock);
-    if (setup.live.driftBps > state.limits.maxEntryDriftBps && !setup.prematureTriggerBlock) reasons.push(`Price drift (${setup.live.driftBps} bps) exceeds canonical ${state.limits.maxEntryDriftBps} bps guard (LD-6).`);
-    if (units <= 0 && !state.simulateUnsetLimit) reasons.push('Resolved quantity is 0 under budget / $150 max-loss cap.');
+    if (setup.live.driftBps > state.limits.maxEntryDriftBps && !setup.prematureTriggerBlock && setup.state !== 'EXPIRED') reasons.push(`Symmetric price drift (${setup.live.driftBps} bps) exceeds canonical ${state.limits.maxEntryDriftBps} bps guard (LD-6).`);
+    if (!state.simulateUnsetLimit && notionalUsd > state.limits.maxOrderNotionalUsd) reasons.push(`Notional exposure ($${notionalUsd.toFixed(2)}) exceeds per-trade cap ($${state.limits.maxOrderNotionalUsd.toFixed(2)}).`);
+    if (!state.simulateUnsetLimit && (state.limits.openNotionalUsd + notionalUsd) > state.limits.maxTotalOpenNotionalUsd) reasons.push(`Aggregate open manual notional ($${(state.limits.openNotionalUsd + notionalUsd).toFixed(2)}) exceeds $${state.limits.maxTotalOpenNotionalUsd.toFixed(2)} cap.`);
+    if (!state.simulateUnsetLimit && maxLossUsd > state.limits.maxLossPerTradeUsd) reasons.push(`Modeled max stop loss ($${maxLossUsd.toFixed(2)}) exceeds $${state.limits.maxLossPerTradeUsd.toFixed(2)} per-trade limit.`);
+    if (units <= 0 && !state.simulateUnsetLimit) reasons.push('Resolved quantity is 0 under budget / $149 max-loss / $3,000 notional caps.');
     return reasons;
   }
 
@@ -613,7 +737,7 @@
             <span class="ex-badge bad">Bearish Drift · Risk-Off</span>
             <span class="ex-badge accent">Grok Teal · 10:38 ET</span>
             <span class="ex-badge blue">✓ Brief Prices Confirmed on TradingView (07:51 ET)</span>
-            <span class="ex-badge good"><span class="at-dot pulse"></span>SSE Live · Massive :4050</span>
+            <span class="ex-badge ${state.simulateHubDown?'bad':state.simulateStaleQuote?'warn':'good'}"><span class="at-dot ${state.simulateHubDown||state.simulateStaleQuote?'':'pulse'}"></span>${state.simulateHubDown ? 'HUB DOWN :4060 (503 Fail-Closed)' : state.simulateStaleQuote ? 'FEED STALE (>10s) · Openings Blocked' : 'SSE Live · Massive :4050'}</span>
           </div>
           <p class="sub">Hot 08:30 ET Core PPI (+3.4% vs 3.2%) lifted yields (+7 bps) and pressured Semis/Growth (SMH -1.85%). Defensive rotation into AAPL/XLP. All stock positions flatten at 15:15 ET.</p>
         </div>
@@ -651,18 +775,20 @@
           const sel = s.id === setup.id;
           const b = s.direction === 'SHORT' ? 'bad' : 'good';
           const tag = s.state === 'APPROVED_ORDER_SUBMITTED' ? '<span class="ex-badge accent">Ordered</span>'
+            : s.state === 'EXPIRED' ? '<span class="ex-badge bad">Expired</span>'
             : s.state === 'DISMISSED' ? '<span class="ex-badge">Dismissed</span>'
+            : s.instrumentType === 'OPTION' ? '<span class="ex-badge blue">Display Only</span>'
             : s.botConflict.blocked ? '<span class="ex-badge warn">Bot 1 Conflict</span>'
             : s.shortCheck?.etb === 'HTB' ? '<span class="ex-badge bad">HTB Blocked</span>'
             : s.prematureTriggerBlock ? '<span class="ex-badge warn">Wait Trigger</span>'
             : `<span class="ex-badge good">${s.remainingMin}m left</span>`;
-          return `<button type="button" class="setup-card-mini ${sel ? 'selected' : ''} ${s.state==='DISMISSED'?'dimmed':''}" data-action="select-setup" data-id="${s.id}">
+          return `<button type="button" class="setup-card-mini ${sel ? 'selected' : ''} ${s.state==='DISMISSED'||s.state==='EXPIRED'?'dimmed':''}" data-action="select-setup" data-id="${s.id}">
             <div class="setup-mini-head">
-              <span class="setup-mini-sym">${esc(s.symbol)}</span>
-              <span class="ex-badge ${b}">${s.instrumentType==='OPTION'?'0DTE PUT':s.direction}</span>
+              <span class="setup-mini-sym">${esc(s.symbol)} <span class="ex-badge ${s.instrumentType==='OPTION'?'blue':''}" style="font-size:10px;padding:1px 5px;vertical-align:middle;">${s.instrumentType==='OPTION' ? (s.legs && s.legs.length > 1 ? `OPT · ${s.legs.length}L` : 'OPT · 1L') : 'STOCK'}</span></span>
+              <span class="ex-badge ${b}">${s.instrumentType==='OPTION' ? (s.legs && s.legs.length > 1 ? 'VERTICAL' : '0DTE PUT') : s.direction}</span>
             </div>
             <div style="font-size:11.5px;font-weight:500;">
-              Limit $${s.entryPrice.toFixed(2)} · Stop $${s.stopPrice.toFixed(2)} · +1R $${s.breakevenTrigger.toFixed(2)}
+              ${s.instrumentType==='OPTION' && s.legs ? esc(s.legs.map(l => `${l.action==='BUY_TO_OPEN'?'+':'-'}${l.ratio} ${l.strike}${l.right[0]}`).join(' / ')) + ` · $${s.entryPrice.toFixed(2)}` : `Limit $${s.entryPrice.toFixed(2)} · Stop $${s.stopPrice.toFixed(2)} · +1R $${s.breakevenTrigger.toFixed(2)}`}
             </div>
             <div class="setup-mini-head" style="font-size:11px;color:var(--at-muted);">
               <span>${esc(s.publishedBy)} · r${s.revision}</span>${tag}
@@ -678,7 +804,8 @@
               <div>
                 <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
                   <h2 style="font-size:16px;">${esc(setup.title)}</h2>
-                  <span class="ex-badge ${isShort?'bad':'good'}">${setup.instrumentType==='OPTION'?'BUY TO OPEN · 0DTE':isShort?'SHORT · SELL OPEN':'LONG · BUY OPEN'}</span>
+                  <span class="ex-badge ${setup.instrumentType==='OPTION'?'blue':''}">${setup.instrumentType==='OPTION' ? `OPTION · ${setup.legs ? setup.legs.length : 1}-LEG` : 'STOCK'}</span>
+                  <span class="ex-badge ${isShort?'bad':'good'}">${setup.instrumentType==='OPTION' ? esc(setup.optionStrategyLabel || 'OPTION') : (isShort?'SHORT · SELL OPEN':'LONG · BUY OPEN')}</span>
                   <span class="ex-badge blue">${esc(setup.entryStyle.replaceAll('_',' '))}</span>
                   <span class="ex-badge">${esc(setup.tvConfirmed)}</span>
                 </div>
@@ -695,7 +822,7 @@
                 <div class="at-metric" style="padding:10px 12px;">
                   <span class="lbl">Live NBBO Bid × Ask</span>
                   <span class="big" style="font-size:15px;">$${setup.live.bid.toFixed(2)} <span class="at-muted">×</span> $${setup.live.ask.toFixed(2)}</span>
-                  <span class="at-muted" style="font-size:11px;">${setup.live.bidSize} × ${setup.live.askSize} · ${esc(setup.live.quoteAge)}</span>
+                  <span class="${state.simulateStaleQuote?'at-bad':'at-muted'}" style="font-size:11px;font-weight:${state.simulateStaleQuote?'600':'400'};">${state.simulateStaleQuote ? 'STALE (14s ago > 10s limit · FAIL-CLOSED)' : `${setup.live.bidSize} × ${setup.live.askSize} · ${esc(setup.live.quoteAge)}`}</span>
                 </div>
                 <div class="at-metric" style="padding:10px 12px;">
                   <span class="lbl">Spread &amp; Entry Drift (15 bps Guard)</span>
@@ -710,6 +837,32 @@
               </div>
             </div>
           </div>
+
+          ${setup.instrumentType === 'OPTION' && setup.legs ? `<div class="at-panel">
+            <div class="at-panel-head">
+              <div>
+                <h3>Option Legs &amp; Exact Contracts · ${esc(setup.optionStrategyLabel || 'Option')}</h3>
+                <p class="sub">Priced exclusively from local ThetaData bridge (127.0.0.1:25504) · ${esc(setup.optionNetEffect || '')} · Display-Only in Phase 2A (OC-3)</p>
+              </div>
+              <span class="ex-badge blue">${setup.legs.length} Leg${setup.legs.length > 1 ? 's' : ''} · Local Theta :25504</span>
+            </div>
+            <div class="at-table-wrap">
+              <table class="at-table">
+                <thead><tr><th>Leg</th><th>Action</th><th>Exact Contract (OCC)</th><th>Expiry</th><th>Ratio</th><th>Bid × Ask</th><th>Δ / IV</th></tr></thead>
+                <tbody>
+                  ${setup.legs.map(l => `<tr>
+                    <td class="at-mono"><strong>#${l.legNo}</strong></td>
+                    <td><span class="ex-badge ${l.action==='BUY_TO_OPEN'?'good':'bad'}">${esc(l.action)}</span></td>
+                    <td><strong>${esc(l.contract)}</strong><div class="at-muted at-mono" style="font-size:10.5px;">${esc(l.occ)}</div></td>
+                    <td class="at-mono">${esc(l.expiry)}</td>
+                    <td class="at-mono">×${esc(l.ratio)}</td>
+                    <td class="at-mono">${esc(l.bid)} × ${esc(l.ask)}</td>
+                    <td class="at-mono">${esc(l.delta)} · ${esc(l.iv)}</td>
+                  </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>` : ''}
 
           <div class="at-panel">
             <div class="at-panel-head">
@@ -765,15 +918,16 @@
             </div>
             <div class="at-panel-body" style="display:grid;gap:8px;">
               <div class="ex-facts">
-                <div class="ex-fact"><span class="k">Max Loss / Trade</span><span class="v at-mono ${state.simulateUnsetLimit?'at-bad':''}">${state.simulateUnsetLimit ? 'UNSET (BLOCKS TRADE)' : '$150.00'}</span></div>
+                <div class="ex-fact"><span class="k">Max Loss / Trade</span><span class="v at-mono ${state.simulateUnsetLimit?'at-bad':''}">${state.simulateUnsetLimit ? 'UNSET (BLOCKS TRADE)' : '$149.00'}</span></div>
+                <div class="ex-fact"><span class="k">Notional Cap (Trade/Open)</span><span class="v at-mono ${state.simulateUnsetLimit?'at-bad':''}">${state.simulateUnsetLimit ? 'UNSET' : '$3,000 / $6,000'}</span></div>
                 <div class="ex-fact"><span class="k">Daily Loss Halt</span><span class="v at-mono">$0 / $300.00</span></div>
-                <div class="ex-fact"><span class="k">Open Manual Pos</span><span class="v at-mono">1 / 2</span></div>
-                <div class="ex-fact"><span class="k">Drift Tolerance</span><span class="v at-mono">≤ 15 bps (LD-6)</span></div>
+                <div class="ex-fact"><span class="k">Open Pos · Drift Cap</span><span class="v at-mono">1 / 2 · ≤ 15 bps</span></div>
               </div>
-              <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--at-muted);cursor:pointer;">
-                <input type="checkbox" ${state.simulateUnsetLimit?'checked':''} data-action="toggle-unset">
-                Demo: simulate unset risk limit (verifies fail-closed trade button)
-              </label>
+              <div style="display:grid;gap:4px;font-size:11px;color:var(--at-muted);">
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" ${state.simulateUnsetLimit?'checked':''} data-action="toggle-unset"> Demo: unset risk limit (409 fail-closed)</label>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" ${state.simulateStaleQuote?'checked':''} data-action="toggle-stale"> Demo: stale quote &gt;10s (409 fail-closed)</label>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" ${state.simulateHubDown?'checked':''} data-action="toggle-hub-down"> Demo: Hub :4060 down (503 fail-closed; exits keep running)</label>
+              </div>
             </div>
           </div>
 
@@ -792,7 +946,7 @@
               <!-- Sizing -->
               ${setup.instrumentType === 'STOCK' ? `<div style="display:grid;gap:7px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                  <strong style="font-size:12px;">Size (Bounded by Budget &amp; $150 Max Loss)</strong>
+                  <strong style="font-size:12px;">Size (Bounded by $3k Notional &amp; $149 Max Loss)</strong>
                   <div style="display:flex;gap:4px;">
                     <button type="button" class="at-btn at-btn-sm ${state.sizeMode==='dollars'?'at-btn-primary':''}" data-action="size-mode" data-val="dollars">$ Budget</button>
                     <button type="button" class="at-btn at-btn-sm ${state.sizeMode==='shares'?'at-btn-primary':''}" data-action="size-mode" data-val="shares">Shares</button>
@@ -802,8 +956,8 @@
                   ? `<label class="at-field">Dollar Budget (ROUND_DOWN_TO_LIMITS)<input type="text" id="hub-budget-input" value="${esc(state.dollarBudget)}" data-action="budget-change"></label>`
                   : `<label class="at-field">Exact Whole Shares<input type="text" id="hub-qty-input" value="${esc(state.exactQty)}" data-action="qty-change"></label>`}
                 <div style="display:flex;justify-content:space-between;font-size:11.5px;">
-                  <span class="at-muted">Resolved: <strong class="at-mono" style="color:var(--at-text);">${units} shares</strong></span>
-                  <span class="at-bad at-mono" style="font-weight:600;">Max Stop Loss: -$${maxLossUsd.toFixed(2)}</span>
+                  <span class="at-muted">Resolved: <strong class="at-mono" style="color:var(--at-text);">${units} sh · $${calcNotionalUsd(setup, units).toLocaleString('en-US',{maximumFractionDigits:0})}</strong></span>
+                  <span class="at-bad at-mono" style="font-weight:600;">Max Loss: -$${maxLossUsd.toFixed(2)}</span>
                 </div>
               </div>` : `<div class="ex-facts">
                 <div class="ex-fact"><span class="k">Contracts</span><span class="v at-mono">${units} contracts</span></div>
@@ -870,11 +1024,11 @@
           <div class="at-panel">
             <div class="at-panel-head"><h3>Hub Transport &amp; Isolation</h3><span class="ex-badge good">Zero Public Ports</span></div>
             <div class="at-panel-body" style="display:grid;gap:5px;font-size:11.5px;">
-              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Grok Bot Ingress</span><span class="at-good">Private Tunnel · Ed25519</span></div>
+              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Grok Bot Ingress</span><span class="at-good">Outbound Pull (Default) · Ed25519</span></div>
               <div style="display:flex;justify-content:space-between;"><span class="at-muted">Hub Database (LD-3)</span><span class="at-mono">ardidtrade_team_hub</span></div>
               <div style="display:flex;justify-content:space-between;"><span class="at-muted">Stock / News Feed</span><span class="at-mono">Massive :4050 + Yellow</span></div>
-              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Options Feed (LD-8)</span><span class="at-mono">Local Theta :25504 ONLY</span></div>
-              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Deploy Window (LD-7)</span><span class="at-muted">Outside 08:45–16:15 ET</span></div>
+              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Options Feed (LD-8)</span><span class="at-mono">Local Theta :25504 ONLY (Display)</span></div>
+              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Deploy Freeze (LD-7)</span><span class="at-muted">Blocked 08:00–16:30 ET</span></div>
             </div>
           </div>
         </aside>
@@ -1060,7 +1214,7 @@
       <div class="at-panel"><div class="at-panel-head">
         <div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <h3>Team Hub · Live Intelligence &amp; Scorecard (v1.1)</h3>
+            <h3>Team Hub · Live Intelligence &amp; Scorecard (v1.2)</h3>
             <span class="ex-badge bad">Bearish Drift · SPY -0.62%</span>
             <span class="ex-badge accent">Scorecard: +0.28R (11/15 days)</span>
             <span class="ex-badge ${state.rolloutPhase==='P1_SHADOW'?'warn':'good'}">${state.rolloutPhase==='P1_SHADOW'?'Phase 1 · Trade OFF':'Phase 2A · Trade Ready'}</span>
@@ -1082,8 +1236,8 @@
       mainHtml = `
         <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
           <div>
-            <h1 style="font-size:22px;font-weight:600;letter-spacing:-0.3px;">Team Hub · Real-Time Intelligence, Scorecard &amp; 2-Step Trade (v1.1)</h1>
-            <p class="at-muted">Grok Bots publish via private zero-port tunnel · Massive + local ThetaData :25504 only · Mandatory Stop + Dynamic 1R Trail + 15:15 ET Flatten</p>
+            <h1 style="font-size:22px;font-weight:600;letter-spacing:-0.3px;">Team Hub · Real-Time Intelligence, Scorecard &amp; 2-Step Trade (v1.2)</h1>
+            <p class="at-muted">Grok Bots via outbound pull / zero-port ingress · Massive + local ThetaData :25504 (display-only) · $149 max loss · $3k/$6k notional cap · 15:15 ET Flatten</p>
           </div>
           <div style="display:flex;gap:7px;flex-wrap:wrap;">
             <button type="button" class="at-btn ${state.rolloutPhase==='P1_SHADOW'?'at-btn-primary':''}" data-action="phase" data-val="P1_SHADOW">Phase 1 · Shadow (Trade OFF)</button>
@@ -1115,14 +1269,14 @@
             <button type="button" class="at-nav-btn" data-action="nav" data-val="hub" aria-current="${state.page==='hub'?'page':'false'}"><span>Team Hub</span><span class="at-nav-pill">${activeCount}</span></button>
             <button type="button" class="at-nav-btn" data-action="nav" data-val="personal" aria-current="${state.page==='personal'?'page':'false'}"><span>Personal Order</span></button>
             <button type="button" class="at-nav-btn" data-action="nav" data-val="activity" aria-current="${state.page==='activity'?'page':'false'}"><span>Activity &amp; Positions</span><span class="ex-badge">${state.orders.length}</span></button>
-            <div class="at-nav-label">Spec v1.1 Wireframe</div>
-            <div style="padding:4px 8px;font-size:11px;color:var(--at-muted);line-height:1.45;">Synthetic preview for <strong>Team Hub Spec v1.1</strong>. Zero live broker mutations.</div>
+            <div class="at-nav-label">Spec v1.2 Wireframe</div>
+            <div style="padding:4px 8px;font-size:11px;color:var(--at-muted);line-height:1.45;">Synthetic preview for <strong>Team Hub Spec v1.2</strong>. Zero live broker mutations.</div>
           </nav>
           <div class="at-sidebar-bottom">
             <strong style="color:var(--at-text);">Shared Webull Account</strong>
             <div><span class="at-dot good"></span>Webull LIVE •••• AUO8</div>
-            <div><span class="at-dot pulse"></span>team-hub :4060 (Isolated DB)</div>
-            <div><span class="at-dot good"></span>Theta :25504 (Options Only)</div>
+            <div><span class="at-dot ${state.simulateHubDown?'':'pulse'}" style="${state.simulateHubDown?'background:var(--at-red)':''}"></span>team-hub :4060 (${state.simulateHubDown?'DOWN · 503':'Isolated DB'})</div>
+            <div><span class="at-dot good"></span>Theta :25504 (Display Only)</div>
             <div><span class="at-dot good"></span>Signer :4181 (Personal Only)</div>
           </div>
         </aside>
@@ -1130,7 +1284,7 @@
           <header class="at-topbar">
             <div class="at-top-left">
               <strong style="font-size:13px;">ArdidTrade</strong><span class="at-muted">/</span>
-              <span class="at-muted">${state.page==='hub'?'Manual Trading · Team Hub (v1.1)':state.page==='personal'?'Manual Trading · Personal Order':state.page==='activity'?'Manual Trading · Activity':'Dashboard'}</span>
+              <span class="at-muted">${state.page==='hub'?'Manual Trading · Team Hub (v1.2)':state.page==='personal'?'Manual Trading · Personal Order':state.page==='activity'?'Manual Trading · Activity':'Dashboard'}</span>
               <span class="ex-badge warn">Synthetic Wireframe · 10:42 ET</span>
             </div>
             <div class="at-top-right">
@@ -1249,7 +1403,7 @@
         },
         botConflict: { blocked: false, text: 'Clear · Bots 1–5 flat META' },
         shortCheck: { shortable: 'PASS', ssr: 'PASS', etb: 'ETB' },
-        thesis: 'Fresh SSE setup pushed by Grok Purple after META rejected VWAP on expanding volume. 3 sh × $4.50 R = $14.75 max stop loss (< $150 cap).',
+        thesis: 'Fresh SSE setup pushed by Grok Purple after META rejected VWAP on expanding volume. 3 sh × $4.50 R = $14.75 max stop loss (< $149 cap; $1,845 notional < $3k cap).',
         catalysts: ['10:43 ET VWAP rejection (Grok Yellow)'],
         risks: ['High nominal share price; keep 15 bps drift guard'],
         invalidation: '1m close above $617.20.',
@@ -1265,6 +1419,14 @@
   document.addEventListener('change', (e) => {
     if (e.target.dataset.action === 'toggle-unset') {
       state.simulateUnsetLimit = e.target.checked;
+      state.inlineConfirmFor = null;
+      render();
+    } else if (e.target.dataset.action === 'toggle-stale') {
+      state.simulateStaleQuote = e.target.checked;
+      state.inlineConfirmFor = null;
+      render();
+    } else if (e.target.dataset.action === 'toggle-hub-down') {
+      state.simulateHubDown = e.target.checked;
       state.inlineConfirmFor = null;
       render();
     }
