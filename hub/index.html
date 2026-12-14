@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ArdidTrade · Team Hub &amp; One-Click Manual Execution Wireframe (v1.3)</title>
+<title>ArdidTrade · Team Hub &amp; One-Click Manual Execution Wireframe (v1.4)</title>
 <style>
   :root {
     --at-bg: #f5f7fa;
@@ -249,11 +249,11 @@
     limits: {
       maxLossPerTradeUsd: 149,
       maxOrderNotionalUsd: 3000,
-      openNotionalUsd: 1450,
+      openNotionalUsd: 0,
       maxTotalOpenNotionalUsd: 6000,
       dailyLossUsedUsd: 0,
       maxDailyLossUsd: 300,
-      openPositions: 1,
+      openPositions: 0,
       maxOpenPositions: 2,
       maxEntryDriftBps: 15
     },
@@ -308,6 +308,16 @@
         ],
         invalidation: '1m close back above $135.60 VWAP before fill.',
         orangeAdvisory: '14 sh × $1.50 R + $1.25 est fees = $22.25 max modeled loss (well under $149/trade cap; $1,883 notional < $3,000 cap).',
+        confidence: {
+          consensusPct: 88, band: 'HIGH', votesCast: 4, votesPossible: 4, hasDissent: false,
+          goldNote: 'Unanimous support (spread 8 pts). Historically, 80%+ setups avg +$68/trade (SAMPLE DATA).',
+          ballots: [
+            { bot: 'Grok Purple', role: 'Setup Author', scorePct: 92, stance: 'STRONG_YES', reason: 'Clean OR15 break + double VWAP rejection on rising ask volume.', at: '10:39 ET' },
+            { bot: 'Grok Teal', role: 'Regime / Direction', scorePct: 90, stance: 'STRONG_YES', reason: 'Semis (SMH -1.85%) leading risk-off tape; trend aligned.', at: '10:39 ET' },
+            { bot: 'Grok Yellow', role: 'News / Catalyst', scorePct: 86, stance: 'YES', reason: 'Hot Core PPI + cloud GPU export headline keep pressure on NVDA.', at: '10:40 ET' },
+            { bot: 'Grok Orange', role: 'Risk / Liquidity', scorePct: 84, stance: 'YES', reason: 'Tight 1.5 bps spread, ETB PASS, -$22.25 max loss << $149 cap.', at: '10:40 ET' }
+          ]
+        },
         bars1m: [137.1,136.8,136.5,136.9,136.2,135.8,135.5,135.7,135.3,135.4,135.1,134.9,135.2,134.8,134.6,134.7,134.55],
         vwapLine: [136.9,136.8,136.6,136.5,136.3,136.1,135.95,135.9,135.8,135.72,135.65,135.58,135.55,135.5,135.46,135.44,135.42]
       },
@@ -356,6 +366,16 @@
         risks: ['Plain SELL LIMIT below current bid fills immediately — blocked server-side in Phase 2A'],
         invalidation: 'Reclaim above $132.45 VWAP.',
         orangeAdvisory: '15 sh × $1.50 R + $1.25 fees = $23.75 max stop loss once breakdown triggers.',
+        confidence: {
+          consensusPct: 79, band: 'MODERATE', votesCast: 4, votesPossible: 4, hasDissent: false,
+          goldNote: 'Solid IF $131.00 breaks; premature plain LIMIT blocked until trigger crosses.',
+          ballots: [
+            { bot: 'Grok Purple', role: 'Setup Author', scorePct: 84, stance: 'YES', reason: 'Clean multi-session support shelf at $131.00.', at: '10:36 ET' },
+            { bot: 'Grok Teal', role: 'Regime / Direction', scorePct: 82, stance: 'YES', reason: 'Weak semis tape supports downside follow-through on break.', at: '10:37 ET' },
+            { bot: 'Grok Yellow', role: 'News / Catalyst', scorePct: 74, stance: 'YES', reason: 'Sympathy drag from NVDA/SMH export news.', at: '10:37 ET' },
+            { bot: 'Grok Orange', role: 'Risk / Liquidity', scorePct: 76, stance: 'YES', reason: 'Tight spread + ETB, but must wait for $131.00 break (Phase 2B).', at: '10:38 ET' }
+          ]
+        },
         bars1m: [133.8,133.5,133.2,133.3,132.9,132.6,132.7,132.4,132.1,132.2,131.9,131.7,131.8,131.6,131.5,131.7,131.65],
         vwapLine: [133.5,133.4,133.3,133.2,133.1,133.0,132.95,132.9,132.82,132.76,132.7,132.65,132.6,132.55,132.51,132.48,132.45]
       },
@@ -402,6 +422,16 @@
         risks: ['Hard-to-borrow locate/fee risk; blocked by LD-1'],
         invalidation: 'Reclaim $39.60.',
         orangeAdvisory: 'Blocked from 1-click live execution due to HTB status; still scored causally in Scorecard.',
+        confidence: {
+          consensusPct: 46, band: 'DISSENT', votesCast: 4, votesPossible: 4, hasDissent: true,
+          goldNote: 'DISSENT flagged (spread 45 pts): Orange voted PASS due to HTB & squeeze risk.',
+          ballots: [
+            { bot: 'Grok Purple', role: 'Setup Author', scorePct: 65, stance: 'NEUTRAL', reason: 'Weak bounce technically, but elevated squeeze volatility.', at: '10:33 ET' },
+            { bot: 'Grok Teal', role: 'Regime / Direction', scorePct: 55, stance: 'CAUTION', reason: 'Extended -4.1% already; better short R:R in NVDA.', at: '10:34 ET' },
+            { bot: 'Grok Yellow', role: 'News / Catalyst', scorePct: 44, stance: 'CAUTION', reason: 'No fresh company-specific catalyst; headline squeeze risk.', at: '10:34 ET' },
+            { bot: 'Grok Orange', role: 'Risk / Liquidity', scorePct: 20, stance: 'PASS', reason: 'Hard-to-borrow (HTB) — blocked by LD-1; high locate/gap risk.', at: '10:35 ET' }
+          ]
+        },
         bars1m: [40.1,39.9,39.6,39.7,39.4,39.2,39.3,39.0,38.9,38.8,38.7,38.6,38.7,38.5,38.45,38.48,38.42],
         vwapLine: [39.9,39.8,39.7,39.65,39.6,39.5,39.45,39.4,39.35,39.3,39.25,39.22,39.18,39.15,39.13,39.11,39.10]
       },
@@ -454,6 +484,16 @@
         risks: ['0DTE options display-only in Phase 2A (OC-3); 5s local ThetaData :25504 freshness enforced'],
         invalidation: 'QQQ reclaiming $519.20.',
         orangeAdvisory: 'Display-only in Phase 2A (OC-3): 1 contract (team rule) × $50 stop risk + $1.05 fees = $51.05 modeled risk ($165 debit, < $149 cap). Scored causally.',
+        confidence: {
+          consensusPct: 74, band: 'MODERATE', votesCast: 4, votesPossible: 4, hasDissent: false,
+          goldNote: 'Constructive bearish QQQ consensus; Display-Only in Phase 2A (OC-3).',
+          ballots: [
+            { bot: 'Grok Purple', role: 'Setup Author', scorePct: 78, stance: 'YES', reason: 'Clean VWAP breakdown on QQQ; liquid 517P contract.', at: '10:34 ET' },
+            { bot: 'Grok Teal', role: 'Regime / Direction', scorePct: 80, stance: 'YES', reason: 'Nasdaq breadth weak (ADV/DEC 0.42); aligns with risk-off.', at: '10:34 ET' },
+            { bot: 'Grok Yellow', role: 'News / Catalyst', scorePct: 72, stance: 'YES', reason: 'Higher 10Y yield continues weighing on tech multiples.', at: '10:35 ET' },
+            { bot: 'Grok Orange', role: 'Risk / Liquidity', scorePct: 66, stance: 'NEUTRAL', reason: '1 ct = -$51 max risk OK, but 0DTE theta decay fast; Display-Only.', at: '10:35 ET' }
+          ]
+        },
         bars1m: [519.2,518.8,518.4,517.9,517.6,517.8,518.1,517.9,517.5,517.7,518.0,517.8,517.6,517.7,517.9,517.85,517.80],
         vwapLine: [518.9,518.7,518.5,518.3,518.1,518.0,518.0,517.95,517.9,517.88,517.86,517.84,517.83,517.82,517.81,517.81,517.80]
       },
@@ -507,6 +547,16 @@
         risks: ['Options display-only in Phase 2A (OC-3); multi-leg native package required (no sequential legging)'],
         invalidation: 'SPY reclaim above $587.60.',
         orangeAdvisory: '1 spread = $82 max debit / $42.10 stop loss (< $149 cap). Display-only in Phase 2A.',
+        confidence: {
+          consensusPct: 71, band: 'MODERATE', votesCast: 4, votesPossible: 4, hasDissent: false,
+          goldNote: 'Defined-risk 2-leg structure reduces theta bleed; Display-Only in Phase 2A.',
+          ballots: [
+            { bot: 'Grok Purple', role: 'Setup Author', scorePct: 75, stance: 'YES', reason: 'Clean 2-point vertical caps risk at $82 debit.', at: '10:37 ET' },
+            { bot: 'Grok Teal', role: 'Regime / Direction', scorePct: 74, stance: 'YES', reason: 'SPY drifting lower under VWAP ($587.15).', at: '10:37 ET' },
+            { bot: 'Grok Yellow', role: 'News / Catalyst', scorePct: 68, stance: 'YES', reason: 'Post-PPI drift, watching 13:15 ET Fed speaker.', at: '10:38 ET' },
+            { bot: 'Grok Orange', role: 'Risk / Liquidity', scorePct: 67, stance: 'NEUTRAL', reason: 'Native package required (no legging); Display-Only in P2A.', at: '10:38 ET' }
+          ]
+        },
         bars1m: [588.4,588.1,587.8,587.5,587.2,587.4,587.6,587.3,587.0,586.8,587.1,586.9,586.6,586.5,586.7,586.5,586.42],
         vwapLine: [588.1,588.0,587.9,587.8,587.7,587.65,587.6,587.55,587.5,587.45,587.4,587.35,587.3,587.25,587.2,587.18,587.15]
       },
@@ -553,6 +603,16 @@
         risks: ['Blocked while Bot 1 holds SOXL'],
         invalidation: 'Break below $28.90.',
         orangeAdvisory: 'Entry blocked by shared GeneralAdmissionCohort until Bot 1 is flat.',
+        confidence: {
+          consensusPct: 52, band: 'DISSENT', votesCast: 4, votesPossible: 4, hasDissent: true,
+          goldNote: 'DISSENT flagged: counter-trend long in risk-off tape + Bot 1 conflict.',
+          ballots: [
+            { bot: 'Grok Teal', role: 'Setup Author', scorePct: 68, stance: 'NEUTRAL', reason: 'RSI 24.8 stretched for quick mean-reversion scalp.', at: '10:35 ET' },
+            { bot: 'Grok Purple', role: 'Tape Check', scorePct: 58, stance: 'CAUTION', reason: 'No higher low yet; catching a falling 3x ETF knife.', at: '10:35 ET' },
+            { bot: 'Grok Yellow', role: 'News / Catalyst', scorePct: 52, stance: 'CAUTION', reason: 'Semi export news still active overhead.', at: '10:36 ET' },
+            { bot: 'Grok Orange', role: 'Risk / Liquidity', scorePct: 30, stance: 'PASS', reason: 'Bot 1 already owns SOXL — blocked by All-Bot Exclusion.', at: '10:36 ET' }
+          ]
+        },
         bars1m: [31.6,31.3,31.0,30.8,30.9,30.5,30.3,30.4,30.1,29.9,30.0,29.85,29.78,29.88,29.95,29.90,29.82],
         vwapLine: [31.5,31.4,31.3,31.22,31.18,31.1,31.04,31.0,30.96,30.93,30.91,30.89,30.88,30.87,30.86,30.85,30.85]
       },
@@ -599,19 +659,29 @@
         risks: ['Window closed at 10:15:00 ET — never tradable after expiry'],
         invalidation: 'Expired at 10:15:00 ET.',
         orangeAdvisory: '4 sh = $1,672 notional, $23.25 modeled stop risk. Expired setups stay read-only for Scorecard grading.',
+        confidence: {
+          consensusPct: 61, band: 'LOW', votesCast: 4, votesPossible: 4, hasDissent: true,
+          goldNote: 'Ballots locked at 10:15:00 ET expiry (anti-hindsight rule — no post-expiry edits).',
+          ballots: [
+            { bot: 'Grok Purple', role: 'Setup Author', scorePct: 72, stance: 'YES', reason: 'Opening pop rejection off $418.00.', at: '09:46 ET' },
+            { bot: 'Grok Teal', role: 'Regime / Direction', scorePct: 64, stance: 'NEUTRAL', reason: 'Mixed opening tape before 10:00 ET trend confirmed.', at: '09:47 ET' },
+            { bot: 'Grok Yellow', role: 'News / Catalyst', scorePct: 58, stance: 'CAUTION', reason: 'High beta headline noise around open.', at: '09:48 ET' },
+            { bot: 'Grok Orange', role: 'Risk / Liquidity', scorePct: 50, stance: 'CAUTION', reason: 'Wide opening ATR ($12.40); tiny 4-share size required.', at: '09:48 ET' }
+          ]
+        },
         bars1m: [421.2,420.5,419.8,419.1,418.4,418.1,417.6,417.9,417.2,416.8,416.5,416.9,416.3,416.1,415.8,416.0,415.90],
         vwapLine: [420.0,419.6,419.3,419.0,418.7,418.5,418.3,418.1,417.9,417.8,417.7,417.6,417.55,417.5,417.45,417.42,417.40]
       }
     ],
     scorecardRows: [
-      { date: '2026-12-12', sym: 'NVDA', kind: 'STOCK', dir: 'SHORT', bot: 'Purple', decision: 'Taken by you', grade: 'WIN', pnlUsd: '+$220', netR: '+1.48R', story: 'Filled @ $137.40 → hit +1R breakeven → 1R trail closed @ $135.10 (won 1.48× the $149 risked)' },
-      { date: '2026-12-12', sym: 'META', kind: 'STOCK', dir: 'LONG', bot: 'Purple', decision: 'Skipped (Too extended)', grade: 'WIN', pnlUsd: '+$127', netR: '+0.85R', story: 'Hypothetical: would have filled @ $612.20 → 1R trail closed @ $615.80 (missed winner)' },
-      { date: '2026-12-12', sym: 'TSLA', kind: 'STOCK', dir: 'SHORT', bot: 'Teal', decision: 'Skipped (News conflict)', grade: 'LOSS', pnlUsd: '-$155', netR: '-1.04R', story: 'Hypothetical: would have filled @ $388.50 → stopped out @ $392.00 — good skip!' },
-      { date: '2026-12-11', sym: 'AAPL', kind: 'STOCK', dir: 'LONG', bot: 'Purple', decision: 'Expired (Window closed)', grade: 'NO FILL', pnlUsd: '—', netR: 'No Fill', story: 'Price missed $248.00 limit by $0.14 before 11:30 ET auto-cancel (no trade)' },
-      { date: '2026-12-11', sym: 'MSFT', kind: 'STOCK', dir: 'LONG', bot: 'Purple', decision: 'Taken by you', grade: 'BREAKEVEN', pnlUsd: '-$3', netR: '-0.02R', story: 'Filled @ $434.80 → reached +1R profit → moved stop to entry → exited flat (fees only)' },
-      { date: '2026-12-11', sym: 'QQQ 517P', kind: 'OPT · 1L', dir: 'LONG', bot: 'Purple', decision: 'Display-Only (OC-3)', grade: 'BREAKEVEN', pnlUsd: '$0', netR: '0.00R', story: 'Local ThetaData :25504 fill @ $1.65 → hit +1R ($2.15) → stopped flat at breakeven' },
-      { date: '2026-12-10', sym: 'AMD', kind: 'STOCK', dir: 'SHORT', bot: 'Purple', decision: 'Skipped (Shadow P1)', grade: 'WIN', pnlUsd: '+$27', netR: '+0.18R', story: 'Hypothetical: filled @ $135.90 → exited at 60m time stop with small gain' },
-      { date: '2026-12-10', sym: 'QQQ', kind: 'STOCK', dir: 'LONG', bot: 'Teal', decision: 'Taken by you', grade: 'WIN', pnlUsd: '+$167', netR: '+1.12R', story: 'Filled @ $516.10 → held above breakeven → flattened automatically at 15:15 ET' }
+      { date: '2026-12-12', sym: 'NVDA', kind: 'STOCK', dir: 'SHORT', bot: 'Purple', conf: '88%', decision: 'Taken by you', grade: 'WIN', pnlUsd: '+$220', netR: '+1.48R', story: 'Filled @ $137.40 → hit +1R breakeven → 1R trail closed @ $135.10 (won 1.48× the $149 risked)' },
+      { date: '2026-12-12', sym: 'META', kind: 'STOCK', dir: 'LONG', bot: 'Purple', conf: '81%', decision: 'Skipped (Too extended)', grade: 'WIN', pnlUsd: '+$127', netR: '+0.85R', story: 'Hypothetical: would have filled @ $612.20 → 1R trail closed @ $615.80 (missed winner)' },
+      { date: '2026-12-12', sym: 'TSLA', kind: 'STOCK', dir: 'SHORT', bot: 'Teal', conf: '54%', decision: 'Skipped (News conflict)', grade: 'LOSS', pnlUsd: '-$155', netR: '-1.04R', story: 'Hypothetical: would have filled @ $388.50 → stopped out @ $392.00 — low-conf dissent warned!' },
+      { date: '2026-12-11', sym: 'AAPL', kind: 'STOCK', dir: 'LONG', bot: 'Purple', conf: '73%', decision: 'Expired (Window closed)', grade: 'NO FILL', pnlUsd: '—', netR: 'No Fill', story: 'Price missed $248.00 limit by $0.14 before 11:30 ET auto-cancel (no trade)' },
+      { date: '2026-12-11', sym: 'MSFT', kind: 'STOCK', dir: 'LONG', bot: 'Purple', conf: '76%', decision: 'Taken by you', grade: 'BREAKEVEN', pnlUsd: '-$3', netR: '-0.02R', story: 'Filled @ $434.80 → reached +1R profit → moved stop to entry → exited flat (fees only)' },
+      { date: '2026-12-11', sym: 'QQQ 517P', kind: 'OPT · 1L', dir: 'LONG', bot: 'Purple', conf: '74%', decision: 'Display-Only (OC-3)', grade: 'BREAKEVEN', pnlUsd: '$0', netR: '0.00R', story: 'Local ThetaData :25504 fill @ $1.65 → hit +1R ($2.15) → stopped flat at breakeven' },
+      { date: '2026-12-10', sym: 'AMD', kind: 'STOCK', dir: 'SHORT', bot: 'Purple', conf: '69%', decision: 'Skipped (Shadow P1)', grade: 'WIN', pnlUsd: '+$27', netR: '+0.18R', story: 'Hypothetical: filled @ $135.90 → exited at 60m time stop with small gain' },
+      { date: '2026-12-10', sym: 'QQQ', kind: 'STOCK', dir: 'LONG', bot: 'Teal', conf: '85%', decision: 'Taken by you', grade: 'WIN', pnlUsd: '+$167', netR: '+1.12R', story: 'Filled @ $516.10 → held above breakeven → flattened automatically at 15:15 ET' }
     ],
     news: [
       { id: 'N1', time: '10:18 ET', source: 'Massive News', bot: 'Grok Yellow', urgency: 'HIGH', sentiment: 'BEARISH', tickers: ['NVDA', 'AMD', 'SMH'], headline: 'Commerce Dept reviewing additional cloud GPU export licensing guidance; semi ETFs hit session lows', summary: 'Tagged against NVDA Short setup. Bid depth thinned across SMH within 45s.' },
@@ -796,13 +866,15 @@
             : s.shortCheck?.etb === 'HTB' ? '<span class="ex-badge bad">HTB Blocked</span>'
             : s.prematureTriggerBlock ? '<span class="ex-badge warn">Blocked · Wait Trigger</span>'
             : `<span class="ex-badge good" data-cd="${s.id}">${formatCountdown(s)}</span>`;
+          const conf = s.confidence || { consensusPct: 75, band: 'MODERATE', votesCast: 4, votesPossible: 4, hasDissent: false };
+          const confCls = conf.band === 'HIGH' ? 'good' : conf.band === 'DISSENT' || conf.band === 'LOW' ? 'bad' : 'blue';
           return `<button type="button" class="setup-card-mini ${sel ? 'selected' : ''} ${s.state==='DISMISSED'||s.state==='EXPIRED'?'dimmed':''}" data-action="select-setup" data-id="${s.id}">
             <div class="setup-mini-head">
               <span class="setup-mini-sym">${esc(s.symbol)} <span class="ex-badge ${s.instrumentType==='OPTION'?'blue':''}" style="font-size:10px;padding:1px 5px;vertical-align:middle;">${s.instrumentType==='OPTION' ? (s.legs && s.legs.length > 1 ? `OPT · ${s.legs.length}L` : 'OPT · 1L') : 'STOCK'}</span></span>
-              <span class="ex-badge ${b}">${s.instrumentType==='OPTION' ? (s.legs && s.legs.length > 1 ? 'VERTICAL' : '0DTE PUT') : s.direction}</span>
+              <span class="ex-badge ${confCls}" title="Grok Team Confidence Vote">${conf.consensusPct}% ${conf.hasDissent?'Dissent':'Conf'}</span>
             </div>
             <div style="font-size:11.5px;font-weight:500;">
-              ${s.instrumentType==='OPTION' && s.legs ? esc(s.legs.map(l => `${l.action==='BUY_TO_OPEN'?'+':'-'}${l.ratio} ${l.strike}${l.right[0]}`).join(' / ')) + ` · $${s.entryPrice.toFixed(2)}` : `Limit $${s.entryPrice.toFixed(2)} · Stop $${s.stopPrice.toFixed(2)} · +1R $${s.breakevenTrigger.toFixed(2)}`}
+              ${s.instrumentType==='OPTION' && s.legs ? esc(s.legs.map(l => `${l.action==='BUY_TO_OPEN'?'+':'-'}${l.ratio} ${l.strike}${l.right[0]}`).join(' / ')) + ` · $${s.entryPrice.toFixed(2)}` : `<span class="${b==='bad'?'at-bad':'at-good'}">${s.direction}</span> $${s.entryPrice.toFixed(2)} · Stop $${s.stopPrice.toFixed(2)}`}
             </div>
             <div class="setup-mini-head" style="font-size:11px;color:var(--at-muted);">
               <span>${esc(s.publishedBy)} · r${s.revision}</span>${tag}
@@ -878,6 +950,48 @@
             </div>
           </div>` : ''}
 
+          ${setup.confidence ? (() => {
+            const c = setup.confidence;
+            const cTone = c.band === 'HIGH' ? 'good' : (c.band === 'DISSENT' || c.band === 'LOW') ? 'bad' : 'blue';
+            const stanceBadge = st => st === 'STRONG_YES' ? '<span class="ex-badge good">STRONG YES</span>'
+              : st === 'YES' ? '<span class="ex-badge blue">YES</span>'
+              : st === 'NEUTRAL' ? '<span class="ex-badge">NEUTRAL</span>'
+              : st === 'CAUTION' ? '<span class="ex-badge warn">CAUTION</span>'
+              : '<span class="ex-badge bad">PASS</span>';
+            return `<div class="at-panel">
+              <div class="at-panel-head">
+                <div>
+                  <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                    <h3>Team Confidence Vote · ${c.consensusPct}% ${c.band} (${c.votesCast}/${c.votesPossible} Bots)</h3>
+                    <span class="ex-badge ${cTone}">${c.hasDissent ? 'Dissent Flagged' : 'Consensus Aligned'}</span>
+                    <span class="ex-badge accent">Audited by Grok Gold</span>
+                    <span class="ex-badge">Advisory Only · Insert-Only Ballots</span>
+                  </div>
+                  <p class="sub">${esc(c.goldNote)} · Locked before fill/expiry (anti-hindsight).</p>
+                </div>
+                <strong class="at-mono ${cTone==='good'?'at-good':cTone==='bad'?'at-bad':'at-accent'}" style="font-size:20px;">${c.consensusPct}%</strong>
+              </div>
+              <div class="at-panel-body" style="display:grid;gap:10px;">
+                <div class="progress-bar"><div class="progress-fill" style="width:${c.consensusPct}%;background:${cTone==='good'?'var(--at-green)':cTone==='bad'?'var(--at-red)':'var(--at-accent)'}"></div></div>
+                <div class="at-table-wrap">
+                  <table class="at-table">
+                    <thead><tr><th>Grok Voter</th><th>Domain Role</th><th>Vote</th><th>Stance</th><th>Why (1-Line Rationale)</th><th>Signed At</th></tr></thead>
+                    <tbody>
+                      ${c.ballots.map(b => `<tr>
+                        <td><strong>${esc(b.bot)}</strong></td>
+                        <td class="at-muted">${esc(b.role)}</td>
+                        <td class="at-mono" style="font-weight:700;">${b.scorePct}%</td>
+                        <td>${stanceBadge(b.stance)}</td>
+                        <td style="font-size:12px;">${esc(b.reason)}</td>
+                        <td class="at-mono at-muted">${esc(b.at)}</td>
+                      </tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>`;
+          })() : ''}
+
           <div class="at-panel">
             <div class="at-panel-head">
               <div>
@@ -938,7 +1052,7 @@
                 <div class="ex-fact"><span class="k">Max Loss / Trade</span><span class="v at-mono ${state.simulateUnsetLimit?'at-bad':''}">${state.simulateUnsetLimit ? 'UNSET (BLOCKS TRADE)' : '$149.00'}</span></div>
                 <div class="ex-fact"><span class="k">Notional Cap (Trade/Open)</span><span class="v at-mono ${state.simulateUnsetLimit?'at-bad':''}">${state.simulateUnsetLimit ? 'UNSET' : '$3,000 / $6,000'}</span></div>
                 <div class="ex-fact"><span class="k">Daily Loss Halt</span><span class="v at-mono">$0 / $300.00</span></div>
-                <div class="ex-fact"><span class="k">Open Pos · Drift Cap</span><span class="v at-mono">1 / 2 · ≤ 15 bps</span></div>
+                <div class="ex-fact"><span class="k">Open Pos · Drift Cap</span><span class="v at-mono">${state.limits.openPositions} / 2 · ≤ 15 bps</span></div>
               </div>
               <div style="display:grid;gap:4px;font-size:11px;color:var(--at-muted);">
                 <label style="display:flex;align-items:center;gap:6px;cursor:pointer;"><input type="checkbox" ${state.simulateUnsetLimit?'checked':''} data-action="toggle-unset"> Demo: unset risk limit (409 fail-closed)</label>
@@ -956,6 +1070,10 @@
               <span class="ex-badge ${state.rolloutPhase==='P1_SHADOW'?'warn':'accent'}">${state.rolloutPhase==='P1_SHADOW'?'Phase 1 · OFF':'Phase 2A · LIVE'}</span>
             </div>
             <div class="at-panel-body ex-stack">
+              ${setup.confidence ? `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border:1px solid var(--at-line);border-radius:7px;background:var(--at-soft);font-size:12px;">
+                <span><strong>Team Confidence Vote</strong> <span class="at-muted">(Gold audited)</span></span>
+                <span class="ex-badge ${setup.confidence.band==='HIGH'?'good':(setup.confidence.band==='DISSENT'||setup.confidence.band==='LOW')?'bad':'blue'}">${setup.confidence.consensusPct}% ${setup.confidence.band} · ${setup.confidence.votesCast}/${setup.confidence.votesPossible}</span>
+              </div>` : ''}
               ${blockers.length > 0 ? `<div class="ex-alert ${state.rolloutPhase==='P1_SHADOW' && blockers.length===1?'warn':'bad'}" style="padding:9px 11px;display:grid;gap:5px;">
                 <strong>Trade Button Locked (${blockers.length})</strong>
                 ${blockers.map(b => `<div style="font-size:11.5px;">• ${esc(b)}</div>`).join('')}
@@ -1163,11 +1281,12 @@
           <div class="at-panel-head"><h3>Individual Trade Scores · Sample Data (Dollars First · Real Live Prices)</h3><span class="ex-badge warn">SAMPLE DATA · Massive :4050 + Theta :25504</span></div>
           <div class="at-table-wrap">
             <table class="at-table">
-              <thead><tr><th>Date</th><th>Trade</th><th>Your Action</th><th>Grade</th><th>Score ($ at $149 risk)</th><th>What Happened</th></tr></thead>
+              <thead><tr><th>Date</th><th>Trade</th><th>Pre-Trade Conf</th><th>Your Action</th><th>Grade</th><th>Score ($ at $149 risk)</th><th>What Happened</th></tr></thead>
               <tbody>
                 ${state.scorecardRows.map(r => `<tr>
                   <td class="at-mono">${r.date}</td>
                   <td><strong class="at-mono">${r.sym}</strong> <span class="ex-badge ${r.kind==='STOCK'?'':'blue'}">${r.kind}</span> <span class="ex-badge ${r.dir==='SHORT'?'bad':'good'}">${r.dir}</span><div class="at-muted" style="font-size:11px;">Grok ${r.bot}</div></td>
+                  <td class="at-mono"><span class="ex-badge ${parseInt(r.conf,10)>=80?'good':parseInt(r.conf,10)<60?'bad':'blue'}">${r.conf || '—'}</span></td>
                   <td><span class="ex-badge ${r.decision.startsWith('Taken')?'accent':r.decision.startsWith('Skipped')?'warn':''}">${r.decision}</span></td>
                   <td>${gradeBadge(r.grade)}</td>
                   <td class="at-mono ${r.pnlUsd.startsWith('+')?'at-good':r.pnlUsd.startsWith('-')?'at-bad':''}" style="font-weight:700;">${r.pnlUsd}<div class="at-muted" style="font-size:10.5px;font-weight:400;">${r.netR}</div></td>
@@ -1175,6 +1294,9 @@
                 </tr>`).join('')}
               </tbody>
             </table>
+          </div>
+          <div class="at-panel-body" style="border-top:1px solid var(--at-line);font-size:12px;color:var(--at-muted);">
+            <strong>Grok Gold Confidence Calibration (SAMPLE DATA):</strong> Setups voted <strong>80%+</strong> avg <strong class="at-good">+$68/trade</strong> (82% win/BE) · <strong>65–79%</strong> avg <strong>+$31/trade</strong> · <strong>&lt;65%</strong> avg <strong class="at-bad">-$19/trade</strong>.
           </div>
         </div>
       </div>
@@ -1299,7 +1421,7 @@
       <div class="at-panel"><div class="at-panel-head">
         <div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <h3>Team Hub · Live Intelligence &amp; Scorecard (v1.3)</h3>
+            <h3>Team Hub · Live Intelligence &amp; Scorecard (v1.4)</h3>
             <span class="ex-badge bad">Bearish Drift · SPY -0.62%</span>
             <span class="ex-badge accent">Scorecard: 17W·4BE·6L · Avg +$42/trade (11/15d)</span>
             <span class="ex-badge ${state.rolloutPhase==='P1_SHADOW'?'warn':'good'}">${state.rolloutPhase==='P1_SHADOW'?'Phase 1 · Trade OFF':'Phase 2A · Trade Ready'}</span>
@@ -1321,7 +1443,7 @@
       mainHtml = `
         <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
           <div>
-            <h1 style="font-size:22px;font-weight:600;letter-spacing:-0.3px;">Team Hub · Real-Time Intelligence, Scorecard &amp; 2-Step Trade (v1.3)</h1>
+            <h1 style="font-size:22px;font-weight:600;letter-spacing:-0.3px;">Team Hub · Real-Time Intelligence, Confidence Vote, Scorecard &amp; 2-Step Trade (v1.4)</h1>
             <p class="at-muted">Opens in Phase 1 (Trade OFF) · Outbound Pull · Massive + local ThetaData :25504 (1 ct display-only) · $149 max loss · $3k/$6k notional · App-managed stops &amp; 15:15 ET Flatten</p>
           </div>
           <div style="display:flex;gap:7px;flex-wrap:wrap;">
@@ -1352,8 +1474,8 @@
             <button type="button" class="at-nav-btn" data-action="nav" data-val="hub" aria-current="${state.page==='hub'?'page':'false'}"><span>Team Hub</span><span class="at-nav-pill">${activeCount}</span></button>
             <button type="button" class="at-nav-btn" data-action="nav" data-val="personal" aria-current="${state.page==='personal'?'page':'false'}"><span>Personal Order</span></button>
             <button type="button" class="at-nav-btn" data-action="nav" data-val="activity" aria-current="${state.page==='activity'?'page':'false'}"><span>Activity &amp; Positions</span><span class="ex-badge">${state.orders.length}</span></button>
-            <div class="at-nav-label">Spec v1.3 Wireframe</div>
-            <div style="padding:4px 8px;font-size:11px;color:var(--at-muted);line-height:1.45;">Synthetic preview for <strong>Team Hub Spec v1.3</strong>. Opens in Phase 1 (Trade OFF). Zero live broker mutations.</div>
+            <div class="at-nav-label">Spec v1.4 Wireframe</div>
+            <div style="padding:4px 8px;font-size:11px;color:var(--at-muted);line-height:1.45;">Synthetic preview for <strong>Team Hub Spec v1.4</strong>. Opens in Phase 1 (Trade OFF). Zero live broker mutations.</div>
           </nav>
           <div class="at-sidebar-bottom">
             <strong style="color:var(--at-text);">Shared Webull Account</strong>
@@ -1367,7 +1489,7 @@
           <header class="at-topbar">
             <div class="at-top-left">
               <strong style="font-size:13px;">ArdidTrade</strong><span class="at-muted">/</span>
-              <span class="at-muted">${state.page==='hub'?'Manual Trading · Team Hub (v1.3)':state.page==='personal'?'Manual Trading · Personal Order':state.page==='activity'?'Manual Trading · Activity':'Dashboard'}</span>
+              <span class="at-muted">${state.page==='hub'?'Manual Trading · Team Hub (v1.4)':state.page==='personal'?'Manual Trading · Personal Order':state.page==='activity'?'Manual Trading · Activity':'Dashboard'}</span>
               <span class="ex-badge warn">Synthetic Wireframe · 10:42 ET</span>
             </div>
             <div class="at-top-right">
@@ -1511,6 +1633,16 @@
         risks: ['High nominal share price; keep 15 bps drift guard'],
         invalidation: '1m close above $617.20.',
         orangeAdvisory: '3 shares = $1,845 notional, $14.75 modeled stop loss.',
+        confidence: {
+          consensusPct: 83, band: 'HIGH', votesCast: 4, votesPossible: 4, hasDissent: false,
+          goldNote: 'Strong consensus on fresh SSE spot push (spread 6 pts).',
+          ballots: [
+            { bot: 'Grok Purple', role: 'Setup Author', scorePct: 86, stance: 'STRONG_YES', reason: 'Clean VWAP reject on block offers.', at: '10:43 ET' },
+            { bot: 'Grok Teal', role: 'Regime / Direction', scorePct: 84, stance: 'YES', reason: 'Tech weakness spreading from semis into mega-caps.', at: '10:43 ET' },
+            { bot: 'Grok Yellow', role: 'News / Catalyst', scorePct: 80, stance: 'YES', reason: 'Fresh desk tape alert confirmed on TradingView.', at: '10:43 ET' },
+            { bot: 'Grok Orange', role: 'Risk / Liquidity', scorePct: 82, stance: 'YES', reason: '1.6 bps spread, $14.75 stop loss << $149 cap.', at: '10:43 ET' }
+          ]
+        },
         bars1m: [618.5,618.1,617.8,618.0,617.4,617.0,616.8,616.9,616.5,616.2,616.4,616.0,615.8,615.9,615.5,615.3,615.20],
         vwapLine: [618.2,618.0,617.8,617.6,617.4,617.2,617.1,617.0,616.9,616.8,616.7,616.6,616.5,616.4,616.32,616.26,616.20]
       });
