@@ -1,0 +1,1290 @@
+<!doctype html>
+<html lang="en-US" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArdidTrade · Team Hub &amp; One-Click Manual Execution Wireframe (v1.1)</title>
+<style>
+  :root {
+    --at-bg: #f5f7fa;
+    --at-panel: #ffffff;
+    --at-side: #fafbfd;
+    --at-soft: #f0f3f7;
+    --at-text: #1b2a3c;
+    --at-muted: #586a7d;
+    --at-line: #dfe6ee;
+    --at-accent: #087f7b;
+    --at-accent-soft: #e5f5f1;
+    --at-green: #19754a;
+    --at-green-soft: #eaf7ef;
+    --at-amber: #8a5b16;
+    --at-amber-soft: #fff5df;
+    --at-red: #b73940;
+    --at-red-soft: #fcebed;
+    --at-blue: #1e60a6;
+    --at-blue-soft: #eaf2fb;
+    --at-purple: #6b46c1;
+    --at-purple-soft: #f3eefe;
+    --at-on-accent: #ffffff;
+    --at-radius: 10px;
+    --at-space: 20px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  html[data-theme="dark"] {
+    --at-bg: #0d141d;
+    --at-panel: #141e2a;
+    --at-side: #101923;
+    --at-soft: #1b2735;
+    --at-text: #e4edf7;
+    --at-muted: #9aadc1;
+    --at-line: #2a3a4c;
+    --at-accent: #53d5c5;
+    --at-accent-soft: #173b3b;
+    --at-green: #77d4a5;
+    --at-green-soft: #19392e;
+    --at-amber: #ecc179;
+    --at-amber-soft: #342d21;
+    --at-red: #f4999d;
+    --at-red-soft: #3c252e;
+    --at-blue: #7ab8ff;
+    --at-blue-soft: #192d45;
+    --at-purple: #bfa3ff;
+    --at-purple-soft: #2a2142;
+    --at-on-accent: #0b2926;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--at-bg); color: var(--at-text);
+    font-family: var(--font-sans); font-size: 13px; line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  h1, h2, h3, h4, p { margin: 0; }
+  .at-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+  .at-good { color: var(--at-green); }
+  .at-bad { color: var(--at-red); }
+  .at-warn { color: var(--at-amber); }
+  .at-accent { color: var(--at-accent); }
+  .at-muted { color: var(--at-muted); }
+
+  .at-app { display: grid; grid-template-columns: 192px minmax(0, 1fr); min-height: 100vh; background: var(--at-bg); }
+  .at-sidebar {
+    display: flex; flex-direction: column; padding: 20px 12px 16px;
+    border-right: 1px solid var(--at-line); background: var(--at-side); gap: 18px;
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  }
+  .at-brand { display: flex; align-items: center; gap: 9px; padding: 0 8px; font-size: 16px; font-weight: 600; letter-spacing: -0.4px; }
+  .at-brand-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--at-accent); color: var(--at-on-accent); font-weight: 700; font-size: 13px; }
+  .at-nav { display: grid; gap: 3px; }
+  .at-nav-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--at-muted); padding: 8px 8px 4px; font-weight: 600; }
+  .at-nav-btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 10px; border: 0; border-radius: 8px; background: transparent;
+    cursor: pointer; text-align: left; font-size: 13px; color: var(--at-muted);
+  }
+  .at-nav-btn:hover { background: var(--at-soft); color: var(--at-text); }
+  .at-nav-btn[aria-current="page"] { background: var(--at-accent-soft); color: var(--at-accent); font-weight: 600; }
+  .at-nav-pill { font-size: 11px; font-family: var(--font-mono); padding: 1px 6px; border-radius: 999px; background: var(--at-accent); color: var(--at-on-accent); font-weight: 600; }
+  .at-sidebar-bottom { margin-top: auto; padding: 12px 10px; border-top: 1px solid var(--at-line); display: grid; gap: 5px; font-size: 11px; color: var(--at-muted); }
+  .at-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+  .at-dot.good { background: var(--at-green); }
+  .at-dot.warn { background: var(--at-amber); }
+  .at-dot.bad { background: var(--at-red); }
+  .at-dot.pulse { background: var(--at-green); box-shadow: 0 0 0 3px var(--at-green-soft); }
+
+  .at-workspace { min-width: 0; display: flex; flex-direction: column; }
+  .at-topbar {
+    min-height: 58px; padding: 10px var(--at-space); display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; background: var(--at-panel); border-bottom: 1px solid var(--at-line); flex-wrap: wrap;
+    position: sticky; top: 0; z-index: 20;
+  }
+  .at-top-left, .at-top-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .at-equity-box { display: flex; align-items: baseline; gap: 12px; padding: 5px 12px; border: 1px solid var(--at-line); border-radius: 8px; background: var(--at-side); }
+  .at-equity-box .lbl { font-size: 10px; text-transform: uppercase; color: var(--at-muted); letter-spacing: 0.04em; }
+  .at-equity-box .val { font-size: 15px; font-weight: 600; font-family: var(--font-mono); }
+
+  .at-main { padding: 18px var(--at-space) 40px; display: grid; gap: 16px; max-width: 1500px; width: 100%; margin: 0 auto; }
+
+  .at-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 7px 12px; border-radius: 8px; border: 1px solid var(--at-line);
+    background: var(--at-panel); color: var(--at-text); cursor: pointer; font-size: 12px; font-weight: 500;
+  }
+  .at-btn:hover:not(:disabled) { background: var(--at-soft); }
+  .at-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+  .at-btn-primary { background: var(--at-accent); border-color: var(--at-accent); color: var(--at-on-accent); font-weight: 600; }
+  .at-btn-primary:hover:not(:disabled) { filter: brightness(1.06); background: var(--at-accent); }
+  .at-btn-danger { background: var(--at-red-soft); border-color: color-mix(in srgb, var(--at-red) 35%, transparent); color: var(--at-red); font-weight: 600; }
+  .at-btn-sm { padding: 4px 9px; font-size: 11px; border-radius: 6px; }
+
+  .ex-badge { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 5px; background: var(--at-soft); color: var(--at-text); font-size: 11px; font-weight: 500; line-height: 1.5; white-space: nowrap; }
+  .ex-badge.good { color: var(--at-green); background: var(--at-green-soft); }
+  .ex-badge.bad { color: var(--at-red); background: var(--at-red-soft); }
+  .ex-badge.warn { color: var(--at-amber); background: var(--at-amber-soft); }
+  .ex-badge.accent { color: var(--at-accent); background: var(--at-accent-soft); }
+  .ex-badge.blue { color: var(--at-blue); background: var(--at-blue-soft); }
+  .ex-badge.purple { color: var(--at-purple); background: var(--at-purple-soft); }
+
+  .ex-alert { padding: 10px 14px; border-radius: var(--at-radius); border: 1px solid var(--at-line); background: var(--at-soft); font-size: 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .ex-alert.good { background: var(--at-green-soft); border-color: color-mix(in srgb, var(--at-green) 28%, transparent); }
+  .ex-alert.warn { background: var(--at-amber-soft); border-color: color-mix(in srgb, var(--at-amber) 28%, transparent); }
+  .ex-alert.bad { background: var(--at-red-soft); border-color: color-mix(in srgb, var(--at-red) 28%, transparent); }
+
+  .at-panel { background: var(--at-panel); border: 1px solid var(--at-line); border-radius: var(--at-radius); overflow: hidden; }
+  .at-panel-head { padding: 12px 16px; border-bottom: 1px solid var(--at-line); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .at-panel-head h2, .at-panel-head h3 { font-size: 14px; font-weight: 600; }
+  .at-panel-head .sub { font-size: 11px; color: var(--at-muted); margin-top: 2px; }
+  .at-panel-body { padding: 14px 16px; }
+
+  .ex-subnav { display: flex; gap: 6px; border-bottom: 1px solid var(--at-line); flex-wrap: wrap; }
+  .ex-subnav button { border: 0; background: transparent; padding: 9px 12px; font-size: 13px; color: var(--at-muted); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; display: inline-flex; align-items: center; gap: 6px; }
+  .ex-subnav button:hover { color: var(--at-text); }
+  .ex-subnav button[aria-current="page"] { color: var(--at-accent); border-bottom-color: var(--at-accent); font-weight: 600; }
+
+  .hub-ticker-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; }
+  .hub-ticker-card { background: var(--at-panel); border: 1px solid var(--at-line); border-radius: 9px; padding: 10px 12px; display: grid; gap: 3px; }
+  .hub-ticker-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--at-muted); }
+  .hub-ticker-top strong { color: var(--at-text); font-size: 12px; }
+  .hub-ticker-price { font-size: 15px; font-weight: 600; font-family: var(--font-mono); }
+
+  .ex-research-layout { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(340px, 1fr); gap: 18px; align-items: start; }
+  .ex-stack { display: grid; gap: 14px; min-width: 0; }
+  .ex-sticky-rail { position: sticky; top: 74px; display: grid; gap: 14px; }
+
+  .setup-queue { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+  .setup-card-mini {
+    background: var(--at-panel); border: 1px solid var(--at-line); border-radius: 10px; padding: 11px 13px;
+    cursor: pointer; display: grid; gap: 6px; text-align: left;
+  }
+  .setup-card-mini:hover { border-color: var(--at-accent); }
+  .setup-card-mini.selected { border-color: var(--at-accent); box-shadow: 0 0 0 2px var(--at-accent-soft); }
+  .setup-card-mini.dimmed { opacity: 0.65; }
+  .setup-mini-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .setup-mini-sym { font-size: 15px; font-weight: 600; }
+
+  .at-table-wrap { overflow-x: auto; }
+  table.at-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.at-table th { text-align: left; font-size: 11px; font-weight: 600; color: var(--at-muted); padding: 9px 13px; border-bottom: 1px solid var(--at-line); background: var(--at-side); white-space: nowrap; }
+  table.at-table td { padding: 9px 13px; border-bottom: 1px solid var(--at-line); vertical-align: top; }
+  table.at-table tr:last-child td { border-bottom: 0; }
+
+  .ex-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 14px; }
+  .ex-fact { display: grid; gap: 2px; }
+  .ex-fact .k { font-size: 11px; color: var(--at-muted); }
+  .ex-fact .v { font-size: 12.5px; font-weight: 500; }
+
+  .hub-chart-svg { width: 100%; height: 230px; display: block; }
+  .inline-confirm-box { border: 1.5px solid var(--at-accent); background: var(--at-accent-soft); border-radius: 9px; padding: 13px; display: grid; gap: 9px; }
+  .inline-dismiss-box { border: 1px solid var(--at-line); background: var(--at-soft); border-radius: 9px; padding: 12px; display: grid; gap: 8px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip-btn { border: 1px solid var(--at-line); background: var(--at-panel); padding: 4px 9px; border-radius: 999px; font-size: 11px; cursor: pointer; }
+  .chip-btn:hover { border-color: var(--at-accent); color: var(--at-accent); }
+
+  .at-field { display: grid; gap: 4px; font-size: 11.5px; color: var(--at-muted); }
+  .at-field input, .at-field select { padding: 7px 9px; border: 1px solid var(--at-line); border-radius: 7px; background: var(--at-panel); color: var(--at-text); font-size: 12.5px; width: 100%; }
+  .at-two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .at-three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .at-four-col { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .at-metric { background: var(--at-panel); border: 1px solid var(--at-line); border-radius: var(--at-radius); padding: 12px 14px; display: grid; gap: 4px; }
+  .at-metric .lbl { font-size: 11px; color: var(--at-muted); }
+  .at-metric .big { font-size: 19px; font-weight: 600; font-family: var(--font-mono); }
+
+  .exit-ladder { display: grid; gap: 5px; background: var(--at-soft); padding: 10px 12px; border-radius: 8px; font-size: 11.5px; }
+  .exit-step { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .progress-bar { height: 7px; border-radius: 999px; background: var(--at-soft); overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--at-accent); border-radius: 999px; }
+
+  .sector-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; }
+  .sector-tile { border: 1px solid var(--at-line); border-radius: 8px; padding: 8px 10px; display: grid; gap: 2px; font-size: 11px; }
+  .sector-tile.up { background: var(--at-green-soft); border-color: color-mix(in srgb, var(--at-green) 25%, transparent); }
+  .sector-tile.down { background: var(--at-red-soft); border-color: color-mix(in srgb, var(--at-red) 25%, transparent); }
+
+  .news-item { padding: 12px 16px; border-bottom: 1px solid var(--at-line); display: grid; gap: 5px; }
+  .news-item:last-child { border-bottom: 0; }
+  .news-meta { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 11px; color: var(--at-muted); }
+
+  .toast { position: fixed; bottom: 20px; right: 20px; z-index: 90; background: var(--at-text); color: var(--at-panel); padding: 10px 15px; border-radius: 9px; font-size: 12px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,0.22); max-width: 440px; }
+
+  @media (max-width: 1060px) {
+    .at-app { grid-template-columns: 1fr; }
+    .at-sidebar { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--at-line); }
+    .ex-research-layout, .at-four-col { grid-template-columns: 1fr; }
+    .ex-sticky-rail { position: static; }
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(() => {
+  const state = {
+    page: 'hub',           // 'dashboard' | 'hub' | 'personal' | 'activity'
+    hubTab: 'setups',      // 'setups' | 'scorecard' | 'news' | 'movers'
+    rolloutPhase: 'P2A',   // 'P1_SHADOW' (trade OFF) | 'P2A' (2-step inline trade preview)
+    simulateUnsetLimit: false,
+    killSwitchHalted: false,
+    newsFilter: 'ALL',
+    chartTf: '1m',
+    selectedSetupId: 'SETUP-NVDA-SHORT-01',
+    sizeMode: 'dollars',
+    dollarBudget: '2000',
+    exactQty: '14',
+    inlineConfirmFor: null,
+    inlineDismissFor: null,
+    cancelConfirmFor: null,
+    spotSimulated: false,
+    theme: 'light',
+    toast: null,
+    personalDraft: {
+      symbol: 'NVDA', direction: 'SHORT', quantity: '14', dollarBudget: '2000',
+      limitPrice: '134.50', stopLoss: '136.00', timeStopMin: '60', fromSetup: null
+    },
+    limits: {
+      maxLossPerTradeUsd: 150,
+      dailyLossUsedUsd: 0,
+      maxDailyLossUsd: 300,
+      openPositions: 1,
+      maxOpenPositions: 2,
+      maxEntryDriftBps: 15
+    },
+    setups: [
+      {
+        id: 'SETUP-NVDA-SHORT-01',
+        externalId: 'purple:2026-12-14:NVDA-SHORT-01',
+        revision: 2,
+        symbol: 'NVDA',
+        instrumentType: 'STOCK',
+        direction: 'SHORT',
+        entryStyle: 'PULLBACK_OR_AT_MARKET_LIMIT',
+        title: 'NVDA Failed VWAP Reclaim — Pullback Limit Short',
+        category: 'REVERSAL',
+        conviction: 'HIGH',
+        timeframe: 'INTRADAY',
+        publishedBy: 'Grok Purple',
+        collaborators: ['Grok Yellow', 'Grok Orange'],
+        updatedAt: '10:39:12 ET',
+        validWindow: '10:15 – 11:30 ET',
+        autoCancelAt: '11:30:00 ET',
+        remainingMin: 48,
+        state: 'ACTIVE',
+        entryPrice: 134.50,
+        stopPrice: 136.00,
+        rUnit: 1.50,
+        breakevenTrigger: 133.00,
+        timeStopMin: 60,
+        eodFlattenEt: '15:15 ET',
+        exitBasis: 'Executable ASK (Short Cover)',
+        suggestedBudget: '2000',
+        suggestedQty: '14',
+        tvConfirmed: 'NASDAQ:NVDA · TV Verified 10:38 ET',
+        live: {
+          last: 134.55, bid: 134.54, bidSize: 600, ask: 134.56, askSize: 900,
+          spreadUsd: '0.02', spreadBps: '1.5 bps', driftBps: 3.0,
+          vwap: '135.42 (-0.64%)', ema9: '134.78', ema20: '135.19', ema50: '136.05',
+          rsi14: '37.4', atr14: '$2.84 (2.11%)', rvol: '1.82x', or15: '$134.80 – $137.10',
+          sessionRange: '$134.22 – $137.45', prevCloseChg: '-2.14%', quoteAge: '1s ago · Massive :4050'
+        },
+        botConflict: { blocked: false, text: 'Clear · Bots 1–5 flat NVDA' },
+        shortCheck: { shortable: 'PASS', ssr: 'PASS', etb: 'ETB' },
+        thesis: 'Semis leading downside after hot 08:30 ET Core PPI print. NVDA already broke below OR15 low ($134.80) and rejected VWAP ($135.42) twice. Valid plain-LIMIT pullback short entry at $134.50 (live bid $134.54, +3.0 bps <= 15 bps drift guard).',
+        catalysts: [
+          'Core PPI YoY printed +3.4% vs +3.2% consensus at 08:30 ET; 10Y yield +7 bps (Grok Yellow)',
+          'SMH -1.85% leading sector weakness; brief levels confirmed on TradingView (Grok Teal)',
+          'Cloud GPU export licensing review headline at 10:18 ET (Massive News)'
+        ],
+        risks: [
+          'Short stock gap risk can exceed literal $136.00 ASK stop; managed by control-api (not broker OCO)',
+          'Unfilled entry auto-cancels at 11:30:00 ET; any filled shares flatten at 15:15 ET'
+        ],
+        invalidation: '1m close back above $135.60 VWAP before fill.',
+        orangeAdvisory: '14 sh × $1.50 R + $1.25 est fees = $22.25 max modeled loss (well under $150/trade limit).',
+        bars1m: [137.1,136.8,136.5,136.9,136.2,135.8,135.5,135.7,135.3,135.4,135.1,134.9,135.2,134.8,134.6,134.7,134.55],
+        vwapLine: [136.9,136.8,136.6,136.5,136.3,136.1,135.95,135.9,135.8,135.72,135.65,135.58,135.55,135.5,135.46,135.44,135.42]
+      },
+      {
+        id: 'SETUP-AMD-BREAKDOWN-02',
+        externalId: 'purple:2026-12-14:AMD-BREAKDOWN-02',
+        revision: 1,
+        symbol: 'AMD',
+        instrumentType: 'STOCK',
+        direction: 'SHORT',
+        entryStyle: 'BREAKDOWN_TRIGGER',
+        triggerLevel: 131.00,
+        title: 'AMD Breakdown Below $131.00 (Premature-Fill Guard Demo)',
+        category: 'BREAKDOWN',
+        conviction: 'HIGH',
+        timeframe: 'INTRADAY',
+        publishedBy: 'Grok Purple',
+        collaborators: ['Grok Yellow'],
+        updatedAt: '10:36:20 ET',
+        validWindow: '10:30 – 11:45 ET',
+        autoCancelAt: '11:45:00 ET',
+        remainingMin: 63,
+        state: 'ACTIVE',
+        entryPrice: 130.90,
+        stopPrice: 132.40,
+        rUnit: 1.50,
+        breakevenTrigger: 129.40,
+        timeStopMin: 45,
+        eodFlattenEt: '15:15 ET',
+        exitBasis: 'Executable ASK (Short Cover)',
+        suggestedBudget: '2000',
+        suggestedQty: '15',
+        tvConfirmed: 'NASDAQ:AMD · TV Verified 10:35 ET',
+        live: {
+          last: 131.65, bid: 131.64, bidSize: 700, ask: 131.66, askSize: 800,
+          spreadUsd: '0.02', spreadBps: '1.5 bps', driftBps: 56.5,
+          vwap: '132.45 (-0.60%)', ema9: '131.72', ema20: '131.95', ema50: '132.80',
+          rsi14: '41.0', atr14: '$3.15 (2.39%)', rvol: '1.64x', or15: '$131.40 – $133.90',
+          sessionRange: '$131.22 – $134.10', prevCloseChg: '-2.20%', quoteAge: '1s ago · Massive :4050'
+        },
+        botConflict: { blocked: false, text: 'Clear · Bots 1–5 flat AMD' },
+        shortCheck: { shortable: 'PASS', ssr: 'PASS', etb: 'ETB' },
+        prematureTriggerBlock: 'Blocked in Phase 2A (Plain LIMIT): Live bid ($131.64) is ABOVE breakdown trigger ($131.00). Sending SELL LIMIT $130.90 now would fill immediately at $131.64! Wait for breakdown or Phase 2B trigger entries.',
+        thesis: 'Demonstrates Gap #3 safety guard: breakdown short below $131.00 is blocked from accidental premature plain-LIMIT submission while price is still $131.64.',
+        catalysts: ['Prior week support sits at $131.00'],
+        risks: ['Plain SELL LIMIT below current bid fills immediately — blocked server-side in Phase 2A'],
+        invalidation: 'Reclaim above $132.45 VWAP.',
+        orangeAdvisory: '15 sh × $1.50 R + $1.25 fees = $23.75 max stop loss once breakdown triggers.',
+        bars1m: [133.8,133.5,133.2,133.3,132.9,132.6,132.7,132.4,132.1,132.2,131.9,131.7,131.8,131.6,131.5,131.7,131.65],
+        vwapLine: [133.5,133.4,133.3,133.2,133.1,133.0,132.95,132.9,132.82,132.76,132.7,132.65,132.6,132.55,132.51,132.48,132.45]
+      },
+      {
+        id: 'SETUP-SMCI-HTB-03',
+        externalId: 'purple:2026-12-14:SMCI-SHORT-03',
+        revision: 1,
+        symbol: 'SMCI',
+        instrumentType: 'STOCK',
+        direction: 'SHORT',
+        entryStyle: 'PULLBACK_OR_AT_MARKET_LIMIT',
+        title: 'SMCI Weak Bounce Short (HTB-Blocked Demo · LD-1)',
+        category: 'MOMENTUM',
+        conviction: 'SPECULATIVE',
+        timeframe: 'SCALP',
+        publishedBy: 'Grok Purple',
+        collaborators: ['Grok Orange'],
+        updatedAt: '10:33:10 ET',
+        validWindow: '10:30 – 11:30 ET',
+        autoCancelAt: '11:30:00 ET',
+        remainingMin: 48,
+        state: 'ACTIVE',
+        entryPrice: 38.40,
+        stopPrice: 39.60,
+        rUnit: 1.20,
+        breakevenTrigger: 37.20,
+        timeStopMin: 45,
+        eodFlattenEt: '15:15 ET',
+        exitBasis: 'Executable ASK (Short Cover)',
+        suggestedBudget: '1500',
+        suggestedQty: '39',
+        tvConfirmed: 'NASDAQ:SMCI · TV Verified 10:32 ET',
+        live: {
+          last: 38.42, bid: 38.41, bidSize: 400, ask: 38.43, askSize: 500,
+          spreadUsd: '0.02', spreadBps: '5.2 bps', driftBps: 2.6,
+          vwap: '39.10 (-1.74%)', ema9: '38.55', ema20: '38.88', ema50: '39.40',
+          rsi14: '33.1', atr14: '$2.10 (5.46%)', rvol: '1.95x', or15: '$38.50 – $40.20',
+          sessionRange: '$38.10 – $40.35', prevCloseChg: '-4.12%', quoteAge: '1s ago · Massive :4050'
+        },
+        botConflict: { blocked: false, text: 'Clear · Bots 1–5 flat SMCI' },
+        shortCheck: { shortable: 'PASS', ssr: 'PASS', etb: 'HTB' },
+        thesis: 'Demonstrates Locked Decision LD-1: Webull reports easy_to_borrow = false (HTB), so one-click short trading is blocked fail-closed server-side and in the UI.',
+        catalysts: ['Tracking on Scorecard only — HTB shorts never fire via one-click'],
+        risks: ['Hard-to-borrow locate/fee risk; blocked by LD-1'],
+        invalidation: 'Reclaim $39.60.',
+        orangeAdvisory: 'Blocked from 1-click live execution due to HTB status; still scored causally in Scorecard.',
+        bars1m: [40.1,39.9,39.6,39.7,39.4,39.2,39.3,39.0,38.9,38.8,38.7,38.6,38.7,38.5,38.45,38.48,38.42],
+        vwapLine: [39.9,39.8,39.7,39.65,39.6,39.5,39.45,39.4,39.35,39.3,39.25,39.22,39.18,39.15,39.13,39.11,39.10]
+      },
+      {
+        id: 'SETUP-QQQ-OPT-04',
+        externalId: 'purple:2026-12-14:QQQ-0DTE-PUT-04',
+        revision: 1,
+        symbol: 'QQQ',
+        instrumentType: 'OPTION',
+        optionLabel: 'QQQ 0DTE 517 Put (Local ThetaData :25504 Only)',
+        direction: 'LONG',
+        entryStyle: 'PULLBACK_OR_AT_MARKET_LIMIT',
+        title: 'QQQ 0DTE 517 Put — Bearish Drift Continuation',
+        category: 'MOMENTUM',
+        conviction: 'MEDIUM',
+        timeframe: '0DTE',
+        publishedBy: 'Grok Purple',
+        collaborators: ['Grok Teal'],
+        updatedAt: '10:34:00 ET',
+        validWindow: '10:20 – 11:30 ET',
+        autoCancelAt: '11:30:00 ET',
+        remainingMin: 48,
+        state: 'ACTIVE',
+        entryPrice: 1.65,
+        stopPrice: 1.15,
+        rUnit: 0.50,
+        breakevenTrigger: 2.15,
+        timeStopMin: 45,
+        eodFlattenEt: 'D18 15:35 ET',
+        exitBasis: 'Executable Option BID (Local ThetaData :25504)',
+        suggestedBudget: '500',
+        suggestedQty: '2',
+        tvConfirmed: 'NASDAQ:QQQ · TV Verified 10:33 ET',
+        live: {
+          last: 1.66, bid: 1.64, bidSize: 65, ask: 1.67, askSize: 58,
+          spreadUsd: '0.03', spreadBps: '1.8% opt', driftBps: 12.1,
+          vwap: 'QQQ 517.80', ema9: 'IV 18.6%', ema20: 'Delta -0.46', ema50: 'Theta -$0.42/d',
+          rsi14: '41.8', atr14: 'QQQ $4.10', rvol: '1.22x', or15: '515.90 – 519.40',
+          sessionRange: 'D18 Cutover 15:35 ET', prevCloseChg: '-0.94%', quoteAge: '2s ago · Local ThetaData 127.0.0.1:25504 ONLY'
+        },
+        botConflict: { blocked: false, text: 'Clear · Bots 1–5 flat QQQ' },
+        shortCheck: null,
+        thesis: 'Defined-risk bearish QQQ play priced strictly through Julian’s existing local ThetaData connection (127.0.0.1:25504). Enforces 5s 0DTE quote freshness (D19) and D18 15:35 ET cutover.',
+        catalysts: ['QQQ trading below VWAP ($518.30) after hot PPI'],
+        risks: ['0DTE theta decay; if 127.0.0.1:25504 is stale (>5s) or down, 1-click blocks fail-closed'],
+        invalidation: 'QQQ reclaiming $519.20.',
+        orangeAdvisory: '2 contracts × $50 stop risk + $2.10 fees = $102.10 max stop loss (< $150/trade cap).',
+        bars1m: [519.2,518.8,518.4,517.9,517.6,517.8,518.1,517.9,517.5,517.7,518.0,517.8,517.6,517.7,517.9,517.85,517.80],
+        vwapLine: [518.9,518.7,518.5,518.3,518.1,518.0,518.0,517.95,517.9,517.88,517.86,517.84,517.83,517.82,517.81,517.81,517.80]
+      },
+      {
+        id: 'SETUP-SOXL-BOT-05',
+        externalId: 'teal:2026-12-14:SOXL-LONG-05',
+        revision: 1,
+        symbol: 'SOXL',
+        instrumentType: 'STOCK',
+        direction: 'LONG',
+        entryStyle: 'PULLBACK_OR_AT_MARKET_LIMIT',
+        title: 'SOXL Oversold Bounce (Bot 1 Exclusion Demo)',
+        category: 'REVERSAL',
+        conviction: 'SPECULATIVE',
+        timeframe: 'SCALP',
+        publishedBy: 'Grok Teal',
+        collaborators: ['Grok Purple'],
+        updatedAt: '10:35:00 ET',
+        validWindow: '10:30 – 11:15 ET',
+        autoCancelAt: '11:15:00 ET',
+        remainingMin: 33,
+        state: 'ACTIVE',
+        entryPrice: 29.80,
+        stopPrice: 28.90,
+        rUnit: 0.90,
+        breakevenTrigger: 30.70,
+        timeStopMin: 45,
+        eodFlattenEt: '15:15 ET',
+        exitBasis: 'Executable BID (Long Close)',
+        suggestedBudget: '1500',
+        suggestedQty: '50',
+        tvConfirmed: 'AMEX:SOXL · TV Verified 10:34 ET',
+        live: {
+          last: 29.82, bid: 29.81, bidSize: 3400, ask: 29.83, askSize: 2800,
+          spreadUsd: '0.02', spreadBps: '6.7 bps', driftBps: 10.0,
+          vwap: '30.85 (-3.34%)', ema9: '30.15', ema20: '30.52', ema50: '31.20',
+          rsi14: '24.8', atr14: '$1.32 (4.41%)', rvol: '2.10x', or15: '$30.10 – $31.65',
+          sessionRange: '$29.74 – $31.80', prevCloseChg: '-5.40%', quoteAge: '1s ago · Massive :4050'
+        },
+        botConflict: { blocked: true, text: 'BLOCKED · Bot 1 holds open SOXL position (All-Bot Exclusion)' },
+        shortCheck: null,
+        thesis: 'Demonstrates live Oct 15 All-Bot Bidirectional Exclusion: blocked from trading while Bot 1 holds SOXL, yet still tracked causally on the Scorecard.',
+        catalysts: ['Extreme intraday RSI oversold'],
+        risks: ['Blocked while Bot 1 holds SOXL'],
+        invalidation: 'Break below $28.90.',
+        orangeAdvisory: 'Entry blocked by shared GeneralAdmissionCohort until Bot 1 is flat.',
+        bars1m: [31.6,31.3,31.0,30.8,30.9,30.5,30.3,30.4,30.1,29.9,30.0,29.85,29.78,29.88,29.95,29.90,29.82],
+        vwapLine: [31.5,31.4,31.3,31.22,31.18,31.1,31.04,31.0,30.96,30.93,30.91,30.89,30.88,30.87,30.86,30.85,30.85]
+      }
+    ],
+    scorecardRows: [
+      { date: '2026-12-12', sym: 'NVDA', dir: 'SHORT', bot: 'Purple', decision: 'Taken', filled: 'Filled @ $137.40', mfe: '+2.4R', mae: '-0.3R', exit: '1R Trail @ $135.10', netR: '+1.48R' },
+      { date: '2026-12-12', sym: 'META', dir: 'LONG', bot: 'Purple', decision: 'Skipped (Too extended)', filled: 'Would Fill @ $612.20', mfe: '+1.9R', mae: '-0.4R', exit: '1R Trail @ $615.80', netR: '+0.85R' },
+      { date: '2026-12-12', sym: 'TSLA', dir: 'SHORT', bot: 'Teal', decision: 'Skipped (News conflict)', filled: 'Would Fill @ $388.50', mfe: '+0.4R', mae: '-1.0R', exit: 'Initial Stop @ $392.00', netR: '-1.04R' },
+      { date: '2026-12-11', sym: 'AAPL', dir: 'LONG', bot: 'Purple', decision: 'Expired (Window closed)', filled: 'No Fill (Missed by $0.14)', mfe: '—', mae: '—', exit: 'Auto-Canceled 11:30 ET', netR: '0.00R' },
+      { date: '2026-12-11', sym: 'MSFT', dir: 'LONG', bot: 'Purple', decision: 'Taken', filled: 'Filled @ $434.80', mfe: '+1.2R', mae: '-0.2R', exit: 'Breakeven Stop (+1R hit)', netR: '-0.02R' },
+      { date: '2026-12-10', sym: 'AMD', dir: 'SHORT', bot: 'Purple', decision: 'Skipped (Shadow P1)', filled: 'Would Fill @ $135.90', mfe: '+0.6R', mae: '-0.3R', exit: 'Time Stop (60m)', netR: '+0.18R' },
+      { date: '2026-12-10', sym: 'QQQ', dir: 'LONG', bot: 'Teal', decision: 'Taken', filled: 'Filled @ $516.10', mfe: '+1.5R', mae: '-0.1R', exit: '15:15 ET Flatten', netR: '+1.12R' }
+    ],
+    news: [
+      { id: 'N1', time: '10:18 ET', source: 'Massive News', bot: 'Grok Yellow', urgency: 'HIGH', sentiment: 'BEARISH', tickers: ['NVDA', 'AMD', 'SMH'], headline: 'Commerce Dept reviewing additional cloud GPU export licensing guidance; semi ETFs hit session lows', summary: 'Tagged against NVDA Short setup. Bid depth thinned across SMH within 45s.' },
+      { id: 'N2', time: '08:31 ET', source: 'Grok Yellow (Fed/Macro Note)', bot: 'Grok Yellow', urgency: 'HIGH', sentiment: 'BEARISH', tickers: ['SPY', 'QQQ', 'TLT'], headline: 'US Core PPI YoY prints +3.4% vs +3.2% consensus; 10Y Treasury yield jumps +7 bps to 4.38%', summary: 'Phase 1 Fed/macro note pushed by Grok Yellow (dedicated automated Fed/Earnings APIs arrive in Phase 2B per LD-4).' },
+      { id: 'N3', time: '07:52 ET', source: 'Morning Brief (TV Confirmed)', bot: 'Grok Teal', urgency: 'NORMAL', sentiment: 'NEUTRAL', tickers: ['SPY', 'QQQ', 'IWM'], headline: 'Premarket Direction Brief: Event-driven tape; fade weak VWAP reclaims in semis; 13:15 ET Fed Waller', summary: 'All index/mover brief prices confirmed on TradingView (07:51 ET) and cross-checked vs Massive (:4050).' },
+      { id: 'N4', time: '07:42 ET', source: 'Grok Yellow (Earnings Note)', bot: 'Grok Yellow', urgency: 'NORMAL', sentiment: 'MIXED', tickers: ['AVGO', 'ORCL', 'ADBE'], headline: 'Earnings slate: AVGO BMO EPS $1.42 vs $1.39 est (AI guide cautious); ORCL & ADBE report AMC today', summary: 'Watch semi sympathy off AVGO cautious commentary.' }
+    ],
+    orders: [
+      {
+        id: 'op-pers-9810', brokerOrderId: 'WB-884210', symbol: 'MSFT', action: 'BUY OPEN (Long)',
+        qty: '6', limit: '$436.20', exitPlan: 'Stop $432.50 → BE +1R → 1R Trail · 15:15 Flat',
+        opState: 'ADMITTED', brokerState: 'WORKING', filled: '0 / 6',
+        provenance: 'Direct Personal Manual', createdAt: '09:52:14 ET'
+      }
+    ]
+  };
+
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+
+  function showToast(msg) {
+    state.toast = msg;
+    render();
+    clearTimeout(window.__hubToastTimer);
+    window.__hubToastTimer = setTimeout(() => { state.toast = null; render(); }, 4600);
+  }
+
+  function resolvedUnits(setup) {
+    const mult = setup.instrumentType === 'OPTION' ? 100 : 1;
+    if (state.sizeMode === 'shares') return Math.max(1, parseInt(state.exactQty || setup.suggestedQty, 10) || 1);
+    const budget = parseFloat(state.dollarBudget || setup.suggestedBudget || '2000');
+    const fee = setup.instrumentType === 'OPTION' ? 2.10 : 1.25;
+    if (!Number.isFinite(budget) || budget <= fee) return 0;
+    const byBudget = Math.floor((budget - fee) / (setup.entryPrice * mult));
+    const maxLossCap = state.simulateUnsetLimit ? 0 : state.limits.maxLossPerTradeUsd;
+    const byRisk = maxLossCap > fee ? Math.floor((maxLossCap - fee) / (setup.rUnit * mult)) : 0;
+    return Math.max(0, Math.min(byBudget, byRisk));
+  }
+
+  function calcMaxLossUsd(setup, units) {
+    const mult = setup.instrumentType === 'OPTION' ? 100 : 1;
+    const fee = setup.instrumentType === 'OPTION' ? 2.10 : 1.25;
+    return (setup.rUnit * mult * units) + (units > 0 ? fee : 0);
+  }
+
+  function tradeBlockers(setup, units) {
+    const reasons = [];
+    if (state.rolloutPhase === 'P1_SHADOW') reasons.push('Phase 1 Shadow Mode: Trade button is OFF until the Recommendation Scorecard clears the pre-written Promotion Bar (§8.1).');
+    if (state.simulateUnsetLimit) reasons.push('Personal Risk Limit Unset (maxLossPerTradeUsd = NULL): server & UI fail closed until all 4 limits are configured.');
+    if (state.killSwitchHalted) reasons.push('Manual Kill Switch / Intake PAUSED: new openings blocked; exits & 15:15 flatten stay active.');
+    if (setup.state === 'APPROVED_ORDER_SUBMITTED') reasons.push('Already consumed on server (OperatorHubSetupClaim prevents double-click / duplicate orders).');
+    if (setup.state === 'DISMISSED') reasons.push('Setup dismissed.');
+    if (setup.botConflict.blocked) reasons.push(setup.botConflict.text);
+    if (setup.shortCheck && setup.shortCheck.etb === 'HTB') reasons.push('HTB Short Blocked (LD-1): Webull easy_to_borrow = false. Hard-to-borrow shorts are blocked from one-click trading.');
+    if (setup.prematureTriggerBlock) reasons.push(setup.prematureTriggerBlock);
+    if (setup.live.driftBps > state.limits.maxEntryDriftBps && !setup.prematureTriggerBlock) reasons.push(`Price drift (${setup.live.driftBps} bps) exceeds canonical ${state.limits.maxEntryDriftBps} bps guard (LD-6).`);
+    if (units <= 0 && !state.simulateUnsetLimit) reasons.push('Resolved quantity is 0 under budget / $150 max-loss cap.');
+    return reasons;
+  }
+
+  function renderChart(setup) {
+    const w = 640, h = 230, left = 56, right = 74, top = 16, bottom = 26;
+    const bars = setup.bars1m, vwap = setup.vwapLine;
+    const extra = setup.instrumentType === 'STOCK' ? [setup.entryPrice, setup.stopPrice, setup.breakevenTrigger] : [];
+    const all = [...bars, ...vwap, ...extra];
+    const pad = (Math.max(...all) - Math.min(...all)) * 0.12 || 1;
+    const lo = Math.min(...all) - pad, hi = Math.max(...all) + pad;
+    const x = i => left + i * (w - left - right) / (bars.length - 1);
+    const y = v => top + (hi - v) * (h - top - bottom) / (hi - lo);
+    const vwapPts = vwap.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+    const ticks = [hi, (hi + lo) / 2, lo];
+    const line = (val, lbl, col) => {
+      if (setup.instrumentType !== 'STOCK') return '';
+      const yy = y(val).toFixed(1);
+      return `<line x1="${left}" x2="${w - right}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-width="1.25" stroke-dasharray="4 3"/>
+        <rect x="${w - right + 4}" y="${Number(yy) - 9}" width="66" height="17" rx="4" fill="${col}" opacity="0.16"/>
+        <text x="${w - right + 37}" y="${Number(yy) + 3}" text-anchor="middle" fill="${col}" font-size="9.5" font-weight="600" font-family="ui-monospace,monospace">${lbl} ${val.toFixed(2)}</text>`;
+    };
+    const candles = bars.map((v, i) => {
+      const prev = i === 0 ? v : bars[i - 1], up = v >= prev, cx = x(i);
+      const y1 = y(Math.max(v, prev)), y2 = y(Math.min(v, prev)), bh = Math.max(2.5, y2 - y1);
+      const col = up ? 'var(--at-green)' : 'var(--at-red)';
+      return `<line x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${(y1 - 4).toFixed(1)}" y2="${(y2 + 4).toFixed(1)}" stroke="${col}" stroke-width="1.2" opacity="0.75"/>
+        <rect x="${(cx - 4).toFixed(1)}" y="${y1.toFixed(1)}" width="8" height="${bh.toFixed(1)}" rx="1.5" fill="${col}" opacity="0.88"/>`;
+    }).join('');
+    return `<svg class="hub-chart-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(setup.symbol)} bar chart">
+      ${ticks.map(t => `<line x1="${left}" x2="${w - right}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="var(--at-line)"/>
+        <text x="${left - 8}" y="${(y(t) + 3.5).toFixed(1)}" text-anchor="end" fill="var(--at-muted)" font-size="10" font-family="ui-monospace,monospace">$${t.toFixed(2)}</text>`).join('')}
+      ${line(setup.stopPrice, 'STP', 'var(--at-red)')}
+      ${line(setup.entryPrice, 'ENT', 'var(--at-accent)')}
+      ${line(setup.breakevenTrigger, '+1R BE', 'var(--at-green)')}
+      <polyline points="${vwapPts}" fill="none" stroke="var(--at-amber)" stroke-width="1.6" stroke-dasharray="2 2"/>
+      ${candles}
+      <text x="${left}" y="${h - 7}" fill="var(--at-muted)" font-size="10">09:30 ET · ${esc(state.chartTf)} bars · Massive :4050</text>
+      <text x="${w - right}" y="${h - 7}" text-anchor="end" fill="var(--at-amber)" font-size="10">--- VWAP · Dynamic 1R Trail after +1R BE</text>
+    </svg>`;
+  }
+
+  function renderDirectionStrip() {
+    const indices = [
+      { sym: 'SPY', name: 'S&P 500', price: '$586.42', chg: '-0.62%', up: false, meta: 'Below VWAP' },
+      { sym: 'QQQ', name: 'Nasdaq 100', price: '$517.80', chg: '-0.94%', up: false, meta: 'Semis dragging' },
+      { sym: 'IWM', name: 'Russell 2K', price: '$229.15', chg: '-1.18%', up: false, meta: 'Weakest index' },
+      { sym: 'DIA', name: 'Dow 30', price: '$438.90', chg: '-0.28%', up: false, meta: 'Defensive hold' },
+      { sym: 'VIX', name: 'Volatility', price: '16.42', chg: '+6.80%', up: false, meta: 'Post-PPI bid' },
+      { sym: 'US10Y', name: '10Y Yield', price: '4.38%', chg: '+7 bps', up: false, meta: 'Hawkish drift' },
+    ];
+    return `<div class="at-panel">
+      <div class="at-panel-head">
+        <div>
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+            <h2 style="font-size:15px;">Market Direction &amp; Live Session</h2>
+            <span class="ex-badge bad">Bearish Drift · Risk-Off</span>
+            <span class="ex-badge accent">Grok Teal · 10:38 ET</span>
+            <span class="ex-badge blue">✓ Brief Prices Confirmed on TradingView (07:51 ET)</span>
+            <span class="ex-badge good"><span class="at-dot pulse"></span>SSE Live · Massive :4050</span>
+          </div>
+          <p class="sub">Hot 08:30 ET Core PPI (+3.4% vs 3.2%) lifted yields (+7 bps) and pressured Semis/Growth (SMH -1.85%). Defensive rotation into AAPL/XLP. All stock positions flatten at 15:15 ET.</p>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="ex-badge good">Up: AAPL +0.7% · XLP +0.5%</span>
+          <span class="ex-badge bad">Down: SMH -1.9% · NVDA -2.1% · SOXL -5.4%</span>
+        </div>
+      </div>
+      <div class="at-panel-body">
+        <div class="hub-ticker-strip">
+          ${indices.map(idx => `<div class="hub-ticker-card">
+            <div class="hub-ticker-top"><strong>${idx.sym}</strong><span>${idx.name}</span></div>
+            <div class="hub-ticker-price">${idx.price}</div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;">
+              <span class="at-mono ${idx.up ? 'at-good' : 'at-bad'}" style="font-weight:600;">${idx.chg}</span>
+              <span class="at-muted">${idx.meta}</span>
+            </div>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  function renderSetupsView() {
+    const setup = state.setups.find(s => s.id === state.selectedSetupId) || state.setups[0];
+    const units = resolvedUnits(setup);
+    const maxLossUsd = calcMaxLossUsd(setup, units);
+    const blockers = tradeBlockers(setup, units);
+    const canTrade = blockers.length === 0;
+    const isShort = setup.direction === 'SHORT';
+
+    return `
+      <div class="setup-queue" role="listbox" aria-label="Recommended setups">
+        ${state.setups.map(s => {
+          const sel = s.id === setup.id;
+          const b = s.direction === 'SHORT' ? 'bad' : 'good';
+          const tag = s.state === 'APPROVED_ORDER_SUBMITTED' ? '<span class="ex-badge accent">Ordered</span>'
+            : s.state === 'DISMISSED' ? '<span class="ex-badge">Dismissed</span>'
+            : s.botConflict.blocked ? '<span class="ex-badge warn">Bot 1 Conflict</span>'
+            : s.shortCheck?.etb === 'HTB' ? '<span class="ex-badge bad">HTB Blocked</span>'
+            : s.prematureTriggerBlock ? '<span class="ex-badge warn">Wait Trigger</span>'
+            : `<span class="ex-badge good">${s.remainingMin}m left</span>`;
+          return `<button type="button" class="setup-card-mini ${sel ? 'selected' : ''} ${s.state==='DISMISSED'?'dimmed':''}" data-action="select-setup" data-id="${s.id}">
+            <div class="setup-mini-head">
+              <span class="setup-mini-sym">${esc(s.symbol)}</span>
+              <span class="ex-badge ${b}">${s.instrumentType==='OPTION'?'0DTE PUT':s.direction}</span>
+            </div>
+            <div style="font-size:11.5px;font-weight:500;">
+              Limit $${s.entryPrice.toFixed(2)} · Stop $${s.stopPrice.toFixed(2)} · +1R $${s.breakevenTrigger.toFixed(2)}
+            </div>
+            <div class="setup-mini-head" style="font-size:11px;color:var(--at-muted);">
+              <span>${esc(s.publishedBy)} · r${s.revision}</span>${tag}
+            </div>
+          </button>`;
+        }).join('')}
+      </div>
+
+      <div class="ex-research-layout">
+        <div class="ex-stack">
+          <div class="at-panel">
+            <div class="at-panel-head">
+              <div>
+                <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+                  <h2 style="font-size:16px;">${esc(setup.title)}</h2>
+                  <span class="ex-badge ${isShort?'bad':'good'}">${setup.instrumentType==='OPTION'?'BUY TO OPEN · 0DTE':isShort?'SHORT · SELL OPEN':'LONG · BUY OPEN'}</span>
+                  <span class="ex-badge blue">${esc(setup.entryStyle.replaceAll('_',' '))}</span>
+                  <span class="ex-badge">${esc(setup.tvConfirmed)}</span>
+                </div>
+                <p class="sub">${esc(setup.externalId)} · r${setup.revision} · Window ${esc(setup.validWindow)} (unfilled auto-cancels at ${esc(setup.autoCancelAt)})</p>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="at-btn at-btn-sm ${state.chartTf==='1m'?'at-btn-primary':''}" data-action="tf" data-val="1m">1m Bars</button>
+                <button type="button" class="at-btn at-btn-sm ${state.chartTf==='5m'?'at-btn-primary':''}" data-action="tf" data-val="5m">5m Bars</button>
+              </div>
+            </div>
+            <div class="at-panel-body" style="display:grid;gap:12px;">
+              ${renderChart(setup)}
+              <div class="at-three-col">
+                <div class="at-metric" style="padding:10px 12px;">
+                  <span class="lbl">Live NBBO Bid × Ask</span>
+                  <span class="big" style="font-size:15px;">$${setup.live.bid.toFixed(2)} <span class="at-muted">×</span> $${setup.live.ask.toFixed(2)}</span>
+                  <span class="at-muted" style="font-size:11px;">${setup.live.bidSize} × ${setup.live.askSize} · ${esc(setup.live.quoteAge)}</span>
+                </div>
+                <div class="at-metric" style="padding:10px 12px;">
+                  <span class="lbl">Spread &amp; Entry Drift (15 bps Guard)</span>
+                  <span class="big" style="font-size:15px;">$${esc(setup.live.spreadUsd)} <span class="at-muted" style="font-size:12px;">(${esc(setup.live.spreadBps)})</span></span>
+                  <span class="${setup.live.driftBps > 15 ? 'at-bad' : 'at-good'}" style="font-size:11px;font-family:var(--font-mono);font-weight:600;">Drift: ${setup.live.driftBps.toFixed(1)} bps ${setup.live.driftBps > 15 ? '(EXCEEDS 15 bps)' : '(PASS ≤ 15 bps)'}</span>
+                </div>
+                <div class="at-metric" style="padding:10px 12px;">
+                  <span class="lbl">Mandatory Stop · Max Dollar Loss</span>
+                  <span class="big at-bad" style="font-size:15px;">-$${maxLossUsd.toFixed(2)}</span>
+                  <span class="at-muted" style="font-size:11px;">1R = $${setup.rUnit.toFixed(2)}/unit × ${units} + est fees</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="at-panel">
+            <div class="at-panel-head">
+              <div>
+                <h3>Live Indicators, Bars &amp; Eligibility · ${esc(setup.symbol)}</h3>
+                <p class="sub">${setup.instrumentType==='OPTION' ? 'Options data exclusively via existing local ThetaData bridge (127.0.0.1:25504) — LD-8' : 'Deterministic server-side indicators from Massive Gateway (127.0.0.1:4050)'}</p>
+              </div>
+              <span class="ex-badge good">Fresh · Server-Computed</span>
+            </div>
+            <div class="at-table-wrap">
+              <table class="at-table">
+                <thead><tr><th>Indicator / Check</th><th>Live Reading</th><th>Notes</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>VWAP &amp; Distance</strong></td><td class="at-mono">${esc(setup.live.vwap)}</td><td class="at-muted">Session volume-weighted average price</td></tr>
+                  <tr><td><strong>EMA 9 / 20 / 50</strong></td><td class="at-mono">${esc(setup.live.ema9)} · ${esc(setup.live.ema20)} · ${esc(setup.live.ema50)}</td><td class="at-muted">${setup.instrumentType==='OPTION'?'Live ThetaData Greeks/IV':'Intraday trend stack'}</td></tr>
+                  <tr><td><strong>RSI (14) &amp; RVOL</strong></td><td class="at-mono">RSI ${esc(setup.live.rsi14)} · RVOL ${esc(setup.live.rvol)}</td><td class="at-muted">20-day time-of-day relative volume</td></tr>
+                  <tr><td><strong>ATR (14) &amp; OR15</strong></td><td class="at-mono">${esc(setup.live.atr14)} · OR15 ${esc(setup.live.or15)}</td><td class="at-muted">Session: ${esc(setup.live.sessionRange)}</td></tr>
+                  ${setup.shortCheck ? `<tr><td><strong>Short &amp; Borrow Gate (LD-1)</strong></td><td class="at-mono"><span class="ex-badge good">Shortable ${setup.shortCheck.shortable}</span> <span class="ex-badge good">SSR ${setup.shortCheck.ssr}</span> <span class="ex-badge ${setup.shortCheck.etb==='HTB'?'bad':'good'}">${setup.shortCheck.etb === 'HTB' ? 'HTB · BLOCKED' : 'ETB · PASS'}</span></td><td class="at-muted">Hard-to-borrow shorts are blocked from one-click trading (LD-1)</td></tr>` : ''}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="at-panel">
+            <div class="at-panel-head">
+              <div><h3>Grok Team Analysis, Catalysts &amp; Risks</h3><p class="sub">${esc([setup.publishedBy, ...setup.collaborators].join(' · '))} · Zero broker authority</p></div>
+              <span class="ex-badge">Advisory Only</span>
+            </div>
+            <div class="at-panel-body ex-stack">
+              <p style="font-size:13px;line-height:1.6;">${esc(setup.thesis)}</p>
+              <div class="at-two-col">
+                <div style="background:var(--at-soft);padding:11px 13px;border-radius:8px;display:grid;gap:5px;">
+                  <strong style="font-size:12px;">Catalysts &amp; Citations</strong>
+                  <ul style="margin:0;padding-left:16px;font-size:12px;color:var(--at-muted);display:grid;gap:4px;">${setup.catalysts.map(c => `<li>${esc(c)}</li>`).join('')}</ul>
+                </div>
+                <div style="background:var(--at-soft);padding:11px 13px;border-radius:8px;display:grid;gap:5px;">
+                  <strong style="font-size:12px;">Risks &amp; Invalidation</strong>
+                  <ul style="margin:0;padding-left:16px;font-size:12px;color:var(--at-muted);display:grid;gap:4px;">${setup.risks.map(r => `<li>${esc(r)}</li>`).join('')}<li><strong>Invalidation:</strong> ${esc(setup.invalidation)}</li></ul>
+                </div>
+              </div>
+              <div class="ex-alert"><span><strong>Grok Orange Risk Advisory:</strong> ${esc(setup.orangeAdvisory)}</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT STICKY RAIL -->
+        <aside class="ex-sticky-rail">
+          <!-- Mandatory Personal Limits Bar (Gap #6) -->
+          <div class="at-panel">
+            <div class="at-panel-head">
+              <div><h3>Your Personal Risk Guardrails</h3><p class="sub">Fail-closed if ANY limit is unset (§4.5)</p></div>
+              <button type="button" class="at-btn at-btn-sm ${state.killSwitchHalted?'at-btn-danger':''}" data-action="toggle-kill">${state.killSwitchHalted ? '⛔ Kill Active' : 'Kill Switch: Ready'}</button>
+            </div>
+            <div class="at-panel-body" style="display:grid;gap:8px;">
+              <div class="ex-facts">
+                <div class="ex-fact"><span class="k">Max Loss / Trade</span><span class="v at-mono ${state.simulateUnsetLimit?'at-bad':''}">${state.simulateUnsetLimit ? 'UNSET (BLOCKS TRADE)' : '$150.00'}</span></div>
+                <div class="ex-fact"><span class="k">Daily Loss Halt</span><span class="v at-mono">$0 / $300.00</span></div>
+                <div class="ex-fact"><span class="k">Open Manual Pos</span><span class="v at-mono">1 / 2</span></div>
+                <div class="ex-fact"><span class="k">Drift Tolerance</span><span class="v at-mono">≤ 15 bps (LD-6)</span></div>
+              </div>
+              <label style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--at-muted);cursor:pointer;">
+                <input type="checkbox" ${state.simulateUnsetLimit?'checked':''} data-action="toggle-unset">
+                Demo: simulate unset risk limit (verifies fail-closed trade button)
+              </label>
+            </div>
+          </div>
+
+          <!-- Decision & Dynamic R-Exit Rail -->
+          <div class="at-panel">
+            <div class="at-panel-head">
+              <div><h3>Decision &amp; 2-Step Trade</h3><p class="sub">PERSONAL_MANUAL · Webull •••• AUO8</p></div>
+              <span class="ex-badge ${state.rolloutPhase==='P1_SHADOW'?'warn':'accent'}">${state.rolloutPhase==='P1_SHADOW'?'Phase 1 · OFF':'Phase 2A · LIVE'}</span>
+            </div>
+            <div class="at-panel-body ex-stack">
+              ${blockers.length > 0 ? `<div class="ex-alert ${state.rolloutPhase==='P1_SHADOW'?'warn':'bad'}" style="padding:9px 11px;display:grid;gap:4px;">
+                <strong>Trade Button Locked (${blockers.length})</strong>
+                ${blockers.map(b => `<div style="font-size:11.5px;">• ${esc(b)}</div>`).join('')}
+              </div>` : `<div class="ex-alert good" style="padding:8px 11px;"><span><strong>All Pre-Checks Passed:</strong> All-Bot Clear · Drift ${setup.live.driftBps} bps ≤ 15 bps · Limits Set · ${setup.shortCheck ? 'ETB + SSR PASS' : 'Local ThetaData Fresh'}</span></div>`}
+
+              <!-- Sizing -->
+              ${setup.instrumentType === 'STOCK' ? `<div style="display:grid;gap:7px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong style="font-size:12px;">Size (Bounded by Budget &amp; $150 Max Loss)</strong>
+                  <div style="display:flex;gap:4px;">
+                    <button type="button" class="at-btn at-btn-sm ${state.sizeMode==='dollars'?'at-btn-primary':''}" data-action="size-mode" data-val="dollars">$ Budget</button>
+                    <button type="button" class="at-btn at-btn-sm ${state.sizeMode==='shares'?'at-btn-primary':''}" data-action="size-mode" data-val="shares">Shares</button>
+                  </div>
+                </div>
+                ${state.sizeMode==='dollars'
+                  ? `<label class="at-field">Dollar Budget (ROUND_DOWN_TO_LIMITS)<input type="text" id="hub-budget-input" value="${esc(state.dollarBudget)}" data-action="budget-change"></label>`
+                  : `<label class="at-field">Exact Whole Shares<input type="text" id="hub-qty-input" value="${esc(state.exactQty)}" data-action="qty-change"></label>`}
+                <div style="display:flex;justify-content:space-between;font-size:11.5px;">
+                  <span class="at-muted">Resolved: <strong class="at-mono" style="color:var(--at-text);">${units} shares</strong></span>
+                  <span class="at-bad at-mono" style="font-weight:600;">Max Stop Loss: -$${maxLossUsd.toFixed(2)}</span>
+                </div>
+              </div>` : `<div class="ex-facts">
+                <div class="ex-fact"><span class="k">Contracts</span><span class="v at-mono">${units} contracts</span></div>
+                <div class="ex-fact"><span class="k">Max Stop Loss</span><span class="v at-mono at-bad">-$${maxLossUsd.toFixed(2)}</span></div>
+              </div>`}
+
+              <!-- Julian's Exact Dynamic R-Exit Ladder (Gap #4) -->
+              <div style="display:grid;gap:6px;">
+                <strong style="font-size:12px;">Mandatory Managed Exit Ladder (§4.4)</strong>
+                <div class="exit-ladder">
+                  <div class="exit-step"><span>1. Mandatory Initial Stop (0R)</span><strong class="at-mono at-bad">$${setup.stopPrice.toFixed(2)} (${isShort?'ASK':'BID'})</strong></div>
+                  <div class="exit-step"><span>2. Breakeven Promotion (+1R)</span><strong class="at-mono at-good">Moves to BE at $${setup.breakevenTrigger.toFixed(2)}</strong></div>
+                  <div class="exit-step"><span>3. Trailing Stop (Post +1R)</span><strong class="at-mono">1.0R ($${setup.rUnit.toFixed(2)}) monotonic trail</strong></div>
+                  <div class="exit-step"><span>4. Time Stop</span><strong class="at-mono">${setup.timeStopMin}m if &lt; +0.5R</strong></div>
+                  <div class="exit-step"><span>5. Mandatory EOD Flatten</span><strong class="at-mono at-accent">${esc(setup.eodFlattenEt)} (control-api)</strong></div>
+                  <div class="exit-step"><span>Unfilled Entry Auto-Cancel</span><strong class="at-mono">${esc(setup.autoCancelAt)}</strong></div>
+                </div>
+              </div>
+
+              <!-- 2-Step Inline Confirm (LD-2) -->
+              ${state.inlineConfirmFor === setup.id ? `
+                <div class="inline-confirm-box" role="region" aria-label="Step 2 inline confirmation">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <strong style="font-size:12.5px;color:var(--at-accent);">Step 2 · Confirm Exact LIVE Order</strong>
+                    <span class="ex-badge accent">Loopback Signer :4181</span>
+                  </div>
+                  <div style="font-size:11.5px;display:grid;gap:3px;">
+                    <div><strong>${esc(setup.symbol)}</strong> · ${setup.instrumentType==='OPTION'?'BUY_TO_OPEN 0DTE Put':isShort?'SELL OPEN (Short · ETB PASS)':'BUY OPEN (Long)'} · Plain LIMIT DAY</div>
+                    <div class="at-mono">${units} ${setup.instrumentType==='OPTION'?'contracts':'shares'} @ $${setup.entryPrice.toFixed(2)} · Max Stop Loss: <strong>-$${maxLossUsd.toFixed(2)}</strong></div>
+                    <div class="at-muted">Auto-cancel unfilled at ${esc(setup.autoCancelAt)} · Exits: Stop $${setup.stopPrice.toFixed(2)} → BE +1R → 1R Trail → ${setup.timeStopMin}m Time Stop → ${esc(setup.eodFlattenEt)} Flatten.</div>
+                    <div class="at-muted">Server-enforced dedupe (OperatorHubSetupClaim) + Hub attestation verified.</div>
+                  </div>
+                  <div style="display:flex;gap:8px;">
+                    <button type="button" class="at-btn at-btn-primary" style="flex:1;" data-action="confirm-live" data-id="${setup.id}">Confirm LIVE Order</button>
+                    <button type="button" class="at-btn" data-action="cancel-inline">Back</button>
+                  </div>
+                </div>
+              ` : state.inlineDismissFor === setup.id ? `
+                <div class="inline-dismiss-box">
+                  <strong style="font-size:12px;">Dismiss Setup · Logged &amp; Still Scored in Scorecard</strong>
+                  <div class="chip-row">
+                    ${['Price ran', 'Bad R:R', 'Too risky', 'News conflict', 'Not interested'].map(r =>
+                      `<button type="button" class="chip-btn" data-action="confirm-dismiss" data-id="${setup.id}" data-reason="${r}">${r}</button>`
+                    ).join('')}
+                  </div>
+                  <button type="button" class="at-btn at-btn-sm" style="justify-self:start;" data-action="cancel-inline">Cancel</button>
+                </div>
+              ` : `
+                <div style="display:grid;gap:8px;border-top:1px solid var(--at-line);padding-top:11px;">
+                  <button type="button" class="at-btn at-btn-primary" style="padding:10px 14px;font-size:13px;"
+                    ${!canTrade ? 'disabled' : ''} data-action="open-confirm" data-id="${setup.id}">
+                    ${state.rolloutPhase === 'P1_SHADOW' ? 'Trade Button Locked (Phase 1 Shadow Mode)' : !canTrade ? 'Blocked — See Pre-Checks Above' : `Step 1: Approve & Trade · ${setup.symbol} (${units} ${setup.instrumentType==='OPTION'?'ct':'sh'})`}
+                  </button>
+                  <div class="at-two-col" style="gap:8px;">
+                    <button type="button" class="at-btn" data-action="customize-manual" data-id="${setup.id}">Customize in Manual</button>
+                    <button type="button" class="at-btn at-btn-danger" ${setup.state!=='ACTIVE'?'disabled':''} data-action="open-dismiss" data-id="${setup.id}">Deny / Dismiss</button>
+                  </div>
+                </div>
+              `}
+            </div>
+          </div>
+
+          <!-- Transport & Isolation Health (Gap #1, #7, #8) -->
+          <div class="at-panel">
+            <div class="at-panel-head"><h3>Hub Transport &amp; Isolation</h3><span class="ex-badge good">Zero Public Ports</span></div>
+            <div class="at-panel-body" style="display:grid;gap:5px;font-size:11.5px;">
+              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Grok Bot Ingress</span><span class="at-good">Private Tunnel · Ed25519</span></div>
+              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Hub Database (LD-3)</span><span class="at-mono">ardidtrade_team_hub</span></div>
+              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Stock / News Feed</span><span class="at-mono">Massive :4050 + Yellow</span></div>
+              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Options Feed (LD-8)</span><span class="at-mono">Local Theta :25504 ONLY</span></div>
+              <div style="display:flex;justify-content:space-between;"><span class="at-muted">Deploy Window (LD-7)</span><span class="at-muted">Outside 08:45–16:15 ET</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    `;
+  }
+
+  function renderScorecardTab() {
+    return `
+      <div class="ex-stack">
+        <div class="at-panel">
+          <div class="at-panel-head">
+            <div>
+              <h2>Phase 1 → Phase 2A Promotion Gate Progress (§8.1)</h2>
+              <p class="sub">Scores 100% of setups (Taken, Skipped, AND Expired) causally on live Massive / local ThetaData :25504 under Stop → +1R BE → 1R Trail → Time Stop → 15:15 ET Flatten</p>
+            </div>
+            <span class="ex-badge warn">11 / 15 Sessions · Collecting Sample</span>
+          </div>
+          <div class="at-panel-body ex-stack">
+            <div class="at-four-col">
+              <div class="at-metric"><span class="lbl">Trading Sessions (Bar ≥ 15)</span><span class="big">11 / 15</span><div class="progress-bar"><div class="progress-fill" style="width:73%"></div></div></div>
+              <div class="at-metric"><span class="lbl">Scored Setups (Bar ≥ 40)</span><span class="big">34 / 40</span><div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div></div>
+              <div class="at-metric"><span class="lbl">Causal Net Expectancy (Bar ≥ +0.15R)</span><span class="big at-good">+0.28R</span><span class="at-muted" style="font-size:11px;">Profit Factor 1.62 (Bar ≥ 1.35) ✓</span></div>
+              <div class="at-metric"><span class="lbl">Max Drawdown (Bar ≤ 6.0R)</span><span class="big at-good">2.9R</span><span class="at-muted" style="font-size:11px;">+1R BE Reach Rate: 52% (Bar ≥ 40%) ✓</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="at-panel">
+          <div class="at-panel-head"><h3>Cohort Comparison: All vs Taken vs Skipped vs Expired (Zero Selection Bias)</h3><span class="ex-badge accent">Grok Gold Grader View</span></div>
+          <div class="at-table-wrap">
+            <table class="at-table">
+              <thead><tr><th>Cohort</th><th>Published</th><th>Would-Have-Filled</th><th>+1R BE Rate</th><th>Net Expectancy</th><th>Profit Factor</th><th>Verdict</th></tr></thead>
+              <tbody>
+                <tr><td><strong>All Published Setups</strong></td><td class="at-mono">34</td><td class="at-mono">27 (79%)</td><td class="at-mono">52%</td><td class="at-mono at-good">+0.28R</td><td class="at-mono">1.62</td><td><span class="ex-badge good">Above Bar</span></td></tr>
+                <tr><td><strong>Taken / Simulated Live</strong></td><td class="at-mono">12</td><td class="at-mono">11 (92%)</td><td class="at-mono">55%</td><td class="at-mono at-good">+0.34R</td><td class="at-mono">1.74</td><td><span class="ex-badge good">Consistent</span></td></tr>
+                <tr><td><strong>Skipped / Dismissed</strong></td><td class="at-mono">16</td><td class="at-mono">14 (88%)</td><td class="at-mono">50%</td><td class="at-mono at-good">+0.22R</td><td class="at-mono">1.51</td><td><span class="ex-badge blue">Scored Causally</span></td></tr>
+                <tr><td><strong>Expired (Unfilled)</strong></td><td class="at-mono">6</td><td class="at-mono">2 (33%)</td><td class="at-mono">50%</td><td class="at-mono">+0.15R</td><td class="at-mono">1.38</td><td><span class="ex-badge">Window Closed</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="at-panel">
+          <div class="at-panel-head"><h3>Recent Setup Outcomes (Causal Live-Data Replay)</h3><span class="ex-badge">Massive + Local ThetaData :25504</span></div>
+          <div class="at-table-wrap">
+            <table class="at-table">
+              <thead><tr><th>Date</th><th>Setup</th><th>Bot</th><th>Your Decision</th><th>Causal Fill</th><th>MFE / MAE</th><th>Exit Trigger Hit</th><th>Net R</th></tr></thead>
+              <tbody>
+                ${state.scorecardRows.map(r => `<tr>
+                  <td class="at-mono">${r.date}</td>
+                  <td><strong class="at-mono">${r.sym}</strong> <span class="ex-badge ${r.dir==='SHORT'?'bad':'good'}">${r.dir}</span></td>
+                  <td>Grok ${r.bot}</td>
+                  <td><span class="ex-badge ${r.decision==='Taken'?'accent':r.decision.startsWith('Skipped')?'warn':''}">${r.decision}</span></td>
+                  <td class="at-mono">${r.filled}</td>
+                  <td class="at-mono">${r.mfe} / ${r.mae}</td>
+                  <td>${r.exit}</td>
+                  <td class="at-mono ${r.netR.startsWith('+')?'at-good':r.netR.startsWith('-')?'at-bad':''}" style="font-weight:600;">${r.netR}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderNewsTab() {
+    const items = state.news.filter(n => state.newsFilter === 'ALL' || (state.newsFilter === 'HIGH' ? n.urgency === 'HIGH' : n.tickers.includes('NVDA') || n.tickers.includes('AMD')));
+    return `<div class="at-panel">
+      <div class="at-panel-head">
+        <div>
+          <h2>Morning &amp; Breaking News (Phase 1: Massive News + Grok Yellow)</h2>
+          <p class="sub">LD-4: Automated external Fed &amp; Earnings calendar APIs arrive in Phase 2B; Grok Yellow posts earnings &amp; Fed notes here in Phase 1</p>
+        </div>
+        <div style="display:flex;gap:6px;">
+          ${[['ALL','All News'],['HIGH','High Urgency'],['SETUPS','Active Setup Tickers']].map(([k,l]) =>
+            `<button type="button" class="at-btn at-btn-sm ${state.newsFilter===k?'at-btn-primary':''}" data-action="news-filter" data-val="${k}">${l}</button>`
+          ).join('')}
+        </div>
+      </div>
+      <div>${items.map(n => `<article class="news-item">
+        <div class="news-meta">
+          <span class="at-mono" style="font-weight:600;color:var(--at-text);">${esc(n.time)}</span>
+          <span class="ex-badge ${n.urgency==='HIGH'?'bad':'blue'}">${esc(n.urgency)}</span>
+          <span class="ex-badge ${n.sentiment==='BULLISH'?'good':n.sentiment==='BEARISH'?'bad':''}">${esc(n.sentiment)}</span>
+          <span class="ex-badge accent">${esc(n.bot)}</span>
+          <span>via ${esc(n.source)}</span>
+          ${n.tickers.map(t => `<span class="ex-badge at-mono">${esc(t)}</span>`).join('')}
+        </div>
+        <div style="font-size:13.5px;font-weight:600;">${esc(n.headline)}</div>
+        <p class="at-muted" style="font-size:12px;">${esc(n.summary)}</p>
+      </article>`).join('')}</div>
+    </div>`;
+  }
+
+  function renderMoversTab() {
+    const sectors = [['XLP','+0.52%',true],['XLU','+0.41%',true],['XLV','+0.18%',true],['XLE','+0.09%',true],['XLF','-0.22%',false],['XLI','-0.45%',false],['XLY','-0.68%',false],['XLK','-1.12%',false],['SMH','-1.85%',false]];
+    const up = [['AAPL','$228.52','+0.74%','1.28x','Defensive tech leader'],['WMT','$94.10','+1.15%','1.40x','Staples rotation'],['LLY','$812.40','+1.62%','1.55x','Healthcare RS']];
+    const down = [['NVDA','$134.55','-2.14%','1.82x','Active Short setup · ETB PASS'],['AMD','$131.65','-2.20%','1.64x','Breakdown trigger $131.00'],['SOXL','$29.82','-5.40%','2.10x','Bot 1 holds SOXL']];
+    return `<div class="ex-stack">
+      <div class="at-panel">
+        <div class="at-panel-head"><h3>Sector Heatmap (Live Massive :4050)</h3><span class="ex-badge bad">Breadth: 31% Adv / 69% Dec</span></div>
+        <div class="at-panel-body"><div class="sector-grid">${sectors.map(([s,c,u]) => `<div class="sector-tile ${u?'up':'down'}"><strong class="at-mono">${s}</strong><span class="at-mono ${u?'at-good':'at-bad'}" style="font-weight:600;">${c}</span></div>`).join('')}</div></div>
+      </div>
+      <div class="at-two-col">
+        <div class="at-panel"><div class="at-panel-head"><h3 class="at-good">What's Up</h3></div><div class="at-table-wrap"><table class="at-table"><thead><tr><th>Symbol</th><th>Last</th><th>Chg</th><th>RVOL</th><th>Note</th></tr></thead><tbody>${up.map(r => `<tr><td class="at-mono"><strong>${r[0]}</strong></td><td class="at-mono">${r[1]}</td><td class="at-mono at-good">${r[2]}</td><td class="at-mono">${r[3]}</td><td class="at-muted">${r[4]}</td></tr>`).join('')}</tbody></table></div></div>
+        <div class="at-panel"><div class="at-panel-head"><h3 class="at-bad">What's Down</h3></div><div class="at-table-wrap"><table class="at-table"><thead><tr><th>Symbol</th><th>Last</th><th>Chg</th><th>RVOL</th><th>Note</th></tr></thead><tbody>${down.map(r => `<tr><td class="at-mono"><strong>${r[0]}</strong></td><td class="at-mono">${r[1]}</td><td class="at-mono at-bad">${r[2]}</td><td class="at-mono">${r[3]}</td><td class="at-muted">${r[4]}</td></tr>`).join('')}</tbody></table></div></div>
+      </div>
+    </div>`;
+  }
+
+  function renderPersonalPage() {
+    const d = state.personalDraft, isShort = d.direction === 'SHORT';
+    return `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div><h1 style="font-size:21px;font-weight:600;">Personal Manual Order</h1><p class="at-muted">PERSONAL_MANUAL · Shared Webull •••• AUO8 · Long + Short Stock (HTB Blocked) + Local ThetaData Options</p></div>
+      <button type="button" class="at-btn" data-action="nav" data-val="hub">← Back to Team Hub</button>
+    </div>
+    ${d.fromSetup ? `<div class="ex-alert good"><span><strong>Prefilled from Team Hub (${esc(d.fromSetup)})</strong> — Mandatory stop &amp; dynamic R-exit ladder retained; review before confirming.</span></div>` : ''}
+    <div class="ex-research-layout">
+      <div class="at-panel">
+        <div class="at-panel-head">
+          <h3>Stock Order · ${isShort?'SELL OPEN (Short · ETB Required)':'BUY OPEN (Long)'} · LIMIT DAY</h3>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="at-btn at-btn-sm ${!isShort?'at-btn-primary':''}" data-action="personal-dir" data-val="LONG">Long (BUY OPEN)</button>
+            <button type="button" class="at-btn at-btn-sm ${isShort?'at-btn-danger':''}" data-action="personal-dir" data-val="SHORT">Short (SELL OPEN)</button>
+          </div>
+        </div>
+        <div class="at-panel-body ex-stack">
+          <div class="at-two-col">
+            <label class="at-field">Stock Symbol<input type="text" value="${esc(d.symbol)}" data-pfield="symbol"></label>
+            <label class="at-field">Literal Limit Price ($)<input type="text" value="${esc(d.limitPrice)}" data-pfield="limitPrice"></label>
+            <label class="at-field">Whole Share Quantity<input type="text" value="${esc(d.quantity)}" data-pfield="quantity"></label>
+            <label class="at-field">Dollar Budget (ROUND_DOWN_TO_LIMITS)<input type="text" value="${esc(d.dollarBudget)}" data-pfield="dollarBudget"></label>
+            <label class="at-field">Literal Stop-Loss (${isShort?'ASK >= Stop':'BID <= Stop'})<input type="text" value="${esc(d.stopLoss)}" data-pfield="stopLoss"></label>
+            <label class="at-field">Time Stop (Minutes)<input type="text" value="${esc(d.timeStopMin)}" data-pfield="timeStopMin"></label>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="at-btn at-btn-primary" ${state.rolloutPhase==='P1_SHADOW'?'disabled':''} data-action="personal-submit">${state.rolloutPhase==='P1_SHADOW'?'Locked in Phase 1 Shadow Mode':'Review & Confirm LIVE Order'}</button>
+            <button type="button" class="at-btn" data-action="nav" data-val="activity">View Activity</button>
+          </div>
+        </div>
+      </div>
+      <div class="at-panel"><div class="at-panel-head"><h3>Frozen Exact Draft</h3></div><div class="at-panel-body"><div class="ex-facts">
+        <div class="ex-fact"><span class="k">Direction</span><span class="v ${isShort?'at-bad':'at-good'}">${isShort?'SELL OPEN (Short · ETB)':'BUY OPEN (Long)'}</span></div>
+        <div class="ex-fact"><span class="k">Exit Policy</span><span class="v">DYNAMIC_R_TRAIL_EOD_V1 (15:15 Flat)</span></div>
+        <div class="ex-fact"><span class="k">Symbol / Price</span><span class="v at-mono">${esc(d.symbol)} @ $${esc(d.limitPrice)}</span></div>
+        <div class="ex-fact"><span class="k">Provenance</span><span class="v">${esc(d.fromSetup || 'Direct Human Draft')}</span></div>
+      </div></div></div>
+    </div>`;
+  }
+
+  function renderActivityPage() {
+    return `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div><h1 style="font-size:21px;font-weight:600;">Activity &amp; Positions</h1><p class="at-muted">All Personal Manual orders (including Team Hub approvals) · Direct inline Cancel Remaining (§9.4.2)</p></div>
+      <button type="button" class="at-btn at-btn-primary" data-action="nav" data-val="hub">← Back to Team Hub</button>
+    </div>
+    <div class="at-panel">
+      <div class="at-panel-head"><h3>Orders &amp; Operations</h3><span class="ex-badge">${state.orders.length} order(s)</span></div>
+      <div class="at-table-wrap"><table class="at-table"><thead><tr><th>Operation / Broker ID</th><th>Instrument &amp; Action</th><th>Price &amp; Dynamic Exits</th><th>State</th><th>Origin</th><th>Action</th></tr></thead><tbody>
+        ${state.orders.map(o => `<tr>
+          <td class="at-mono"><strong>${esc(o.id)}</strong><div class="at-muted" style="font-size:11px;">${esc(o.brokerOrderId)} · ${esc(o.createdAt)}</div></td>
+          <td><strong>${esc(o.symbol)}</strong> · <span class="${o.action.includes('Short')?'at-bad':'at-good'}">${esc(o.action)}</span><div class="at-mono at-muted">Qty: ${esc(o.qty)}</div></td>
+          <td class="at-mono">${esc(o.limit)}<div class="at-muted" style="font-size:11px;">${esc(o.exitPlan)}</div></td>
+          <td><span class="ex-badge ${o.brokerState==='CANCEL_REQUESTED'?'warn':'accent'}">${esc(o.brokerState)}</span><div class="at-mono at-muted" style="font-size:11px;">Filled ${esc(o.filled)}</div></td>
+          <td><span class="ex-badge ${o.provenance.includes('Team Hub')?'purple':''}">${esc(o.provenance)}</span></td>
+          <td>${o.brokerState === 'WORKING' ? (state.cancelConfirmFor === o.id
+            ? `<div style="display:grid;gap:6px;padding:8px;border:1px solid var(--at-red);border-radius:7px;background:var(--at-red-soft);"><span style="font-size:11px;">Cancel remaining working qty?</span><div style="display:flex;gap:6px;"><button type="button" class="at-btn at-btn-sm at-btn-danger" data-action="confirm-row-cancel" data-id="${o.id}">Confirm cancel</button><button type="button" class="at-btn at-btn-sm" data-action="cancel-inline">Keep</button></div></div>`
+            : `<button type="button" class="at-btn at-btn-sm" data-action="open-row-cancel" data-id="${o.id}">Cancel remaining</button>`)
+            : '<span class="at-muted" style="font-size:11px;">Outcome pending</span>'}</td>
+        </tr>`).join('')}
+      </tbody></table></div>
+    </div>`;
+  }
+
+  function renderDashboardPage() {
+    return `<div><h1 style="font-size:22px;font-weight:600;">Dashboard</h1><p class="at-muted">All 6 Bots + Team Hub Quick Strip · Calm Workspace Baseline</p></div>
+      <div class="at-three-col">
+        <div class="at-metric"><span class="lbl">Reported Gross P&amp;L (Today)</span><span class="big at-good">+$164.20</span><span class="at-muted" style="font-size:11px;">5 of 6 bots · costs excluded</span></div>
+        <div class="at-metric"><span class="lbl">Open Exposure</span><span class="big">$12,050.00</span><span class="at-muted" style="font-size:11px;">7 cohort owners (6 Bots + Personal)</span></div>
+        <div class="at-metric"><span class="lbl">Buying Power</span><span class="big">$28,200.00</span><span class="at-muted" style="font-size:11px;">Webull •••• AUO8 · checked 15s ago</span></div>
+      </div>
+      <div class="at-panel"><div class="at-panel-head">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <h3>Team Hub · Live Intelligence &amp; Scorecard (v1.1)</h3>
+            <span class="ex-badge bad">Bearish Drift · SPY -0.62%</span>
+            <span class="ex-badge accent">Scorecard: +0.28R (11/15 days)</span>
+            <span class="ex-badge ${state.rolloutPhase==='P1_SHADOW'?'warn':'good'}">${state.rolloutPhase==='P1_SHADOW'?'Phase 1 · Trade OFF':'Phase 2A · Trade Ready'}</span>
+          </div>
+          <p class="sub">Top Setup: SHORT NVDA @ $134.50 (Max Loss -$22.25 · Stop → BE +1R → 1R Trail → 15:15 Flat) · Brief TV-confirmed</p>
+        </div>
+        <button type="button" class="at-btn at-btn-primary" data-action="nav" data-val="hub">Open Team Hub →</button>
+      </div></div>`;
+  }
+
+  function render() {
+    const activeCount = state.setups.filter(s => s.state === 'ACTIVE').length;
+    document.documentElement.setAttribute('data-theme', state.theme);
+    let mainHtml = '';
+    if (state.page === 'dashboard') mainHtml = renderDashboardPage();
+    else if (state.page === 'personal') mainHtml = renderPersonalPage();
+    else if (state.page === 'activity') mainHtml = renderActivityPage();
+    else {
+      mainHtml = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
+          <div>
+            <h1 style="font-size:22px;font-weight:600;letter-spacing:-0.3px;">Team Hub · Real-Time Intelligence, Scorecard &amp; 2-Step Trade (v1.1)</h1>
+            <p class="at-muted">Grok Bots publish via private zero-port tunnel · Massive + local ThetaData :25504 only · Mandatory Stop + Dynamic 1R Trail + 15:15 ET Flatten</p>
+          </div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <button type="button" class="at-btn ${state.rolloutPhase==='P1_SHADOW'?'at-btn-primary':''}" data-action="phase" data-val="P1_SHADOW">Phase 1 · Shadow (Trade OFF)</button>
+            <button type="button" class="at-btn ${state.rolloutPhase==='P2A'?'at-btn-primary':''}" data-action="phase" data-val="P2A">Phase 2A · Live 2-Step Preview</button>
+            <button type="button" class="at-btn" data-action="simulate-spot" ${state.spotSimulated?'disabled':''}>${state.spotSimulated ? '✓ Spot Update Received' : '⚡ Simulate Spot Grok Push'}</button>
+          </div>
+        </div>
+        ${renderDirectionStrip()}
+        <nav class="ex-subnav" aria-label="Team Hub sections">
+          <button type="button" data-action="hub-tab" data-val="setups" aria-current="${state.hubTab==='setups'?'page':'false'}">Recommended Setups <span class="ex-badge accent">${activeCount}</span></button>
+          <button type="button" data-action="hub-tab" data-val="scorecard" aria-current="${state.hubTab==='scorecard'?'page':'false'}">Recommendation Scorecard <span class="ex-badge good">+0.28R · 11/15d</span></button>
+          <button type="button" data-action="hub-tab" data-val="news" aria-current="${state.hubTab==='news'?'page':'false'}">Morning &amp; Breaking News <span class="ex-badge">${state.news.length}</span></button>
+          <button type="button" data-action="hub-tab" data-val="movers" aria-current="${state.hubTab==='movers'?'page':'false'}">Market Movers (Up / Down)</button>
+        </nav>
+        ${state.hubTab === 'setups' ? renderSetupsView()
+          : state.hubTab === 'scorecard' ? renderScorecardTab()
+          : state.hubTab === 'news' ? renderNewsTab()
+          : renderMoversTab()}
+      `;
+    }
+
+    document.getElementById('root').innerHTML = `
+      <div class="at-app">
+        <aside class="at-sidebar">
+          <div class="at-brand"><span class="at-brand-mark">AT</span><span>ArdidTrade</span></div>
+          <nav class="at-nav">
+            <div class="at-nav-label">Workspace</div>
+            <button type="button" class="at-nav-btn" data-action="nav" data-val="dashboard" aria-current="${state.page==='dashboard'?'page':'false'}"><span>Dashboard</span></button>
+            <button type="button" class="at-nav-btn" data-action="nav" data-val="hub" aria-current="${state.page==='hub'?'page':'false'}"><span>Team Hub</span><span class="at-nav-pill">${activeCount}</span></button>
+            <button type="button" class="at-nav-btn" data-action="nav" data-val="personal" aria-current="${state.page==='personal'?'page':'false'}"><span>Personal Order</span></button>
+            <button type="button" class="at-nav-btn" data-action="nav" data-val="activity" aria-current="${state.page==='activity'?'page':'false'}"><span>Activity &amp; Positions</span><span class="ex-badge">${state.orders.length}</span></button>
+            <div class="at-nav-label">Spec v1.1 Wireframe</div>
+            <div style="padding:4px 8px;font-size:11px;color:var(--at-muted);line-height:1.45;">Synthetic preview for <strong>Team Hub Spec v1.1</strong>. Zero live broker mutations.</div>
+          </nav>
+          <div class="at-sidebar-bottom">
+            <strong style="color:var(--at-text);">Shared Webull Account</strong>
+            <div><span class="at-dot good"></span>Webull LIVE •••• AUO8</div>
+            <div><span class="at-dot pulse"></span>team-hub :4060 (Isolated DB)</div>
+            <div><span class="at-dot good"></span>Theta :25504 (Options Only)</div>
+            <div><span class="at-dot good"></span>Signer :4181 (Personal Only)</div>
+          </div>
+        </aside>
+        <div class="at-workspace">
+          <header class="at-topbar">
+            <div class="at-top-left">
+              <strong style="font-size:13px;">ArdidTrade</strong><span class="at-muted">/</span>
+              <span class="at-muted">${state.page==='hub'?'Manual Trading · Team Hub (v1.1)':state.page==='personal'?'Manual Trading · Personal Order':state.page==='activity'?'Manual Trading · Activity':'Dashboard'}</span>
+              <span class="ex-badge warn">Synthetic Wireframe · 10:42 ET</span>
+            </div>
+            <div class="at-top-right">
+              <button type="button" class="at-btn at-btn-sm" data-action="toggle-theme">${state.theme==='light'?'☾ Dark Calm':'☀ Light Calm'}</button>
+              <div class="at-equity-box">
+                <div><div class="lbl">Account Equity</div><div class="val">$40,250.00</div></div>
+                <div><div class="lbl">Buying Power</div><div class="val at-accent">$28,200.00</div></div>
+              </div>
+            </div>
+          </header>
+          <main class="at-main">${mainHtml}</main>
+        </div>
+      </div>
+      ${state.toast ? `<div class="toast" role="status">${esc(state.toast)}</div>` : ''}
+    `;
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const act = btn.dataset.action;
+    if (act === 'nav') { state.page = btn.dataset.val; state.inlineConfirmFor = null; state.inlineDismissFor = null; render(); }
+    else if (act === 'hub-tab') { state.hubTab = btn.dataset.val; render(); }
+    else if (act === 'phase') { state.rolloutPhase = btn.dataset.val; state.inlineConfirmFor = null; render(); }
+    else if (act === 'toggle-theme') { state.theme = state.theme === 'light' ? 'dark' : 'light'; render(); }
+    else if (act === 'toggle-kill') { state.killSwitchHalted = !state.killSwitchHalted; state.inlineConfirmFor = null; render(); }
+    else if (act === 'select-setup') {
+      state.selectedSetupId = btn.dataset.id;
+      const s = state.setups.find(x => x.id === state.selectedSetupId);
+      if (s) { state.dollarBudget = s.suggestedBudget; state.exactQty = s.suggestedQty; }
+      state.inlineConfirmFor = null; state.inlineDismissFor = null; render();
+    }
+    else if (act === 'tf') { state.chartTf = btn.dataset.val; render(); }
+    else if (act === 'size-mode') { state.sizeMode = btn.dataset.val; state.inlineConfirmFor = null; render(); }
+    else if (act === 'news-filter') { state.newsFilter = btn.dataset.val; render(); }
+    else if (act === 'open-confirm') { state.inlineDismissFor = null; state.inlineConfirmFor = btn.dataset.id; render(); }
+    else if (act === 'open-dismiss') { state.inlineConfirmFor = null; state.inlineDismissFor = btn.dataset.id; render(); }
+    else if (act === 'cancel-inline') { state.inlineConfirmFor = null; state.inlineDismissFor = null; state.cancelConfirmFor = null; render(); }
+    else if (act === 'confirm-live') {
+      const s = state.setups.find(x => x.id === btn.dataset.id);
+      if (!s || s.state !== 'ACTIVE') return;
+      const units = resolvedUnits(s);
+      const opId = 'op-hub-' + String(100 + state.orders.length);
+      s.state = 'APPROVED_ORDER_SUBMITTED';
+      state.orders.unshift({
+        id: opId, brokerOrderId: 'WB-SIM-' + (9010 + state.orders.length), symbol: s.symbol,
+        action: s.instrumentType === 'OPTION' ? 'BUY_TO_OPEN 0DTE Put' : (s.direction === 'SHORT' ? 'SELL OPEN (Short · ETB)' : 'BUY OPEN (Long)'),
+        qty: String(units), limit: '$' + s.entryPrice.toFixed(2),
+        exitPlan: `Stop $${s.stopPrice.toFixed(2)} → BE +1R ($${s.breakevenTrigger.toFixed(2)}) → 1R Trail · ${s.eodFlattenEt} Flat`,
+        opState: 'ADMITTED', brokerState: 'WORKING', filled: `0 / ${units}`,
+        provenance: `Team Hub · ${s.publishedBy} (${s.id})`, createdAt: '10:42:18 ET'
+      });
+      state.inlineConfirmFor = null;
+      showToast(`Simulated LIVE order ${opId} created in PERSONAL_MANUAL (${s.symbol} · auto-cancel ${s.autoCancelAt} · ${s.eodFlattenEt} flatten).`);
+    }
+    else if (act === 'confirm-dismiss') {
+      const s = state.setups.find(x => x.id === btn.dataset.id);
+      if (!s) return;
+      s.state = 'DISMISSED'; s.dismissReason = btn.dataset.reason; state.inlineDismissFor = null;
+      showToast(`Dismissed ${s.symbol} (${btn.dataset.reason}) — still scored causally in Recommendation Scorecard.`);
+    }
+    else if (act === 'customize-manual') {
+      const s = state.setups.find(x => x.id === btn.dataset.id);
+      if (!s) return;
+      state.personalDraft = {
+        symbol: s.symbol, direction: s.direction === 'SHORT' ? 'SHORT' : 'LONG',
+        quantity: String(resolvedUnits(s)), dollarBudget: state.dollarBudget,
+        limitPrice: s.entryPrice.toFixed(2), stopLoss: s.stopPrice.toFixed(2),
+        timeStopMin: String(s.timeStopMin), fromSetup: `${s.id} · ${s.publishedBy}`
+      };
+      state.page = 'personal'; render();
+    }
+    else if (act === 'personal-dir') { state.personalDraft.direction = btn.dataset.val; render(); }
+    else if (act === 'personal-submit') {
+      const d = state.personalDraft, opId = 'op-pers-' + String(9820 + state.orders.length);
+      state.orders.unshift({
+        id: opId, brokerOrderId: 'WB-SIM-' + (9110 + state.orders.length), symbol: d.symbol.toUpperCase(),
+        action: d.direction === 'SHORT' ? 'SELL OPEN (Short · ETB)' : 'BUY OPEN (Long)',
+        qty: d.quantity || '1', limit: '$' + d.limitPrice,
+        exitPlan: `Stop $${d.stopLoss} → BE +1R → 1R Trail · ${d.timeStopMin}m · 15:15 Flat`,
+        opState: 'ADMITTED', brokerState: 'WORKING', filled: `0 / ${d.quantity || '1'}`,
+        provenance: d.fromSetup ? `Team Hub (Customized) · ${d.fromSetup}` : 'Direct Personal Manual', createdAt: '10:43:02 ET'
+      });
+      state.page = 'activity'; showToast(`Simulated Personal order ${opId} queued.`);
+    }
+    else if (act === 'open-row-cancel') { state.cancelConfirmFor = btn.dataset.id; render(); }
+    else if (act === 'confirm-row-cancel') {
+      const o = state.orders.find(x => x.id === btn.dataset.id);
+      if (o) o.brokerState = 'CANCEL_REQUESTED'; state.cancelConfirmFor = null;
+      showToast(`Cancel requested for ${btn.dataset.id} — awaiting broker finality.`);
+    }
+    else if (act === 'simulate-spot') {
+      if (state.spotSimulated) return;
+      state.spotSimulated = true;
+      state.news.unshift({
+        id: 'N-SPOT-1', time: '10:43 ET', source: 'Grok Yellow (Private Tunnel)', bot: 'Grok Yellow',
+        urgency: 'HIGH', sentiment: 'BEARISH', tickers: ['META', 'QQQ'],
+        headline: 'BREAKING: META rejects intraday VWAP ($616.20) on block offers; Grok Purple pushed pullback limit short',
+        summary: 'Delivered over zero-public-port tunnel with Ed25519 signature + TradingView confirmation.'
+      });
+      state.setups.unshift({
+        id: 'SETUP-META-SHORT-06', externalId: 'purple:2026-12-14:META-SHORT-06', revision: 1,
+        symbol: 'META', instrumentType: 'STOCK', direction: 'SHORT', entryStyle: 'PULLBACK_OR_AT_MARKET_LIMIT',
+        title: 'META VWAP Rejection — On-the-Spot Pullback Short', category: 'REVERSAL',
+        conviction: 'HIGH', timeframe: 'INTRADAY', publishedBy: 'Grok Purple', collaborators: ['Grok Yellow'],
+        updatedAt: '10:43:04 ET (LIVE SSE)', validWindow: '10:43 – 11:45 ET', autoCancelAt: '11:45:00 ET', remainingMin: 62,
+        state: 'ACTIVE', entryPrice: 615.00, stopPrice: 619.50, rUnit: 4.50, breakevenTrigger: 610.50,
+        timeStopMin: 60, eodFlattenEt: '15:15 ET', exitBasis: 'Executable ASK (Short Cover)',
+        suggestedBudget: '2000', suggestedQty: '3', tvConfirmed: 'NASDAQ:META · TV Verified 10:42 ET',
+        live: {
+          last: 615.20, bid: 615.15, bidSize: 300, ask: 615.25, askSize: 400,
+          spreadUsd: '0.10', spreadBps: '1.6 bps', driftBps: 2.4,
+          vwap: '616.20 (-0.16%)', ema9: '615.60', ema20: '616.05', ema50: '617.10',
+          rsi14: '39.4', atr14: '$8.90 (1.45%)', rvol: '1.52x', or15: '$614.80 – $618.90',
+          sessionRange: '$614.20 – $619.10', prevCloseChg: '-0.88%', quoteAge: '0.8s ago · Massive :4050'
+        },
+        botConflict: { blocked: false, text: 'Clear · Bots 1–5 flat META' },
+        shortCheck: { shortable: 'PASS', ssr: 'PASS', etb: 'ETB' },
+        thesis: 'Fresh SSE setup pushed by Grok Purple after META rejected VWAP on expanding volume. 3 sh × $4.50 R = $14.75 max stop loss (< $150 cap).',
+        catalysts: ['10:43 ET VWAP rejection (Grok Yellow)'],
+        risks: ['High nominal share price; keep 15 bps drift guard'],
+        invalidation: '1m close above $617.20.',
+        orangeAdvisory: '3 shares = $1,845 notional, $14.75 modeled stop loss.',
+        bars1m: [618.5,618.1,617.8,618.0,617.4,617.0,616.8,616.9,616.5,616.2,616.4,616.0,615.8,615.9,615.5,615.3,615.20],
+        vwapLine: [618.2,618.0,617.8,617.6,617.4,617.2,617.1,617.0,616.9,616.8,616.7,616.6,616.5,616.4,616.32,616.26,616.20]
+      });
+      state.selectedSetupId = 'SETUP-META-SHORT-06'; state.hubTab = 'setups';
+      showToast('⚡ Live SSE push: Grok Yellow alert + Grok Purple META Short setup arrived!');
+    }
+  });
+
+  document.addEventListener('change', (e) => {
+    if (e.target.dataset.action === 'toggle-unset') {
+      state.simulateUnsetLimit = e.target.checked;
+      state.inlineConfirmFor = null;
+      render();
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    const el = e.target;
+    if (el.dataset.action === 'budget-change') {
+      state.dollarBudget = el.value; state.inlineConfirmFor = null; render();
+      const inp = document.getElementById('hub-budget-input'); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    } else if (el.dataset.action === 'qty-change') {
+      state.exactQty = el.value; state.inlineConfirmFor = null; render();
+      const inp = document.getElementById('hub-qty-input'); if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    } else if (el.dataset.pfield) {
+      state.personalDraft[el.dataset.pfield] = el.value;
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
