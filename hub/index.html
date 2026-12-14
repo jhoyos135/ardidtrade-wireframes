@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ArdidTrade · Team Hub &amp; One-Click Manual Execution Wireframe (v1.4)</title>
+<title>ArdidTrade · Team Hub &amp; One-Click Manual Execution Wireframe (v1.5)</title>
 <style>
   :root {
     --at-bg: #f5f7fa;
@@ -654,11 +654,18 @@
         },
         botConflict: { blocked: false, text: 'Clear · Bots 1–5 flat TSLA' },
         shortCheck: { shortable: 'PASS', ssr: 'PASS', etb: 'ETB' },
-        thesis: 'Demonstrates server-side EXPIRED setup rejection: validUntilUtc (10:15:00 ET) has passed. Both UI and control-api reject with 409 OPERATOR_HUB_SETUP_EXPIRED; Scorecard still scores the missed trade causally.',
-        catalysts: ['Opening range rejection at $418.00'],
-        risks: ['Window closed at 10:15:00 ET — never tradable after expiry'],
+        thesis: 'Opening range fade at $418.00 whose entry window closed at 10:15:00 ET. Rejected fail-closed by UI & control-api (409 OPERATOR_HUB_SETUP_EXPIRED, checked BEFORE superseded), with Customize in Manual disabled. Individually scored below: WOULD HAVE FILLED @ $418.00 (09:52 ET) → currently +$57 (+0.38R at $149 risk).',
+        catalysts: ['Opening range rejection at $418.00 (touched 09:52 ET before 10:15 ET window close)'],
+        risks: ['Window closed at 10:15:00 ET — never tradable or customizable after expiry'],
         invalidation: 'Expired at 10:15:00 ET.',
-        orangeAdvisory: '4 sh = $1,672 notional, $23.25 modeled stop risk. Expired setups stay read-only for Scorecard grading.',
+        orangeAdvisory: '4 sh = $1,672 notional, $23.25 modeled stop risk. Individually scored in Scorecard: Would Have Filled @ $418.00 → +$57 (+0.38R, tracking live).',
+        expiredScore: {
+          wouldHaveFilled: true,
+          verdict: 'WOULD HAVE FILLED @ $418.00 (09:52 ET)',
+          pnlUsd: '+$57',
+          netR: '+0.38R',
+          detail: 'Price touched $418.00 at 09:52 ET inside the 09:45–10:15 ET window. Causal Massive :4050 replay tracks live at $415.90 (MFE $414.90 / +0.56R) → +$57 (+0.38R at $149 risk) toward +1R BE $412.50 or 15:15 ET flatten.'
+        },
         confidence: {
           consensusPct: 61, band: 'LOW', votesCast: 4, votesPossible: 4, hasDissent: true,
           goldNote: 'Ballots locked at 10:15:00 ET expiry (anti-hindsight rule — no post-expiry edits).',
@@ -674,6 +681,7 @@
       }
     ],
     scorecardRows: [
+      { date: '2026-12-13', sym: 'TSLA', kind: 'STOCK', dir: 'SHORT', bot: 'Purple', conf: '61%', decision: 'Expired (10:15 ET)', grade: 'WOULD FILL', pnlUsd: '+$57', netR: '+0.38R', story: 'Would have filled @ $418.00 (09:52 ET) before window closed; tracking live @ $415.90 (+$57 / +0.38R at $149 risk) toward +1R BE $412.50' },
       { date: '2026-12-12', sym: 'NVDA', kind: 'STOCK', dir: 'SHORT', bot: 'Purple', conf: '88%', decision: 'Taken by you', grade: 'WIN', pnlUsd: '+$220', netR: '+1.48R', story: 'Filled @ $137.40 → hit +1R breakeven → 1R trail closed @ $135.10 (won 1.48× the $149 risked)' },
       { date: '2026-12-12', sym: 'META', kind: 'STOCK', dir: 'LONG', bot: 'Purple', conf: '81%', decision: 'Skipped (Too extended)', grade: 'WIN', pnlUsd: '+$127', netR: '+0.85R', story: 'Hypothetical: would have filled @ $612.20 → 1R trail closed @ $615.80 (missed winner)' },
       { date: '2026-12-12', sym: 'TSLA', kind: 'STOCK', dir: 'SHORT', bot: 'Teal', conf: '54%', decision: 'Skipped (News conflict)', grade: 'LOSS', pnlUsd: '-$155', netR: '-1.04R', story: 'Hypothetical: would have filled @ $388.50 → stopped out @ $392.00 — low-conf dissent warned!' },
@@ -745,13 +753,13 @@
     const reasons = [];
     const notionalUsd = calcNotionalUsd(setup, units);
     const maxLossUsd = calcMaxLossUsd(setup, units);
+    if (setup.state === 'EXPIRED') reasons.push(`EXPIRED SETUP (409 OPERATOR_HUB_SETUP_EXPIRED · checked before Superseded): Setup window closed at ${setup.autoCancelAt}. Trade & Customize in Manual disabled; individually scored below (${setup.expiredScore ? setup.expiredScore.verdict + ' → ' + setup.expiredScore.pnlUsd + ' / ' + setup.expiredScore.netR : 'scored in Scorecard'}).`);
     if (state.rolloutPhase === 'P1_SHADOW') reasons.push('Phase 1 Shadow Mode (Default): Trade button is OFF until the Recommendation Scorecard clears all 8 §8.1 Promotion Gate criteria.');
     if (state.simulateHubDown) reasons.push('HUB DOWN (503 OPERATOR_HUB_UNAVAILABLE): ardidtrade-team-hub (127.0.0.1:4060) is unreachable. All new Hub openings fail closed; existing R-exits & 15:15 ET flatten in control-api remain armed.');
-    if (state.simulateSuperseded) reasons.push(`BOT UPDATED / SUPERSEDED (409 OPERATOR_HUB_SETUP_SUPERSEDED): ${setup.publishedBy} pushed revision r${setup.revision + 1} while you were viewing r${setup.revision}. Refresh to the latest revision before trading.`);
+    if (state.simulateSuperseded && setup.state !== 'EXPIRED') reasons.push(`BOT UPDATED / SUPERSEDED (409 OPERATOR_HUB_SETUP_SUPERSEDED): ${setup.publishedBy} pushed revision r${setup.revision + 1} while you were viewing r${setup.revision}. Refresh to the latest revision before trading or customizing.`);
     if (state.simulateStaleQuote) reasons.push(`STALE QUOTE (409 OPERATOR_QUOTE_STALE): Live ${setup.instrumentType === 'OPTION' ? 'local ThetaData :25504 (>5s)' : 'Massive :4050 (>10s)'} quote is stale. Openings fail closed.`);
     if (state.simulateUnsetLimit) reasons.push('Personal Risk Limit Unset (maxLossPerTradeUsd = NULL): server & UI fail closed until all 5 limits (max loss, notional cap, daily halt, open pos, kill switch) are configured.');
     if (state.killSwitchHalted) reasons.push('Manual Kill Switch / Intake PAUSED: new openings blocked; exits & 15:15 flatten stay active.');
-    if (setup.state === 'EXPIRED') reasons.push(`EXPIRED SETUP (409 OPERATOR_HUB_SETUP_EXPIRED): Setup window closed at ${setup.autoCancelAt}. Rejected by UI & control-api; still scored causally in Scorecard.`);
     if (setup.state === 'APPROVED_ORDER_SUBMITTED') reasons.push('Already consumed on server (OperatorHubSetupClaim prevents double-click / duplicate orders).');
     if (setup.state === 'DISMISSED') reasons.push('Setup dismissed.');
     if (setup.instrumentType === 'OPTION') reasons.push('OPTIONS DISPLAY-ONLY (409 OPERATOR_HUB_OPTIONS_DISPLAY_ONLY · OC-3): Options are priced via local ThetaData :25504 for intelligence & Scorecard only (1-contract team rule); 1-click options disabled in Phase 2A.');
@@ -903,6 +911,13 @@
               </div>
             </div>
             <div class="at-panel-body" style="display:grid;gap:12px;">
+              ${setup.expiredScore ? `<div class="ex-alert good" style="display:grid;gap:4px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+                  <strong>Expired Setup Individual Score: ${esc(setup.expiredScore.verdict)}</strong>
+                  <span class="ex-badge good">${esc(setup.expiredScore.pnlUsd)} (${esc(setup.expiredScore.netR)} at $149 risk)</span>
+                </div>
+                <span style="font-size:12px;">${esc(setup.expiredScore.detail)}</span>
+              </div>` : ''}
               ${renderChart(setup)}
               <div class="at-three-col">
                 <div class="at-metric" style="padding:10px 12px;">
@@ -1051,7 +1066,7 @@
               <div class="ex-facts">
                 <div class="ex-fact"><span class="k">Max Loss / Trade</span><span class="v at-mono ${state.simulateUnsetLimit?'at-bad':''}">${state.simulateUnsetLimit ? 'UNSET (BLOCKS TRADE)' : '$149.00'}</span></div>
                 <div class="ex-fact"><span class="k">Notional Cap (Trade/Open)</span><span class="v at-mono ${state.simulateUnsetLimit?'at-bad':''}">${state.simulateUnsetLimit ? 'UNSET' : '$3,000 / $6,000'}</span></div>
-                <div class="ex-fact"><span class="k">Daily Loss Halt</span><span class="v at-mono">$0 / $300.00</span></div>
+                <div class="ex-fact"><span class="k">Daily Halt (Realized+Open)</span><span class="v at-mono">$0 / $300.00</span></div>
                 <div class="ex-fact"><span class="k">Open Pos · Drift Cap</span><span class="v at-mono">${state.limits.openPositions} / 2 · ≤ 15 bps</span></div>
               </div>
               <div style="display:grid;gap:4px;font-size:11px;color:var(--at-muted);">
@@ -1077,7 +1092,7 @@
               ${blockers.length > 0 ? `<div class="ex-alert ${state.rolloutPhase==='P1_SHADOW' && blockers.length===1?'warn':'bad'}" style="padding:9px 11px;display:grid;gap:5px;">
                 <strong>Trade Button Locked (${blockers.length})</strong>
                 ${blockers.map(b => `<div style="font-size:11.5px;">• ${esc(b)}</div>`).join('')}
-                ${state.simulateSuperseded ? `<button type="button" class="at-btn at-btn-sm" style="justify-self:start;margin-top:2px;" data-action="refresh-latest" data-id="${setup.id}">↻ Refresh to Latest r${setup.revision + 1}</button>` : ''}
+                ${state.simulateSuperseded && setup.state !== 'EXPIRED' ? `<button type="button" class="at-btn at-btn-sm" style="justify-self:start;margin-top:2px;" data-action="refresh-latest" data-id="${setup.id}">↻ Refresh to Latest r${setup.revision + 1}</button>` : ''}
               </div>` : `<div class="ex-alert good" style="padding:8px 11px;"><span><strong>All Pre-Checks Passed:</strong> All-Bot Clear · Drift ${setup.live.driftBps} bps ≤ 15 bps · Limits Set · ${setup.shortCheck ? 'ETB + SSR PASS' : 'Local ThetaData Fresh'} · <strong class="at-mono" data-cd="${setup.id}">${formatCountdown(setup)}</strong></span></div>`}
 
               <!-- Sizing -->
@@ -1158,7 +1173,7 @@
                     ${state.rolloutPhase === 'P1_SHADOW' ? 'Trade Button Locked (Phase 1 Shadow Mode)' : !canTrade ? 'Blocked — See Pre-Checks Above' : `Step 1: Approve & Trade · ${setup.symbol} (${units} ${setup.instrumentType==='OPTION'?'ct':'sh'})`}
                   </button>
                   <div class="at-two-col" style="gap:8px;">
-                    <button type="button" class="at-btn" data-action="customize-manual" data-id="${setup.id}">Customize in Manual</button>
+                    <button type="button" class="at-btn" ${setup.state==='EXPIRED' || state.simulateSuperseded ? 'disabled title="Disabled on expired or superseded setups"' : ''} data-action="customize-manual" data-id="${setup.id}">${setup.state==='EXPIRED' ? 'Customize Disabled (Expired)' : state.simulateSuperseded ? 'Customize Disabled (Superseded)' : 'Customize in Manual'}</button>
                     <button type="button" class="at-btn at-btn-danger" ${setup.state!=='ACTIVE'?'disabled':''} data-action="open-dismiss" data-id="${setup.id}">Deny / Dismiss</button>
                   </div>
                 </div>
@@ -1206,6 +1221,7 @@
 
   function renderScorecardTab() {
     const gradeBadge = g => g === 'WIN' ? '<span class="ex-badge good">WIN</span>'
+      : g === 'WOULD FILL' ? '<span class="ex-badge good">WOULD FILL (EXP)</span>'
       : g === 'LOSS' ? '<span class="ex-badge bad">LOSS</span>'
       : g === 'BREAKEVEN' ? '<span class="ex-badge blue">BREAKEVEN</span>'
       : '<span class="ex-badge">NO FILL</span>';
@@ -1421,7 +1437,7 @@
       <div class="at-panel"><div class="at-panel-head">
         <div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <h3>Team Hub · Live Intelligence &amp; Scorecard (v1.4)</h3>
+            <h3>Team Hub · Live Intelligence &amp; Scorecard (v1.5)</h3>
             <span class="ex-badge bad">Bearish Drift · SPY -0.62%</span>
             <span class="ex-badge accent">Scorecard: 17W·4BE·6L · Avg +$42/trade (11/15d)</span>
             <span class="ex-badge ${state.rolloutPhase==='P1_SHADOW'?'warn':'good'}">${state.rolloutPhase==='P1_SHADOW'?'Phase 1 · Trade OFF':'Phase 2A · Trade Ready'}</span>
@@ -1443,7 +1459,7 @@
       mainHtml = `
         <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;">
           <div>
-            <h1 style="font-size:22px;font-weight:600;letter-spacing:-0.3px;">Team Hub · Real-Time Intelligence, Confidence Vote, Scorecard &amp; 2-Step Trade (v1.4)</h1>
+            <h1 style="font-size:22px;font-weight:600;letter-spacing:-0.3px;">Team Hub · Real-Time Intelligence, Confidence Vote, Scorecard &amp; 2-Step Trade (v1.5)</h1>
             <p class="at-muted">Opens in Phase 1 (Trade OFF) · Outbound Pull · Massive + local ThetaData :25504 (1 ct display-only) · $149 max loss · $3k/$6k notional · App-managed stops &amp; 15:15 ET Flatten</p>
           </div>
           <div style="display:flex;gap:7px;flex-wrap:wrap;">
@@ -1474,8 +1490,8 @@
             <button type="button" class="at-nav-btn" data-action="nav" data-val="hub" aria-current="${state.page==='hub'?'page':'false'}"><span>Team Hub</span><span class="at-nav-pill">${activeCount}</span></button>
             <button type="button" class="at-nav-btn" data-action="nav" data-val="personal" aria-current="${state.page==='personal'?'page':'false'}"><span>Personal Order</span></button>
             <button type="button" class="at-nav-btn" data-action="nav" data-val="activity" aria-current="${state.page==='activity'?'page':'false'}"><span>Activity &amp; Positions</span><span class="ex-badge">${state.orders.length}</span></button>
-            <div class="at-nav-label">Spec v1.4 Wireframe</div>
-            <div style="padding:4px 8px;font-size:11px;color:var(--at-muted);line-height:1.45;">Synthetic preview for <strong>Team Hub Spec v1.4</strong>. Opens in Phase 1 (Trade OFF). Zero live broker mutations.</div>
+            <div class="at-nav-label">Spec v1.5 Wireframe</div>
+            <div style="padding:4px 8px;font-size:11px;color:var(--at-muted);line-height:1.45;">Synthetic preview for <strong>Team Hub Spec v1.5</strong>. Opens in Phase 1 (Trade OFF). Zero live broker mutations.</div>
           </nav>
           <div class="at-sidebar-bottom">
             <strong style="color:var(--at-text);">Shared Webull Account</strong>
@@ -1489,7 +1505,7 @@
           <header class="at-topbar">
             <div class="at-top-left">
               <strong style="font-size:13px;">ArdidTrade</strong><span class="at-muted">/</span>
-              <span class="at-muted">${state.page==='hub'?'Manual Trading · Team Hub (v1.4)':state.page==='personal'?'Manual Trading · Personal Order':state.page==='activity'?'Manual Trading · Activity':'Dashboard'}</span>
+              <span class="at-muted">${state.page==='hub'?'Manual Trading · Team Hub (v1.5)':state.page==='personal'?'Manual Trading · Personal Order':state.page==='activity'?'Manual Trading · Activity':'Dashboard'}</span>
               <span class="ex-badge warn">Synthetic Wireframe · 10:42 ET</span>
             </div>
             <div class="at-top-right">
@@ -1573,7 +1589,7 @@
     }
     else if (act === 'customize-manual') {
       const s = state.setups.find(x => x.id === btn.dataset.id);
-      if (!s) return;
+      if (!s || s.state === 'EXPIRED' || state.simulateSuperseded) return;
       state.personalDraft = {
         symbol: s.symbol, direction: s.direction === 'SHORT' ? 'SHORT' : 'LONG',
         quantity: String(resolvedUnits(s)), dollarBudget: state.dollarBudget,
