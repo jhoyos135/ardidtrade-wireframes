@@ -601,13 +601,14 @@
       }
     ],
     scorecardRows: [
-      { date: '2026-12-12', sym: 'NVDA', dir: 'SHORT', bot: 'Purple', decision: 'Taken', filled: 'Filled @ $137.40', mfe: '+2.4R', mae: '-0.3R', exit: '1R Trail @ $135.10', netR: '+1.48R' },
-      { date: '2026-12-12', sym: 'META', dir: 'LONG', bot: 'Purple', decision: 'Skipped (Too extended)', filled: 'Would Fill @ $612.20', mfe: '+1.9R', mae: '-0.4R', exit: '1R Trail @ $615.80', netR: '+0.85R' },
-      { date: '2026-12-12', sym: 'TSLA', dir: 'SHORT', bot: 'Teal', decision: 'Skipped (News conflict)', filled: 'Would Fill @ $388.50', mfe: '+0.4R', mae: '-1.0R', exit: 'Initial Stop @ $392.00', netR: '-1.04R' },
-      { date: '2026-12-11', sym: 'AAPL', dir: 'LONG', bot: 'Purple', decision: 'Expired (Window closed)', filled: 'No Fill (Missed by $0.14)', mfe: '—', mae: '—', exit: 'Auto-Canceled 11:30 ET', netR: '0.00R' },
-      { date: '2026-12-11', sym: 'MSFT', dir: 'LONG', bot: 'Purple', decision: 'Taken', filled: 'Filled @ $434.80', mfe: '+1.2R', mae: '-0.2R', exit: 'Breakeven Stop (+1R hit)', netR: '-0.02R' },
-      { date: '2026-12-10', sym: 'AMD', dir: 'SHORT', bot: 'Purple', decision: 'Skipped (Shadow P1)', filled: 'Would Fill @ $135.90', mfe: '+0.6R', mae: '-0.3R', exit: 'Time Stop (60m)', netR: '+0.18R' },
-      { date: '2026-12-10', sym: 'QQQ', dir: 'LONG', bot: 'Teal', decision: 'Taken', filled: 'Filled @ $516.10', mfe: '+1.5R', mae: '-0.1R', exit: '15:15 ET Flatten', netR: '+1.12R' }
+      { date: '2026-12-12', sym: 'NVDA', kind: 'STOCK', dir: 'SHORT', bot: 'Purple', decision: 'Taken by you', grade: 'WIN', pnlUsd: '+$220', netR: '+1.48R', story: 'Filled @ $137.40 → hit +1R breakeven → 1R trail closed @ $135.10 (won 1.48× the $149 risked)' },
+      { date: '2026-12-12', sym: 'META', kind: 'STOCK', dir: 'LONG', bot: 'Purple', decision: 'Skipped (Too extended)', grade: 'WIN', pnlUsd: '+$127', netR: '+0.85R', story: 'Hypothetical: would have filled @ $612.20 → 1R trail closed @ $615.80 (missed winner)' },
+      { date: '2026-12-12', sym: 'TSLA', kind: 'STOCK', dir: 'SHORT', bot: 'Teal', decision: 'Skipped (News conflict)', grade: 'LOSS', pnlUsd: '-$155', netR: '-1.04R', story: 'Hypothetical: would have filled @ $388.50 → stopped out @ $392.00 — good skip!' },
+      { date: '2026-12-11', sym: 'AAPL', kind: 'STOCK', dir: 'LONG', bot: 'Purple', decision: 'Expired (Window closed)', grade: 'NO FILL', pnlUsd: '—', netR: 'No Fill', story: 'Price missed $248.00 limit by $0.14 before 11:30 ET auto-cancel (no trade)' },
+      { date: '2026-12-11', sym: 'MSFT', kind: 'STOCK', dir: 'LONG', bot: 'Purple', decision: 'Taken by you', grade: 'BREAKEVEN', pnlUsd: '-$3', netR: '-0.02R', story: 'Filled @ $434.80 → reached +1R profit → moved stop to entry → exited flat (fees only)' },
+      { date: '2026-12-11', sym: 'QQQ 517P', kind: 'OPT · 1L', dir: 'LONG', bot: 'Purple', decision: 'Display-Only (OC-3)', grade: 'BREAKEVEN', pnlUsd: '$0', netR: '0.00R', story: 'Local ThetaData :25504 fill @ $1.65 → hit +1R ($2.15) → stopped flat at breakeven' },
+      { date: '2026-12-10', sym: 'AMD', kind: 'STOCK', dir: 'SHORT', bot: 'Purple', decision: 'Skipped (Shadow P1)', grade: 'WIN', pnlUsd: '+$27', netR: '+0.18R', story: 'Hypothetical: filled @ $135.90 → exited at 60m time stop with small gain' },
+      { date: '2026-12-10', sym: 'QQQ', kind: 'STOCK', dir: 'LONG', bot: 'Teal', decision: 'Taken by you', grade: 'WIN', pnlUsd: '+$167', netR: '+1.12R', story: 'Filled @ $516.10 → held above breakeven → flattened automatically at 15:15 ET' }
     ],
     news: [
       { id: 'N1', time: '10:18 ET', source: 'Massive News', bot: 'Grok Yellow', urgency: 'HIGH', sentiment: 'BEARISH', tickers: ['NVDA', 'AMD', 'SMH'], headline: 'Commerce Dept reviewing additional cloud GPU export licensing guidance; semi ETFs hit session lows', summary: 'Tagged against NVDA Short setup. Bid depth thinned across SMH within 45s.' },
@@ -906,6 +907,9 @@
               <div class="ex-alert"><span><strong>Grok Orange Risk Advisory:</strong> ${esc(setup.orangeAdvisory)}</span></div>
             </div>
           </div>
+
+          <!-- Unified Plain-English Scorecard & Promotion Gate right below Setups -->
+          ${renderScorecardTab()}
         </div>
 
         <!-- RIGHT STICKY RAIL -->
@@ -1020,6 +1024,27 @@
             </div>
           </div>
 
+          <!-- Author Track Record & Promotion Gate (Right Beside the Setups!) -->
+          <div class="at-panel">
+            <div class="at-panel-head">
+              <div><h3>${esc(setup.publishedBy)} Track Record &amp; Gate</h3><p class="sub">1R = $149 risked · All setups graded live</p></div>
+              <span class="ex-badge warn">11 / 15 Days</span>
+            </div>
+            <div class="at-panel-body" style="display:grid;gap:8px;font-size:11.5px;">
+              <div class="ex-facts">
+                <div class="ex-fact"><span class="k">${esc(setup.publishedBy)} Record</span><span class="v at-mono at-good">${setup.publishedBy==='Grok Purple'?'12W · 2BE · 4L':'5W · 2BE · 2L'}</span></div>
+                <div class="ex-fact"><span class="k">Bot Avg P&amp;L / Trade</span><span class="v at-mono at-good">${setup.publishedBy==='Grok Purple'?'+$46 (+0.31R)':'+$34 (+0.23R)'}</span></div>
+                <div class="ex-fact"><span class="k">Whole Team Avg</span><span class="v at-mono at-good">+$42 (need ≥ +$22 ✓)</span></div>
+                <div class="ex-fact"><span class="k">Worst Streak</span><span class="v at-mono">-$432 (≤ -$894 ✓)</span></div>
+              </div>
+              <div style="display:grid;gap:3px;">
+                <div style="display:flex;justify-content:space-between;"><span class="at-muted">Promotion Gate Sample</span><strong class="at-mono">11/15d · 34/40 setups</strong></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div>
+              </div>
+              <span class="at-muted">Full plain-English trade scores (WIN / LOSS / BREAKEVEN / NO FILL) are directly below on this tab.</span>
+            </div>
+          </div>
+
           <!-- Transport & Isolation Health (Gap #1, #7, #8) -->
           <div class="at-panel">
             <div class="at-panel-head"><h3>Hub Transport &amp; Isolation</h3><span class="ex-badge good">Zero Public Ports</span></div>
@@ -1037,56 +1062,76 @@
   }
 
   function renderScorecardTab() {
+    const gradeBadge = g => g === 'WIN' ? '<span class="ex-badge good">WIN</span>'
+      : g === 'LOSS' ? '<span class="ex-badge bad">LOSS</span>'
+      : g === 'BREAKEVEN' ? '<span class="ex-badge blue">BREAKEVEN</span>'
+      : '<span class="ex-badge">NO FILL</span>';
     return `
       <div class="ex-stack">
         <div class="at-panel">
           <div class="at-panel-head">
             <div>
-              <h2>Phase 1 → Phase 2A Promotion Gate Progress (§8.1)</h2>
-              <p class="sub">Scores 100% of setups (Taken, Skipped, AND Expired) causally on live Massive / local ThetaData :25504 under Stop → +1R BE → 1R Trail → Time Stop → 15:15 ET Flatten</p>
+              <h2>How Every Trade Is Scored (Plain English)</h2>
+              <p class="sub">The Scorecard is the Grok team’s report card. Every setup — whether you <strong>take it</strong>, <strong>skip it</strong>, or it <strong>expires</strong> — is replayed on real live prices using your exact rules (Stop → +1R Breakeven → 1R Trail → Time Stop → 3:15 PM ET Flatten).</p>
             </div>
-            <span class="ex-badge warn">11 / 15 Sessions · Collecting Sample</span>
+            <span class="ex-badge accent">Standard Risk Unit: 1R = $149</span>
           </div>
-          <div class="at-panel-body ex-stack">
+          <div class="at-panel-body">
             <div class="at-four-col">
-              <div class="at-metric"><span class="lbl">Trading Sessions (Bar ≥ 15)</span><span class="big">11 / 15</span><div class="progress-bar"><div class="progress-fill" style="width:73%"></div></div></div>
-              <div class="at-metric"><span class="lbl">Scored Setups (Bar ≥ 40)</span><span class="big">34 / 40</span><div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div></div>
-              <div class="at-metric"><span class="lbl">Causal Net Expectancy (Bar ≥ +0.15R)</span><span class="big at-good">+0.28R</span><span class="at-muted" style="font-size:11px;">Profit Factor 1.62 (Bar ≥ 1.35) ✓</span></div>
-              <div class="at-metric"><span class="lbl">Max Drawdown (Bar ≤ 6.0R)</span><span class="big at-good">2.9R</span><span class="at-muted" style="font-size:11px;">+1R BE Reach Rate: 52% (Bar ≥ 40%) ✓</span></div>
+              <div class="ex-alert good" style="display:grid;gap:3px;"><strong>WIN (e.g. +$220 / +1.48R)</strong><span style="font-size:11.5px;">Made 1.48× the $149 risked before trailing stop or 3:15 PM flatten closed it.</span></div>
+              <div class="ex-alert bad" style="display:grid;gap:3px;"><strong>LOSS (e.g. -$149 / -1.00R)</strong><span style="font-size:11.5px;">Hit the initial stop loss for roughly -$149 (plus small slippage/fees).</span></div>
+              <div class="ex-alert" style="display:grid;gap:3px;"><strong>BREAKEVEN ($0 / 0.00R)</strong><span style="font-size:11.5px;">Moved +$149 in your favor (+1R), moved stop to entry, and exited flat.</span></div>
+              <div class="ex-alert" style="display:grid;gap:3px;"><strong>NO FILL (—)</strong><span style="font-size:11.5px;">Price never reached the limit before the setup window closed — never entered.</span></div>
             </div>
           </div>
         </div>
 
         <div class="at-panel">
-          <div class="at-panel-head"><h3>Cohort Comparison: All vs Taken vs Skipped vs Expired (Zero Selection Bias)</h3><span class="ex-badge accent">Grok Gold Grader View</span></div>
+          <div class="at-panel-head">
+            <div>
+              <h2>Ready to Turn On 1-Click Trading? (Phase 1 → Phase 2A Gate · §8.1)</h2>
+              <p class="sub">Trade button unlocks only when the Grok team clears all four live performance bars below and you sign off.</p>
+            </div>
+            <span class="ex-badge warn">11 / 15 Days · 4 Days Left</span>
+          </div>
+          <div class="at-panel-body ex-stack">
+            <div class="at-four-col">
+              <div class="at-metric"><span class="lbl">Win / Breakeven / Loss</span><span class="big">17W · 4BE · 6L</span><span class="at-muted" style="font-size:11px;">27 filled of 34 setups · 78% avoided a loss</span></div>
+              <div class="at-metric"><span class="lbl">Simulated Profit (at $149/trade)</span><span class="big at-good">+$1,126</span><span class="at-good" style="font-size:11px;">Avg +$42/trade (+0.28R) · need ≥ +$22 ✓</span></div>
+              <div class="at-metric"><span class="lbl">Worst Losing Streak</span><span class="big at-good">-$432</span><span class="at-muted" style="font-size:11px;">2.9R drawdown · must stay ≤ -$894 (6R) ✓</span></div>
+              <div class="at-metric"><span class="lbl">Sample Required Before Live</span><span class="big">11/15d · 34/40</span><div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="at-panel">
+          <div class="at-panel-head"><h3>Did the Bots Make Money — And Did Skipping Help?</h3><span class="ex-badge accent">All Setups Scored · Zero Cherry-Picking</span></div>
           <div class="at-table-wrap">
             <table class="at-table">
-              <thead><tr><th>Cohort</th><th>Published</th><th>Would-Have-Filled</th><th>+1R BE Rate</th><th>Net Expectancy</th><th>Profit Factor</th><th>Verdict</th></tr></thead>
+              <thead><tr><th>Group</th><th>Setups</th><th>Filled</th><th>Record (W / BE / L)</th><th>Avg P&amp;L per Trade ($149 risk)</th><th>Total Simulated P&amp;L</th><th>Takeaway</th></tr></thead>
               <tbody>
-                <tr><td><strong>All Published Setups</strong></td><td class="at-mono">34</td><td class="at-mono">27 (79%)</td><td class="at-mono">52%</td><td class="at-mono at-good">+0.28R</td><td class="at-mono">1.62</td><td><span class="ex-badge good">Above Bar</span></td></tr>
-                <tr><td><strong>Taken / Simulated Live</strong></td><td class="at-mono">12</td><td class="at-mono">11 (92%)</td><td class="at-mono">55%</td><td class="at-mono at-good">+0.34R</td><td class="at-mono">1.74</td><td><span class="ex-badge good">Consistent</span></td></tr>
-                <tr><td><strong>Skipped / Dismissed</strong></td><td class="at-mono">16</td><td class="at-mono">14 (88%)</td><td class="at-mono">50%</td><td class="at-mono at-good">+0.22R</td><td class="at-mono">1.51</td><td><span class="ex-badge blue">Scored Causally</span></td></tr>
-                <tr><td><strong>Expired (Unfilled)</strong></td><td class="at-mono">6</td><td class="at-mono">2 (33%)</td><td class="at-mono">50%</td><td class="at-mono">+0.15R</td><td class="at-mono">1.38</td><td><span class="ex-badge">Window Closed</span></td></tr>
+                <tr><td><strong>All Grok Setups</strong></td><td class="at-mono">34</td><td class="at-mono">27 (79%)</td><td class="at-mono">17W · 4BE · 6L</td><td class="at-mono at-good"><strong>+$42</strong> (+0.28R)</td><td class="at-mono at-good">+$1,126</td><td><span class="ex-badge good">Beating +$22 bar</span></td></tr>
+                <tr><td><strong>Taken by You</strong></td><td class="at-mono">12</td><td class="at-mono">11 (92%)</td><td class="at-mono">7W · 2BE · 2L</td><td class="at-mono at-good"><strong>+$51</strong> (+0.34R)</td><td class="at-mono at-good">+$557</td><td><span class="ex-badge good">Your picks outperform</span></td></tr>
+                <tr><td><strong>Skipped by You</strong></td><td class="at-mono">16</td><td class="at-mono">14 (88%)</td><td class="at-mono">9W · 2BE · 3L</td><td class="at-mono at-good"><strong>+$33</strong> (+0.22R)</td><td class="at-mono at-good">+$459</td><td><span class="ex-badge blue">Avoided 3 stops</span></td></tr>
+                <tr><td><strong>Expired (Window Closed)</strong></td><td class="at-mono">6</td><td class="at-mono">2 (33%)</td><td class="at-mono">1W · 0BE · 1L</td><td class="at-mono"><strong>+$22</strong> (+0.15R)</td><td class="at-mono">+$45</td><td><span class="ex-badge">4 never filled</span></td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
         <div class="at-panel">
-          <div class="at-panel-head"><h3>Recent Setup Outcomes (Causal Live-Data Replay)</h3><span class="ex-badge">Massive + Local ThetaData :25504</span></div>
+          <div class="at-panel-head"><h3>Individual Trade Scores (Dollars First · Real Live Prices)</h3><span class="ex-badge">Massive :4050 + Local ThetaData :25504</span></div>
           <div class="at-table-wrap">
             <table class="at-table">
-              <thead><tr><th>Date</th><th>Setup</th><th>Bot</th><th>Your Decision</th><th>Causal Fill</th><th>MFE / MAE</th><th>Exit Trigger Hit</th><th>Net R</th></tr></thead>
+              <thead><tr><th>Date</th><th>Trade</th><th>Your Action</th><th>Grade</th><th>Score ($ at $149 risk)</th><th>What Happened</th></tr></thead>
               <tbody>
                 ${state.scorecardRows.map(r => `<tr>
                   <td class="at-mono">${r.date}</td>
-                  <td><strong class="at-mono">${r.sym}</strong> <span class="ex-badge ${r.dir==='SHORT'?'bad':'good'}">${r.dir}</span></td>
-                  <td>Grok ${r.bot}</td>
-                  <td><span class="ex-badge ${r.decision==='Taken'?'accent':r.decision.startsWith('Skipped')?'warn':''}">${r.decision}</span></td>
-                  <td class="at-mono">${r.filled}</td>
-                  <td class="at-mono">${r.mfe} / ${r.mae}</td>
-                  <td>${r.exit}</td>
-                  <td class="at-mono ${r.netR.startsWith('+')?'at-good':r.netR.startsWith('-')?'at-bad':''}" style="font-weight:600;">${r.netR}</td>
+                  <td><strong class="at-mono">${r.sym}</strong> <span class="ex-badge ${r.kind==='STOCK'?'':'blue'}">${r.kind}</span> <span class="ex-badge ${r.dir==='SHORT'?'bad':'good'}">${r.dir}</span><div class="at-muted" style="font-size:11px;">Grok ${r.bot}</div></td>
+                  <td><span class="ex-badge ${r.decision.startsWith('Taken')?'accent':r.decision.startsWith('Skipped')?'warn':''}">${r.decision}</span></td>
+                  <td>${gradeBadge(r.grade)}</td>
+                  <td class="at-mono ${r.pnlUsd.startsWith('+')?'at-good':r.pnlUsd.startsWith('-')?'at-bad':''}" style="font-weight:700;">${r.pnlUsd}<div class="at-muted" style="font-size:10.5px;font-weight:400;">${r.netR}</div></td>
+                  <td style="font-size:12px;">${esc(r.story)}</td>
                 </tr>`).join('')}
               </tbody>
             </table>
@@ -1216,7 +1261,7 @@
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <h3>Team Hub · Live Intelligence &amp; Scorecard (v1.2)</h3>
             <span class="ex-badge bad">Bearish Drift · SPY -0.62%</span>
-            <span class="ex-badge accent">Scorecard: +0.28R (11/15 days)</span>
+            <span class="ex-badge accent">Scorecard: 17W·4BE·6L · Avg +$42/trade (11/15d)</span>
             <span class="ex-badge ${state.rolloutPhase==='P1_SHADOW'?'warn':'good'}">${state.rolloutPhase==='P1_SHADOW'?'Phase 1 · Trade OFF':'Phase 2A · Trade Ready'}</span>
           </div>
           <p class="sub">Top Setup: SHORT NVDA @ $134.50 (Max Loss -$22.25 · Stop → BE +1R → 1R Trail → 15:15 Flat) · Brief TV-confirmed</p>
@@ -1247,15 +1292,13 @@
         </div>
         ${renderDirectionStrip()}
         <nav class="ex-subnav" aria-label="Team Hub sections">
-          <button type="button" data-action="hub-tab" data-val="setups" aria-current="${state.hubTab==='setups'?'page':'false'}">Recommended Setups <span class="ex-badge accent">${activeCount}</span></button>
-          <button type="button" data-action="hub-tab" data-val="scorecard" aria-current="${state.hubTab==='scorecard'?'page':'false'}">Recommendation Scorecard <span class="ex-badge good">+0.28R · 11/15d</span></button>
+          <button type="button" data-action="hub-tab" data-val="setups" aria-current="${state.hubTab==='setups'?'page':'false'}">Trade Setups &amp; Scorecard <span class="ex-badge accent">${activeCount} live · Avg +$42/trade · 11/15d</span></button>
           <button type="button" data-action="hub-tab" data-val="news" aria-current="${state.hubTab==='news'?'page':'false'}">Morning &amp; Breaking News <span class="ex-badge">${state.news.length}</span></button>
           <button type="button" data-action="hub-tab" data-val="movers" aria-current="${state.hubTab==='movers'?'page':'false'}">Market Movers (Up / Down)</button>
         </nav>
-        ${state.hubTab === 'setups' ? renderSetupsView()
-          : state.hubTab === 'scorecard' ? renderScorecardTab()
-          : state.hubTab === 'news' ? renderNewsTab()
-          : renderMoversTab()}
+        ${state.hubTab === 'news' ? renderNewsTab()
+          : state.hubTab === 'movers' ? renderMoversTab()
+          : renderSetupsView()}
       `;
     }
 

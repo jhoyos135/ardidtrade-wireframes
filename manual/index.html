@@ -3597,12 +3597,13 @@ html&gt;body{padding:0}&lt;/style&gt;
   ];
 
   const teamHubScorecardBase = [
-    {id:&#x27;SC-1&#x27;, date:&#x27;Dec 12&#x27;, symbol:&#x27;NVDA&#x27;, dir:&#x27;SHORT&#x27;, author:&#x27;Grok Purple&#x27;, disposition:&#x27;TAKEN&#x27;, outcome:&#x27;+1.48R&#x27;, pnl:&#x27;+$220&#x27;, exit:&#x27;1R Trail @ $135.10&#x27;, rule:&#x27;Hit +1R BE, trailed to +1.48R ($149 risk unit)&#x27;},
-    {id:&#x27;SC-2&#x27;, date:&#x27;Dec 12&#x27;, symbol:&#x27;TSLA&#x27;, dir:&#x27;SHORT&#x27;, author:&#x27;Grok Purple&#x27;, disposition:&#x27;SKIPPED&#x27;, outcome:&#x27;+0.85R&#x27;, pnl:&#x27;Hyp. +$126&#x27;, exit:&#x27;15:15 ET Flatten&#x27;, rule:&#x27;Skipped by Julian; scored causally via Massive :4050&#x27;},
-    {id:&#x27;SC-3&#x27;, date:&#x27;Dec 12&#x27;, symbol:&#x27;AVGO&#x27;, dir:&#x27;LONG&#x27;, author:&#x27;Grok Teal&#x27;, disposition:&#x27;EXPIRED&#x27;, outcome:&#x27;+1.20R&#x27;, pnl:&#x27;Hyp. +$179&#x27;, exit:&#x27;1R Trail Hit&#x27;, rule:&#x27;Window closed unfilled; hypothetical causal replay&#x27;},
-    {id:&#x27;SC-4&#x27;, date:&#x27;Dec 11&#x27;, symbol:&#x27;PLTR&#x27;, dir:&#x27;SHORT&#x27;, author:&#x27;Grok Yellow&#x27;, disposition:&#x27;SKIPPED&#x27;, outcome:&#x27;-1.00R&#x27;, pnl:&#x27;Hyp. -$149&#x27;, exit:&#x27;Initial Stop&#x27;, rule:&#x27;Skipped (chasing); avoided -1.0R stop-out&#x27;},
-    {id:&#x27;SC-5&#x27;, date:&#x27;Dec 11&#x27;, symbol:&#x27;QQQ 517P&#x27;, dir:&#x27;LONG&#x27;, author:&#x27;Grok Purple&#x27;, disposition:&#x27;DISPLAY ONLY&#x27;, outcome:&#x27;+0.00R&#x27;, pnl:&#x27;Hyp. $0&#x27;, exit:&#x27;+1R Breakeven&#x27;, rule:&#x27;Local ThetaData (:25504); display-only scored causally&#x27;},
-    {id:&#x27;SC-6&#x27;, date:&#x27;Dec 10&#x27;, symbol:&#x27;META&#x27;, dir:&#x27;SHORT&#x27;, author:&#x27;Grok Purple&#x27;, disposition:&#x27;TAKEN&#x27;, outcome:&#x27;+1.65R&#x27;, pnl:&#x27;+$246&#x27;, exit:&#x27;1R Trail Hit&#x27;, rule:&#x27;Clean VWAP reject; trailed 1R until 14:35 ET&#x27;}
+    {id:&#x27;SC-1&#x27;, date:&#x27;Dec 12&#x27;, symbol:&#x27;NVDA&#x27;, kind:&#x27;STOCK&#x27;, dir:&#x27;SHORT&#x27;, author:&#x27;Grok Purple&#x27;, disposition:&#x27;Taken by you&#x27;, grade:&#x27;WIN&#x27;, pnl:&#x27;+$220&#x27;, outcome:&#x27;+1.48R&#x27;, story:&#x27;Filled @ $137.40 → hit +1R breakeven → 1R trail closed @ $135.10 (made 1.48× the $149 risked)&#x27;},
+    {id:&#x27;SC-2&#x27;, date:&#x27;Dec 12&#x27;, symbol:&#x27;META&#x27;, kind:&#x27;STOCK&#x27;, dir:&#x27;LONG&#x27;, author:&#x27;Grok Purple&#x27;, disposition:&#x27;Skipped (Extended)&#x27;, grade:&#x27;WIN&#x27;, pnl:&#x27;+$127&#x27;, outcome:&#x27;+0.85R&#x27;, story:&#x27;Hypothetical: would have filled @ $612.20 → 1R trail closed @ $615.80 (missed winner)&#x27;},
+    {id:&#x27;SC-3&#x27;, date:&#x27;Dec 12&#x27;, symbol:&#x27;TSLA&#x27;, kind:&#x27;STOCK&#x27;, dir:&#x27;SHORT&#x27;, author:&#x27;Grok Teal&#x27;, disposition:&#x27;Skipped (News)&#x27;, grade:&#x27;LOSS&#x27;, pnl:&#x27;-$155&#x27;, outcome:&#x27;-1.04R&#x27;, story:&#x27;Hypothetical: would have filled @ $388.50 → stopped out @ $392.00 — good skip!&#x27;},
+    {id:&#x27;SC-4&#x27;, date:&#x27;Dec 11&#x27;, symbol:&#x27;AAPL&#x27;, kind:&#x27;STOCK&#x27;, dir:&#x27;LONG&#x27;, author:&#x27;Grok Purple&#x27;, disposition:&#x27;Expired&#x27;, grade:&#x27;NO FILL&#x27;, pnl:&#x27;—&#x27;, outcome:&#x27;No Fill&#x27;, story:&#x27;Missed $248.00 limit by $0.14 before 11:30 ET auto-cancel (never entered)&#x27;},
+    {id:&#x27;SC-5&#x27;, date:&#x27;Dec 11&#x27;, symbol:&#x27;MSFT&#x27;, kind:&#x27;STOCK&#x27;, dir:&#x27;LONG&#x27;, author:&#x27;Grok Purple&#x27;, disposition:&#x27;Taken by you&#x27;, grade:&#x27;BREAKEVEN&#x27;, pnl:&#x27;-$3&#x27;, outcome:&#x27;-0.02R&#x27;, story:&#x27;Filled @ $434.80 → reached +1R profit → stop moved to entry → exited flat (fees only)&#x27;},
+    {id:&#x27;SC-6&#x27;, date:&#x27;Dec 11&#x27;, symbol:&#x27;QQQ 517P&#x27;, kind:&#x27;OPT · 1L&#x27;, dir:&#x27;LONG&#x27;, author:&#x27;Grok Purple&#x27;, disposition:&#x27;Display-Only&#x27;, grade:&#x27;BREAKEVEN&#x27;, pnl:&#x27;$0&#x27;, outcome:&#x27;0.00R&#x27;, story:&#x27;Local ThetaData :25504 fill @ $1.65 → hit +1R ($2.15) → stopped flat at breakeven&#x27;},
+    {id:&#x27;SC-7&#x27;, date:&#x27;Dec 10&#x27;, symbol:&#x27;QQQ&#x27;, kind:&#x27;STOCK&#x27;, dir:&#x27;LONG&#x27;, author:&#x27;Grok Teal&#x27;, disposition:&#x27;Taken by you&#x27;, grade:&#x27;WIN&#x27;, pnl:&#x27;+$167&#x27;, outcome:&#x27;+1.12R&#x27;, story:&#x27;Filled @ $516.10 → held above breakeven → flattened automatically at 15:15 ET&#x27;}
   ];
 
   function hubEnsureState(m) {
@@ -3632,7 +3633,7 @@ html&gt;body{padding:0}&lt;/style&gt;
           &lt;strong style=&quot;color:var(--at-text);font-size:13px&quot;&gt;Team Hub · Grok Desk (:4060 · Webull •••• AUO8)&lt;/strong&gt;
           ${exBadge(m.hubDown ? &#x27;HUB DOWN :4060 (503 Fail-Closed)&#x27; : phaseLabel, m.hubDown ? &#x27;bad&#x27; : m.hubPhase === &#x27;phase1&#x27; ? &#x27;warn&#x27; : &#x27;accent&#x27;)}
           ${exBadge(&#x27;Regime: Bearish Drift / Risk-Off&#x27;, &#x27;bad&#x27;)}
-          &lt;span&gt;TV-confirmed · Limits $149/trade · $3k/$6k notional · $300/day · 2 max · Scorecard 11/15d (+0.28R)&lt;/span&gt;
+          &lt;span&gt;TV-confirmed · Limits $149/trade · $3k/$6k notional · $300/day · 2 max · Report Card: 17W·4BE·6L (Avg +$42/trade · 11/15d)&lt;/span&gt;
         &lt;/div&gt;
         &lt;div class=&quot;at-inline&quot;&gt;
           ${exButton(&#x27;Open Team Hub →&#x27;, &#x27;open-hub&#x27;, &#x27;&#x27;, true)}
@@ -3720,11 +3721,10 @@ html&gt;body{padding:0}&lt;/style&gt;
 
     const subTabs = `&lt;div class=&quot;hub-subtabs&quot; role=&quot;tablist&quot; aria-label=&quot;Team Hub views&quot;&gt;
       ${[
-        [&#x27;setups&#x27;, `Trade Setups (${teamHubSetups.length})`],
+        [&#x27;setups&#x27;, `Trade Setups &amp; Scorecard (${teamHubSetups.length} · Avg +$42/trade · 11/15d)`],
         [&#x27;news&#x27;, `Grok Intelligence &amp; News (${teamHubNews.length})`],
-        [&#x27;scorecard&#x27;, &#x27;Scorecard &amp; Promotion Gate&#x27;],
         [&#x27;infra&#x27;, &#x27;Guardrails &amp; Open Calls&#x27;]
-      ].map(([k, lbl]) =&gt; `&lt;button type=&quot;button&quot; class=&quot;cursor-interaction&quot; data-ex-action=&quot;hub-tab&quot; data-ex-value=&quot;${k}&quot;${m.hubTab === k ? &#x27; aria-current=&quot;page&quot;&#x27; : &#x27;&#x27;}&gt;${lbl}&lt;/button&gt;`).join(&#x27;&#x27;)}
+      ].map(([k, lbl]) =&gt; `&lt;button type=&quot;button&quot; class=&quot;cursor-interaction&quot; data-ex-action=&quot;hub-tab&quot; data-ex-value=&quot;${k}&quot;${(m.hubTab === k || (k === &#x27;setups&#x27; &amp;&amp; m.hubTab === &#x27;scorecard&#x27;)) ? &#x27; aria-current=&quot;page&quot;&#x27; : &#x27;&#x27;}&gt;${lbl}&lt;/button&gt;`).join(&#x27;&#x27;)}
     &lt;/div&gt;`;
 
     const topBanners = [
@@ -3736,7 +3736,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     ].filter(Boolean).join(&#x27;&#x27;);
 
     let content = &#x27;&#x27;;
-    if (m.hubTab === &#x27;setups&#x27;) {
+    if (m.hubTab === &#x27;setups&#x27; || m.hubTab === &#x27;scorecard&#x27;) {
       const queueRows = teamHubSetups.map(s =&gt; {
         const isSel = s.id === sel.id;
         const stBadge = m.hubClaimed[s.id]
@@ -3851,9 +3851,61 @@ html&gt;body{padding:0}&lt;/style&gt;
         `${sel.optionNetEffect || &#x27;&#x27;} · Priced exclusively via local ThetaData 127.0.0.1:25504 (LD-8) · Display-Only in Phase 2A (OC-3)`
       ) : &#x27;&#x27;;
 
+      const liveScoreRows = [];
+      for (const s of teamHubSetups) {
+        const kind = s.asset === &#x27;options&#x27; ? `OPT · ${s.legs ? s.legs.length : 1}L` : &#x27;STOCK&#x27;;
+        if (m.hubClaimed[s.id]) {
+          liveScoreRows.push({id:s.id, date:&#x27;Today&#x27;, symbol:s.symbol, kind, dir:s.direction, author:s.author, disposition:&#x27;Taken (Live)&#x27;, grade:&#x27;OPEN&#x27;, pnl:&#x27;Live&#x27;, outcome:&#x27;Open&#x27;, story:`Order claimed @ $${s.entryLimit.toFixed(2)} — tracking Stop → +1R BE → 1R Trail → 15:15 ET flatten`});
+        } else if (m.hubDismissed[s.id]) {
+          liveScoreRows.push({id:s.id, date:&#x27;Today&#x27;, symbol:s.symbol, kind, dir:s.direction, author:s.author, disposition:`Skipped (${m.hubDismissed[s.id].reason})`, grade:&#x27;TRACKING&#x27;, pnl:&#x27;Pending&#x27;, outcome:&#x27;Live replay&#x27;, story:&#x27;Skipped by you — replaying live prices to see if skipping avoided a loss or missed a winner&#x27;});
+        } else if (s.blockerCode === &#x27;EXPIRED&#x27;) {
+          liveScoreRows.push({id:s.id, date:&#x27;Today&#x27;, symbol:s.symbol, kind, dir:s.direction, author:s.author, disposition:&#x27;Expired (10:15 ET)&#x27;, grade:&#x27;NO FILL&#x27;, pnl:&#x27;—&#x27;, outcome:&#x27;Window closed&#x27;, story:&#x27;Setup window closed at 10:15:00 ET — logged as expired/unfilled&#x27;});
+        }
+      }
+      const gradeBadge = g =&gt; g === &#x27;WIN&#x27; ? exBadge(&#x27;WIN&#x27;, &#x27;good&#x27;)
+        : g === &#x27;LOSS&#x27; ? exBadge(&#x27;LOSS&#x27;, &#x27;bad&#x27;)
+        : g === &#x27;BREAKEVEN&#x27; ? exBadge(&#x27;BREAKEVEN&#x27;, &#x27;accent&#x27;)
+        : g === &#x27;OPEN&#x27; ? exBadge(&#x27;OPEN · LIVE&#x27;, &#x27;accent&#x27;)
+        : g === &#x27;TRACKING&#x27; ? exBadge(&#x27;TRACKING&#x27;, &#x27;warn&#x27;)
+        : exBadge(&#x27;NO FILL&#x27;, &#x27;&#x27;);
+      const allScoreRows = [...liveScoreRows, ...teamHubScorecardBase].map(r =&gt; `&lt;tr&gt;
+        &lt;td&gt;&lt;strong&gt;${esc(r.symbol)}&lt;/strong&gt; ${exBadge(r.kind || &#x27;STOCK&#x27;, (r.kind||&#x27;&#x27;).startsWith(&#x27;OPT&#x27;) ? &#x27;accent&#x27; : &#x27;&#x27;)}&lt;div class=&quot;ex-small&quot;&gt;${esc(r.date)} · ${esc(r.author)}&lt;/div&gt;&lt;/td&gt;
+        &lt;td&gt;${exBadge(r.dir, r.dir === &#x27;SHORT&#x27; ? &#x27;bad&#x27; : &#x27;good&#x27;)}&lt;/td&gt;
+        &lt;td&gt;${exBadge(r.disposition, r.disposition.startsWith(&#x27;Taken&#x27;) ? &#x27;accent&#x27; : r.disposition.startsWith(&#x27;Skipped&#x27;) ? &#x27;warn&#x27; : &#x27;&#x27;)}&lt;/td&gt;
+        &lt;td&gt;${gradeBadge(r.grade)}&lt;/td&gt;
+        &lt;td class=&quot;at-mono ${r.pnl.startsWith(&#x27;+&#x27;) ? &#x27;at-good&#x27; : r.pnl.startsWith(&#x27;-&#x27;) ? &#x27;at-bad&#x27; : &#x27;&#x27;}&quot;&gt;&lt;strong&gt;${esc(r.pnl)}&lt;/strong&gt;&lt;div class=&quot;ex-small&quot;&gt;${esc(r.outcome)}&lt;/div&gt;&lt;/td&gt;
+        &lt;td&gt;${esc(r.story)}&lt;/td&gt;
+      &lt;/tr&gt;`).join(&#x27;&#x27;);
+      const cohortRows = [
+        [&#x27;All Grok Setups&#x27;, &#x27;34&#x27;, &#x27;27 (79%)&#x27;, &#x27;17W · 4BE · 6L&#x27;, &#x27;+$42 (+0.28R)&#x27;, &#x27;+$1,126&#x27;, &#x27;Beating +$22 bar&#x27;, &#x27;good&#x27;],
+        [&#x27;Taken by You&#x27;, &#x27;12&#x27;, &#x27;11 (92%)&#x27;, &#x27;7W · 2BE · 2L&#x27;, &#x27;+$51 (+0.34R)&#x27;, &#x27;+$557&#x27;, &#x27;Your picks outperform&#x27;, &#x27;good&#x27;],
+        [&#x27;Skipped by You&#x27;, &#x27;16&#x27;, &#x27;14 (88%)&#x27;, &#x27;9W · 2BE · 3L&#x27;, &#x27;+$33 (+0.22R)&#x27;, &#x27;+$459&#x27;, &#x27;Avoided 3 stops&#x27;, &#x27;accent&#x27;],
+        [&#x27;Expired (Closed)&#x27;, &#x27;6&#x27;, &#x27;2 (33%)&#x27;, &#x27;1W · 0BE · 1L&#x27;, &#x27;+$22 (+0.15R)&#x27;, &#x27;+$45&#x27;, &#x27;4 never filled&#x27;, &#x27;&#x27;]
+      ].map(([grp, pub, fill, rec, avg, tot, note, tone]) =&gt; `&lt;tr&gt;
+        &lt;td&gt;&lt;strong&gt;${grp}&lt;/strong&gt;&lt;/td&gt;&lt;td class=&quot;at-mono&quot;&gt;${pub}&lt;/td&gt;&lt;td class=&quot;at-mono&quot;&gt;${fill}&lt;/td&gt;&lt;td class=&quot;at-mono&quot;&gt;${rec}&lt;/td&gt;
+        &lt;td class=&quot;at-mono at-good&quot;&gt;&lt;strong&gt;${avg}&lt;/strong&gt;&lt;/td&gt;&lt;td class=&quot;at-mono at-good&quot;&gt;${tot}&lt;/td&gt;&lt;td&gt;${exBadge(note, tone)}&lt;/td&gt;
+      &lt;/tr&gt;`).join(&#x27;&#x27;);
+      const gates = [
+        [&#x27;Days Tracked (Need ≥ 15)&#x27;, &#x27;11 / 15d&#x27;, 73, &#x27;warn&#x27;, &#x27;4d left&#x27;],
+        [&#x27;Setups Graded (Need ≥ 40)&#x27;, &#x27;34 / 40&#x27;, 85, &#x27;warn&#x27;, &#x27;6 left&#x27;],
+        [&#x27;Avg Profit (Need ≥ +$22)&#x27;, &#x27;+$42 (+0.28R)&#x27;, 100, &#x27;good&#x27;, &#x27;PASS&#x27;],
+        [&#x27;Worst Streak (≤ -$894)&#x27;, &#x27;-$432 (2.9R)&#x27;, 100, &#x27;good&#x27;, &#x27;PASS&#x27;],
+        [&#x27;Reached +1R BE (≥ 40%)&#x27;, &#x27;52%&#x27;, 100, &#x27;good&#x27;, &#x27;PASS&#x27;],
+        [&#x27;Your Sign-Off for Live&#x27;, &#x27;PENDING&#x27;, 0, &#x27;warn&#x27;, &#x27;You decide&#x27;]
+      ];
+      const howItWorks = panel(&#x27;How Every Trade Is Scored (Plain English · 1R = $149 Risked)&#x27;, `&lt;div class=&quot;ex-body ex-stack&quot;&gt;
+        &lt;p class=&quot;ex-small&quot; style=&quot;margin:0&quot;&gt;Every setup the Grok bots post — whether you &lt;strong&gt;take it&lt;/strong&gt;, &lt;strong&gt;skip it&lt;/strong&gt;, or it &lt;strong&gt;expires&lt;/strong&gt; — is replayed on real live prices using your exact rules (&lt;strong&gt;Initial Stop → Breakeven at +1R → 1R Trail → Time Stop → 3:15 PM ET Flatten&lt;/strong&gt;). Every trade is graded at your standard &lt;strong&gt;$149 max risk (= 1R)&lt;/strong&gt;:&lt;/p&gt;
+        &lt;div class=&quot;hub-limits&quot; style=&quot;grid-template-columns:repeat(4,minmax(0,1fr));margin:0&quot;&gt;
+          &lt;div class=&quot;hub-limit-card&quot;&gt;&lt;span class=&quot;hub-limit-k&quot;&gt;${exBadge(&#x27;WIN&#x27;,&#x27;good&#x27;)} Made Money&lt;/span&gt;&lt;span class=&quot;hub-limit-v at-good&quot;&gt;+$220 (+1.48R)&lt;/span&gt;&lt;span class=&quot;ex-small&quot;&gt;Won 1.48× the $149 risked&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;hub-limit-card&quot;&gt;&lt;span class=&quot;hub-limit-k&quot;&gt;${exBadge(&#x27;LOSS&#x27;,&#x27;bad&#x27;)} Stopped Out&lt;/span&gt;&lt;span class=&quot;hub-limit-v at-bad&quot;&gt;-$149 (-1.00R)&lt;/span&gt;&lt;span class=&quot;ex-small&quot;&gt;Hit initial stop loss&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;hub-limit-card&quot;&gt;&lt;span class=&quot;hub-limit-k&quot;&gt;${exBadge(&#x27;BREAKEVEN&#x27;,&#x27;accent&#x27;)} Scratch&lt;/span&gt;&lt;span class=&quot;hub-limit-v&quot;&gt;$0 (0.00R)&lt;/span&gt;&lt;span class=&quot;ex-small&quot;&gt;Hit +$149, stopped flat&lt;/span&gt;&lt;/div&gt;
+          &lt;div class=&quot;hub-limit-card&quot;&gt;&lt;span class=&quot;hub-limit-k&quot;&gt;${exBadge(&#x27;NO FILL&#x27;,&#x27;&#x27;)} Never Entered&lt;/span&gt;&lt;span class=&quot;hub-limit-v&quot;&gt;— (No Fill)&lt;/span&gt;&lt;span class=&quot;ex-small&quot;&gt;Limit missed before close&lt;/span&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;`);
+
       content = `&lt;div class=&quot;ex-research-layout&quot;&gt;
         &lt;div class=&quot;ex-stack&quot;&gt;
-          ${panel(&#x27;Live Grok Setup Proposals · 10:42:00 ET&#x27;, exTable(&#x27;Grok setup queue&#x27;, [&#x27;Setup / Type / Legs&#x27;, &#x27;Side&#x27;, &#x27;Limit / Stop&#x27;, &#x27;Max Loss / Expiry&#x27;, &#x27;Gate State&#x27;], queueRows), &#x27;Explicit STOCK vs OPT (1L / 2L) indicators on every row · click any row to inspect option legs, telemetry, R-exit ladder &amp; server guards&#x27;)}
+          ${panel(&#x27;Live Grok Setup Proposals · 10:42:00 ET&#x27;, exTable(&#x27;Grok setup queue&#x27;, [&#x27;Setup / Type / Legs&#x27;, &#x27;Side&#x27;, &#x27;Limit / Stop&#x27;, &#x27;Max Loss / Expiry&#x27;, &#x27;Gate State&#x27;], queueRows), &#x27;Explicit STOCK vs OPT (1L / 2L) indicators on every row · click any row to inspect option legs, telemetry, R-exit ladder &amp; bot track record&#x27;)}
           ${optionLegsPanel}
           ${panel(`${sel.symbol} · ${sel.direction} Brief &amp; Live Telemetry`, `&lt;div class=&quot;ex-body ex-stack&quot;&gt;
             &lt;div class=&quot;ex-stagebar&quot;&gt;
@@ -3875,6 +3927,9 @@ html&gt;body{padding:0}&lt;/style&gt;
             &lt;/div&gt;
             &lt;p class=&quot;ex-small&quot;&gt;No static profit targets. Every approved Hub order attaches an immutable &lt;code&gt;PersonalExitPlan&lt;/code&gt; inside &lt;code&gt;control-api&lt;/code&gt; (:4001) independent of &lt;code&gt;ardidtrade-team-hub&lt;/code&gt; (:4060); unfilled entries auto-cancel at &lt;strong&gt;${esc(sel.validUntil)}&lt;/strong&gt;.&lt;/p&gt;
           &lt;/div&gt;`)}
+          ${howItWorks}
+          ${panel(&#x27;Individual Trade Scores · Dollars First, Real Live Prices&#x27;, exTable(&#x27;Scorecard&#x27;, [&#x27;Trade&#x27;, &#x27;Side&#x27;, &#x27;Your Action&#x27;, &#x27;Grade&#x27;, &#x27;Score ($ at $149 risk)&#x27;, &#x27;What Happened&#x27;], allScoreRows), &#x27;Every setup (taken, skipped, expired, or display-only) is graded in plain dollars at $149 risk with its exact entry → exit story&#x27;)}
+          ${panel(&#x27;Did the Bots Make Money — And Did Skipping Help?&#x27;, exTable(&#x27;Cohort comparison&#x27;, [&#x27;Group&#x27;, &#x27;Setups&#x27;, &#x27;Filled&#x27;, &#x27;Record (W/BE/L)&#x27;, &#x27;Avg P&amp;L / Trade&#x27;, &#x27;Total Sim P&amp;L&#x27;, &#x27;Takeaway&#x27;], cohortRows), &#x27;Compares setups you took vs skipped vs expired so you can judge true bot edge without cherry-picking&#x27;)}
         &lt;/div&gt;
         &lt;aside class=&quot;ex-research-actions ex-stack&quot;&gt;
           ${panel(`Execution Rail · ${sel.symbol}`, `&lt;div class=&quot;ex-body ex-stack&quot;&gt;
@@ -3898,6 +3953,17 @@ html&gt;body{padding:0}&lt;/style&gt;
             &lt;/div&gt;
             ${actionBlock}
             ${dismissPanel}
+          &lt;/div&gt;`)}
+          ${panel(`${sel.author} Track Record &amp; Promotion Gate`, `&lt;div class=&quot;ex-body ex-stack&quot;&gt;
+            ${exFacts([
+              [`${sel.author} Record`, `&lt;span class=&quot;at-mono at-good&quot;&gt;${sel.author===&#x27;Grok Purple&#x27;?&#x27;12W · 2BE · 4L&#x27;:&#x27;5W · 2BE · 2L&#x27;}&lt;/span&gt;`],
+              [`${sel.author} Avg P&amp;L`, `&lt;span class=&quot;at-mono at-good&quot;&gt;${sel.author===&#x27;Grok Purple&#x27;?&#x27;+$46 / trade (+0.31R)&#x27;:&#x27;+$34 / trade (+0.23R)&#x27;}&lt;/span&gt;`],
+              [&#x27;Whole Team Record&#x27;, &#x27;&lt;span class=&quot;at-mono&quot;&gt;17W · 4BE · 6L · +$1,126 sim&lt;/span&gt;&#x27;]
+            ])}
+            ${gates.map(([k, v, pct, tone, st]) =&gt; `&lt;div class=&quot;ex-stack&quot; style=&quot;gap:3px&quot;&gt;
+              &lt;div class=&quot;at-row-between&quot;&gt;&lt;span class=&quot;ex-small&quot;&gt;${esc(k)}&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;at-mono ex-small&quot;&gt;${esc(v)}&lt;/span&gt; ${exBadge(st, tone)}&lt;/span&gt;&lt;/div&gt;
+              &lt;div class=&quot;hub-progress&quot;&gt;&lt;span style=&quot;width:${pct}%&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+            &lt;/div&gt;`).join(&#x27;&#x27;)}
           &lt;/div&gt;`)}
         &lt;/aside&gt;
       &lt;/div&gt;`;
@@ -3923,46 +3989,6 @@ html&gt;body{padding:0}&lt;/style&gt;
       content = `&lt;div class=&quot;ex-grid&quot;&gt;
         &lt;div class=&quot;ex-stack&quot;&gt;${panel(&#x27;Real-Time Grok Bot Intelligence &amp; News Feed (LD-4)&#x27;, `&lt;div class=&quot;ex-body&quot;&gt;${feedHtml}&lt;/div&gt;`, &#x27;Phase 1: Massive News + Grok Yellow manual briefs · Automated Fed &amp; Earnings APIs deferred to Phase 2B&#x27;)}&lt;/div&gt;
         &lt;div class=&quot;ex-stack&quot;&gt;${panel(&#x27;Market Movers · What’s Up / What’s Down&#x27;, exTable(&#x27;Movers&#x27;, [&#x27;Symbol&#x27;, &#x27;Chg&#x27;, &#x27;TV-Confirmed&#x27;, &#x27;RelVol&#x27;, &#x27;Desk Context&#x27;], moversRows), &#x27;All brief prices confirmed on TradingView (mcp.tradingview.com/mcp)&#x27;)}&lt;/div&gt;
-      &lt;/div&gt;`;
-    } else if (m.hubTab === &#x27;scorecard&#x27;) {
-      const liveRows = [];
-      for (const s of teamHubSetups) {
-        if (m.hubClaimed[s.id]) {
-          liveRows.push({id:s.id, date:&#x27;Today&#x27;, symbol:s.symbol, dir:s.direction, author:s.author, disposition:&#x27;TAKEN (LIVE)&#x27;, outcome:&#x27;OPEN&#x27;, pnl:&#x27;Active&#x27;, exit:&#x27;Monitoring R-Ladder&#x27;, rule:&#x27;Claimed in this wireframe session&#x27;});
-        } else if (m.hubDismissed[s.id]) {
-          liveRows.push({id:s.id, date:&#x27;Today&#x27;, symbol:s.symbol, dir:s.direction, author:s.author, disposition:&#x27;SKIPPED&#x27;, outcome:&#x27;TRACKING&#x27;, pnl:&#x27;Causal live&#x27;, exit:&#x27;Hypothetical R-Ladder&#x27;, rule:`Skipped (&quot;${m.hubDismissed[s.id].reason}&quot;); scored causally`});
-        } else if (s.blockerCode === &#x27;EXPIRED&#x27;) {
-          liveRows.push({id:s.id, date:&#x27;Today&#x27;, symbol:s.symbol, dir:s.direction, author:s.author, disposition:&#x27;EXPIRED&#x27;, outcome:&#x27;TRACKING&#x27;, pnl:&#x27;Causal live&#x27;, exit:&#x27;Window Closed 10:15&#x27;, rule:&#x27;Expired setup scored causally in Scorecard&#x27;});
-        }
-      }
-      const allScoreRows = [...liveRows, ...teamHubScorecardBase].map(r =&gt; `&lt;tr&gt;
-        &lt;td&gt;&lt;strong&gt;${esc(r.symbol)}&lt;/strong&gt; ${exBadge(r.symbol.includes(&#x27;517P&#x27;) || r.symbol.includes(&#x27;586/&#x27;) ? &#x27;OPTION&#x27; : &#x27;STOCK&#x27;, r.symbol.includes(&#x27;517P&#x27;) || r.symbol.includes(&#x27;586/&#x27;) ? &#x27;accent&#x27; : &#x27;&#x27;)}&lt;div class=&quot;ex-small&quot;&gt;${esc(r.date)} · ${esc(r.author)}&lt;/div&gt;&lt;/td&gt;
-        &lt;td&gt;${exBadge(r.dir, r.dir === &#x27;SHORT&#x27; ? &#x27;bad&#x27; : &#x27;good&#x27;)}&lt;/td&gt;
-        &lt;td&gt;${exBadge(r.disposition, r.disposition.startsWith(&#x27;TAKEN&#x27;) ? &#x27;accent&#x27; : r.disposition === &#x27;EXPIRED&#x27; ? &#x27;warn&#x27; : &#x27;&#x27;)}&lt;/td&gt;
-        &lt;td class=&quot;at-mono ${r.outcome.startsWith(&#x27;+&#x27;) ? &#x27;at-good&#x27; : r.outcome.startsWith(&#x27;-&#x27;) ? &#x27;at-bad&#x27; : &#x27;&#x27;}&quot;&gt;${esc(r.outcome)}&lt;div class=&quot;ex-small&quot;&gt;${esc(r.pnl)}&lt;/div&gt;&lt;/td&gt;
-        &lt;td&gt;${esc(r.exit)}&lt;div class=&quot;ex-small&quot;&gt;${esc(r.rule)}&lt;/div&gt;&lt;/td&gt;
-      &lt;/tr&gt;`).join(&#x27;&#x27;);
-      const gates = [
-        [&#x27;Completed Sessions&#x27;, &#x27;11 / 15&#x27;, 73, &#x27;warn&#x27;, &#x27;4 sessions remaining&#x27;],
-        [&#x27;Scored Setups (All Dispositions)&#x27;, &#x27;34 / 40&#x27;, 85, &#x27;warn&#x27;, &#x27;6 setups remaining&#x27;],
-        [&#x27;Net Expectancy (at $149 unit)&#x27;, &#x27;+0.28R ≥ +0.15R&#x27;, 100, &#x27;good&#x27;, &#x27;PASS&#x27;],
-        [&#x27;Profit Factor&#x27;, &#x27;1.62 ≥ 1.35&#x27;, 100, &#x27;good&#x27;, &#x27;PASS&#x27;],
-        [&#x27;Max Peak-to-Trough Drawdown&#x27;, &#x27;2.9R ≤ 6.0R&#x27;, 100, &#x27;good&#x27;, &#x27;PASS&#x27;],
-        [&#x27;+1R Breakeven Reach Rate&#x27;, &#x27;52.0% ≥ 40%&#x27;, 100, &#x27;good&#x27;, &#x27;PASS&#x27;],
-        [&#x27;Julian Written Sign-Off&#x27;, &#x27;PENDING&#x27;, 0, &#x27;warn&#x27;, &#x27;Required to unlock Phase 2A&#x27;]
-      ];
-      content = `&lt;div class=&quot;ex-grid&quot;&gt;
-        &lt;div class=&quot;ex-stack&quot;&gt;
-          ${panel(&#x27;Causal Recommendation Scorecard · Taken, Skipped &amp; Expired&#x27;, exTable(&#x27;Scorecard&#x27;, [&#x27;Setup&#x27;, &#x27;Side&#x27;, &#x27;Disposition&#x27;, &#x27;Outcome&#x27;, &#x27;R-Rule Evaluation&#x27;], allScoreRows), &#x27;Every setup (taken, skipped, expired, or display-only) is causally simulated against live Massive :4050 / local ThetaData :25504 using Stop → +1R BE → 1R Trail → Time Stop → 15:15 ET Flatten at $149 risk unit&#x27;)}
-        &lt;/div&gt;
-        &lt;div class=&quot;ex-stack&quot;&gt;
-          ${panel(&#x27;Phase 1 → Phase 2A Promotion Gate (§8.1)&#x27;, `&lt;div class=&quot;ex-body ex-stack&quot;&gt;
-            ${gates.map(([k, v, pct, tone, st]) =&gt; `&lt;div class=&quot;ex-stack&quot; style=&quot;gap:4px&quot;&gt;
-              &lt;div class=&quot;at-row-between&quot;&gt;&lt;span class=&quot;ex-small&quot;&gt;&lt;strong&gt;${esc(k)}&lt;/strong&gt;&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;at-mono ex-small&quot;&gt;${esc(v)}&lt;/span&gt; ${exBadge(st, tone)}&lt;/span&gt;&lt;/div&gt;
-              &lt;div class=&quot;hub-progress&quot;&gt;&lt;span style=&quot;width:${pct}%&quot;&gt;&lt;/span&gt;&lt;/div&gt;
-            &lt;/div&gt;`).join(&#x27;&#x27;)}
-          &lt;/div&gt;`)}
-        &lt;/div&gt;
       &lt;/div&gt;`;
     } else {
       content = `&lt;div class=&quot;ex-two&quot;&gt;
