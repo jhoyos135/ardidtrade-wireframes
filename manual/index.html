@@ -2017,7 +2017,8 @@ html&gt;body{padding:0}&lt;/style&gt;
 #ardidtrade-wireframes .team-spotlight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 #ardidtrade-wireframes .team-action-card{border:1px solid var(--at-line);border-radius:var(--at-radius);background:var(--at-panel);padding:12px;display:grid;gap:8px;align-content:start}
 #ardidtrade-wireframes .team-action-card.is-pending{border:2px solid var(--at-amber);background:color-mix(in srgb,var(--at-amber-soft) 48%,var(--at-panel));box-shadow:0 4px 14px rgba(0,0,0,.18)}
-#ardidtrade-wireframes .team-action-card.is-expired{border:1px solid color-mix(in srgb,var(--at-red) 55%,var(--at-line));border-left:4px solid var(--at-red);background:color-mix(in srgb,var(--at-red-soft) 40%,var(--at-panel));opacity:.88}
+#ardidtrade-wireframes .team-action-card.is-expired{border:1px solid color-mix(in srgb,var(--at-red) 55%,var(--at-line));border-left:4px solid var(--at-red);background:color-mix(in srgb,var(--at-red-soft) 40%,var(--at-panel));opacity:.9}
+#ardidtrade-wireframes .team-action-card.is-decided{border-color:color-mix(in srgb,var(--at-green) 45%,var(--at-line));background:color-mix(in srgb,var(--at-green-soft) 24%,var(--at-panel))}
 #ardidtrade-wireframes .team-action-card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:6px}
 #ardidtrade-wireframes .team-action-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 #ardidtrade-wireframes .team-cd-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:999px;font-family:var(--at-mono);font-size:11.5px;font-weight:600;border:1px solid var(--at-line);background:var(--at-soft);color:var(--at-text);white-space:nowrap}
@@ -2027,12 +2028,18 @@ html&gt;body{padding:0}&lt;/style&gt;
 #ardidtrade-wireframes .team-wait-tag{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;background:var(--at-amber);color:#1a1305}
 #ardidtrade-wireframes tr.team-row-pending td{background:color-mix(in srgb,var(--at-amber-soft) 52%,var(--at-panel))}
 #ardidtrade-wireframes tr.team-row-pending td:first-child{border-left:4px solid var(--at-amber)}
-#ardidtrade-wireframes tr.team-row-expired td{background:color-mix(in srgb,var(--at-red-soft) 32%,var(--at-panel));opacity:.84}
+#ardidtrade-wireframes tr.team-row-expired td{background:color-mix(in srgb,var(--at-red-soft) 32%,var(--at-panel));opacity:.86}
 #ardidtrade-wireframes tr.team-row-expired td:first-child{border-left:4px solid var(--at-red)}
+#ardidtrade-wireframes tr.team-row-approved td:first-child{border-left:4px solid var(--at-accent)}
+#ardidtrade-wireframes tr.team-row-rejected td{opacity:.78}
+#ardidtrade-wireframes tr.team-row-rejected td:first-child{border-left:4px solid var(--at-muted)}
 #ardidtrade-wireframes tr.team-row-paper td:first-child{border-left:4px solid var(--at-green)}
-#ardidtrade-wireframes .team-timer-preview-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 9px;border:1px dashed var(--at-line);border-radius:6px;background:var(--at-soft);font-size:11px}
+#ardidtrade-wireframes .team-timer-preview-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border:1px dashed var(--at-line);border-radius:6px;background:var(--at-soft);font-size:11px}
 #ardidtrade-wireframes .team-approve-disabled{opacity:.42!important;cursor:not-allowed!important;border-color:color-mix(in srgb,var(--at-red) 35%,var(--at-line))!important}
 @media (max-width:1120px){
+  #ardidtrade-wireframes .team-spotlight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
   #ardidtrade-wireframes .team-spotlight-grid{grid-template-columns:1fr}
 }
 
@@ -3176,7 +3183,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   const manualPresentationBootId=&#x27;personal-view-&#x27;+Date.now()+&#x27;-&#x27;+Math.random().toString(36).slice(2);
   function extensionDefaults() {
     return {
-      m:{tab:&#x27;personal&#x27;,personalStep:&#x27;terms&#x27;,personalViewRevision:0,asset:&#x27;stocks&#x27;,account:&#x27;main&#x27;,symbol:&#x27;AAPL&#x27;,action:&#x27;buy-open&#x27;,sizeMode:&#x27;quantity&#x27;,quantity:&#x27;10&#x27;,budget:&#x27;3000&#x27;,limit:&#x27;248.20&#x27;,sizePolicy:&#x27;planned&#x27;,quantityPolicy:&#x27;exact&#x27;,dollarBasis:&#x27;order-value&#x27;,stop:&#x27;&#x27;,target:&#x27;&#x27;,note:&#x27;&#x27;,family:&#x27;long-call&#x27;,expiry:&#x27;2026-11-20&#x27;,right:&#x27;Call&#x27;,strike:&#x27;250&#x27;,ratio:&#x27;1&#x27;,optionAction:&#x27;Buy to open&#x27;,optionPrice:&#x27;3.20&#x27;,extraLegs:[],protectionBasis:&#x27;instrument&#x27;,packageType:&#x27;debit&#x27;,scenario:&#x27;current&#x27;,checked:false,reviewed:false,ack:false,modal:&#x27;&#x27;,detail:&#x27;&#x27;,activity:&#x27;orders&#x27;,activityScope:&#x27;all&#x27;,policyScope:&#x27;operator&#x27;,readinessScope:&#x27;operator&#x27;,quantPolicyTab:&#x27;policies&#x27;,teamLaneMode:&#x27;paper&#x27;,teamCard:&#x27;TEAM-AAPL&#x27;,teamExample:&#x27;disabled&#x27;,teamApprovals:{},teamTimerDemo:&#x27;ontime&#x27;,teamTimerBaseTick:0,teamDemoOpen:false,teamJourney:&#x27;lifecycle&#x27;,teamJourneySteps:{},teamPlaybackRuns:{},policyTab:&#x27;limits&#x27;,result:null,orders:[],recovered:{},cancelResults:{},cancelIntents:{},cancelReview:null,closeSource:null,cancelReviewed:false,closeQuantity:&#x27;15&#x27;,walkthrough:false,walkthroughReconciliation:false,notice:&#x27;&#x27;},
+      m:{tab:&#x27;personal&#x27;,personalStep:&#x27;terms&#x27;,personalViewRevision:0,asset:&#x27;stocks&#x27;,account:&#x27;main&#x27;,symbol:&#x27;AAPL&#x27;,action:&#x27;buy-open&#x27;,sizeMode:&#x27;quantity&#x27;,quantity:&#x27;10&#x27;,budget:&#x27;3000&#x27;,limit:&#x27;248.20&#x27;,sizePolicy:&#x27;planned&#x27;,quantityPolicy:&#x27;exact&#x27;,dollarBasis:&#x27;order-value&#x27;,stop:&#x27;&#x27;,target:&#x27;&#x27;,note:&#x27;&#x27;,family:&#x27;long-call&#x27;,expiry:&#x27;2026-11-20&#x27;,right:&#x27;Call&#x27;,strike:&#x27;250&#x27;,ratio:&#x27;1&#x27;,optionAction:&#x27;Buy to open&#x27;,optionPrice:&#x27;3.20&#x27;,extraLegs:[],protectionBasis:&#x27;instrument&#x27;,packageType:&#x27;debit&#x27;,scenario:&#x27;current&#x27;,checked:false,reviewed:false,ack:false,modal:&#x27;&#x27;,detail:&#x27;&#x27;,activity:&#x27;orders&#x27;,activityScope:&#x27;all&#x27;,policyScope:&#x27;operator&#x27;,readinessScope:&#x27;operator&#x27;,quantPolicyTab:&#x27;policies&#x27;,teamLaneMode:&#x27;live&#x27;,teamCard:&#x27;TEAM-NVDA&#x27;,teamExample:&#x27;disabled&#x27;,teamApprovals:{},teamTimerDemo:&#x27;ontime&#x27;,teamTimerBaseTick:0,teamDemoOpen:false,teamJourney:&#x27;lifecycle&#x27;,teamJourneySteps:{},teamPlaybackRuns:{},policyTab:&#x27;limits&#x27;,result:null,orders:[],recovered:{},cancelResults:{},cancelIntents:{},cancelReview:null,closeSource:null,cancelReviewed:false,closeQuantity:&#x27;15&#x27;,walkthrough:false,walkthroughReconciliation:false,notice:&#x27;&#x27;},
       q:{workspace:&#x27;&#x27;,view:&#x27;overview&#x27;,detail:&#x27;&#x27;,symbol:&#x27;SPY&#x27;,horizon:&#x27;Daily · 5 sessions&#x27;,mode:&#x27;instrument&#x27;,optionFilter:&#x27;canonical&#x27;,ran:false,runKind:&#x27;stocks&#x27;,stockRun:&#x27;&#x27;,stockExampleMissing:&#x27;&#x27;,rec:&#x27;REC-SPY&#x27;,aiStatus:&#x27;current&#x27;,aiSource:&#x27;REC-SPY&#x27;,aiContext:&#x27;&#x27;,aiRecords:[],forecast:false,portfolio:&#x27;&#x27;,deskTab:&#x27;overview&#x27;,candidate:&#x27;&#x27;,candidateRecords:{},candidateApproved:false,plan:false,planAI:&#x27;not-requested&#x27;,planAIRecord:null,planAIRecords:[],positionAIRecord:null,positionAIRecords:[],sourceReviewed:false,disclosure:false,stepup:false,sessionStepupValid:true,entryReviewUntil:0,entryPreviewSequence:0,entryPreviewKey:&#x27;&#x27;,previewAt:0,previewKind:&#x27;entry&#x27;,previewAck:false,modal:&#x27;&#x27;,scenario:&#x27;qualified&#x27;,intent:&#x27;&#x27;,intentStatus:&#x27;&#x27;,exitRecords:{},exitStatuses:{},cancelState:&#x27;&#x27;,positionAction:&#x27;&#x27;,positionAssessment:&#x27;&#x27;,control:false,accountControl:false,localControl:false,notice:&#x27;&#x27;,resolutionApproved:false,accountView:&#x27;binding&#x27;,policyView:&#x27;risk&#x27;,adminEditing:false,policyReason:&#x27;&#x27;,policyLimit:&#x27;100&#x27;,policyAcknowledged:false,provision:false,ignored:[],exported:false,membership:&#x27;owner&#x27;,replacing:false,approved:false},
       eventCounter:1, theme:&#x27;auto&#x27;
     };
@@ -3230,7 +3237,7 @@ html&gt;body{padding:0}&lt;/style&gt;
     const path=route.split(&#x27;/&#x27;).filter(Boolean),e=ex(s);
     if(&#x27;/&#x27;+path.join(&#x27;/&#x27;)!==extensionCurrentRoute(s))e.m.cancelReview=null;
     if(path[0]===&#x27;manual-trading&#x27;&amp;&amp;path[1]===&#x27;workspaces&#x27;&amp;&amp;EXTENSION_KIND===&#x27;quant&#x27;){if(path[2]!==&#x27;ws-us&#x27;||path[3]!==&#x27;quant&#x27;){retainQuantScope(e.q);Object.assign(e.q,{workspace:&#x27;&#x27;,portfolio:&#x27;&#x27;,detail:&#x27;&#x27;,modal:&#x27;&#x27;,view:&#x27;overview&#x27;});s.page=&#x27;quant&#x27;;return;}e.q.workspace=&#x27;ws-us&#x27;;e.q.view=&#x27;desk&#x27;;e.q.portfolio=path[4]===&#x27;portfolios&#x27;&amp;&amp;path[5]===&#x27;mq-primary&#x27;?&#x27;mq-primary&#x27;:&#x27;&#x27;;e.q.deskTab=path[6]||&#x27;candidates&#x27;;e.q.detail=path[7]||&#x27;&#x27;;routeQuantToManual(s);}
-    else if(path[0]===&#x27;manual-trading&#x27;) {s.page=&#x27;manual&#x27;;s.entryOpen=false;const rawSeg=path[1]||&#x27;&#x27;;e.m.teamRouteAlias=rawSeg===&#x27;hub&#x27;?&#x27;hub&#x27;:&#x27;&#x27;;e.m.tab=rawSeg===&#x27;hub&#x27;?&#x27;team&#x27;:rawSeg===&#x27;intelligence&#x27;?&#x27;intel&#x27;:([&#x27;personal&#x27;,&#x27;team&#x27;,&#x27;intel&#x27;,&#x27;quant&#x27;,&#x27;activity&#x27;,&#x27;policies&#x27;,&#x27;readiness&#x27;].includes(rawSeg)?rawSeg:&#x27;personal&#x27;);e.m.detail=path[2]||&#x27;&#x27;;if(e.m.tab===&#x27;team&#x27;&amp;&amp;path[2]&amp;&amp;path[2].startsWith(&#x27;SETUP-&#x27;))e.m.hubSetup=path[2];if(e.m.tab===&#x27;team&#x27;&amp;&amp;path[2]===&#x27;live&#x27;){e.m.teamLaneMode=&#x27;live&#x27;;e.m.teamCard=&#x27;TEAM-NVDA&#x27;;}if(e.m.tab===&#x27;team&#x27;&amp;&amp;path[2]===&#x27;paper&#x27;){e.m.teamLaneMode=&#x27;paper&#x27;;e.m.teamCard=&#x27;TEAM-AAPL&#x27;;}if(e.m.tab===&#x27;team&#x27;&amp;&amp;[&#x27;TEAM-NVDA&#x27;,&#x27;TEAM-SOXL&#x27;,&#x27;TEAM-META-EXP&#x27;,&#x27;TEAM-AAPL&#x27;,&#x27;TEAM-ZERO&#x27;,&#x27;TEAM-IWM&#x27;].includes(path[2])){e.m.teamCard=path[2];if([&#x27;TEAM-NVDA&#x27;,&#x27;TEAM-META-EXP&#x27;].includes(path[2]))e.m.teamLaneMode=&#x27;live&#x27;;}if(path[2]===&#x27;quant&#x27;&amp;&amp;EXTENSION_KIND===&#x27;quant&#x27;){e.q.workspace=&#x27;ws-us&#x27;;e.q.view=&#x27;desk&#x27;;e.q.portfolio=path[3]===&#x27;mq-primary&#x27;?&#x27;mq-primary&#x27;:&#x27;&#x27;;e.q.deskTab=path[4]||&#x27;candidates&#x27;;e.q.detail=path[5]||&#x27;&#x27;;routeQuantToManual(s);}}
+    else if(path[0]===&#x27;manual-trading&#x27;) {s.page=&#x27;manual&#x27;;s.entryOpen=false;const rawSeg=path[1]||&#x27;&#x27;;e.m.teamRouteAlias=rawSeg===&#x27;hub&#x27;?&#x27;hub&#x27;:&#x27;&#x27;;e.m.tab=rawSeg===&#x27;hub&#x27;?&#x27;team&#x27;:rawSeg===&#x27;intelligence&#x27;?&#x27;intel&#x27;:([&#x27;personal&#x27;,&#x27;team&#x27;,&#x27;intel&#x27;,&#x27;quant&#x27;,&#x27;activity&#x27;,&#x27;policies&#x27;,&#x27;readiness&#x27;].includes(rawSeg)?rawSeg:&#x27;personal&#x27;);e.m.detail=path[2]||&#x27;&#x27;;if(e.m.tab===&#x27;team&#x27;&amp;&amp;path[2]&amp;&amp;path[2].startsWith(&#x27;SETUP-&#x27;))e.m.hubSetup=path[2];if(e.m.tab===&#x27;team&#x27;&amp;&amp;path[2]===&#x27;live&#x27;){e.m.teamLaneMode=&#x27;live&#x27;;e.m.teamCard=&#x27;TEAM-NVDA&#x27;;}if(e.m.tab===&#x27;team&#x27;&amp;&amp;path[2]===&#x27;paper&#x27;){e.m.teamLaneMode=&#x27;paper&#x27;;e.m.teamCard=&#x27;TEAM-MSFT-PAPER&#x27;;}if(e.m.tab===&#x27;team&#x27;&amp;&amp;[&#x27;TEAM-NVDA&#x27;,&#x27;TEAM-AMD&#x27;,&#x27;TEAM-SOXL&#x27;,&#x27;TEAM-QQQ-OPT&#x27;,&#x27;TEAM-META-EXP&#x27;,&#x27;TEAM-AAPL&#x27;,&#x27;TEAM-IWM&#x27;,&#x27;TEAM-TSLA-REJ&#x27;,&#x27;TEAM-MSFT-PAPER&#x27;,&#x27;TEAM-ZERO&#x27;].includes(path[2])){e.m.teamCard=path[2];if(path[2]===&#x27;TEAM-MSFT-PAPER&#x27;)e.m.teamLaneMode=&#x27;paper&#x27;;else e.m.teamLaneMode=&#x27;live&#x27;;}if(path[2]===&#x27;quant&#x27;&amp;&amp;EXTENSION_KIND===&#x27;quant&#x27;){e.q.workspace=&#x27;ws-us&#x27;;e.q.view=&#x27;desk&#x27;;e.q.portfolio=path[3]===&#x27;mq-primary&#x27;?&#x27;mq-primary&#x27;:&#x27;&#x27;;e.q.deskTab=path[4]||&#x27;candidates&#x27;;e.q.detail=path[5]||&#x27;&#x27;;routeQuantToManual(s);}}
     else if(path[0]===&#x27;quant&#x27;&amp;&amp;EXTENSION_KIND===&#x27;quant&#x27;) {
       s.page=&#x27;quant&#x27;;s.entryOpen=false;
       if(path[1]!==&#x27;workspaces&#x27;){e.q.workspace=&#x27;&#x27;;e.q.detail=&#x27;&#x27;;}
@@ -4169,7 +4176,7 @@ html&gt;body{padding:0}&lt;/style&gt;
   }
 
   function teamEnsureTimerState(m) {
-    if (!m.teamLaneMode) m.teamLaneMode = &#x27;paper&#x27;;
+    if (!m.teamLaneMode) m.teamLaneMode = &#x27;live&#x27;;
     if (!m.teamTimerDemo) m.teamTimerDemo = &#x27;ontime&#x27;;
     if (typeof m.teamTimerBaseTick !== &#x27;number&#x27;) m.teamTimerBaseTick = 0;
   }
@@ -4177,11 +4184,20 @@ html&gt;body{padding:0}&lt;/style&gt;
   function teamCardTimerInfo(m, id) {
     teamEnsureTimerState(m);
     const elapsed = Math.max(0, teamClockTickSec - (m.teamTimerBaseTick || 0));
-    if (id === &#x27;TEAM-AAPL&#x27; || id === &#x27;TEAM-SOXL-AM&#x27;) {
+    if (id === &#x27;TEAM-MSFT-PAPER&#x27;) {
       return { kind: &#x27;paper&#x27;, expired: false, tone: &#x27;good&#x27;, text: &#x27;Paper — automatic (no approval timer)&#x27;, detail: &#x27;Paper rehearsal runs automatically with no human approval step or timer (D34-3).&#x27; };
     }
     if (id === &#x27;TEAM-META-EXP&#x27;) {
       return { kind: &#x27;expired&#x27;, expired: true, tone: &#x27;bad&#x27;, text: &#x27;Expired · too late to arm&#x27;, detail: &#x27;Hard cutoff elapsed or live price crossed $611.20 entry before approval was recorded. Server rejects late approve (EXPIRED/INVALIDATED) — zero arming, zero reservation, zero sends.&#x27; };
+    }
+    if (id === &#x27;TEAM-AMD&#x27;) {
+      const remAmd = 24 - elapsed; // starts at 00:24 (&lt;30s amber!)
+      if (remAmd &gt; 0) {
+        return { kind: &#x27;ontime&#x27;, expired: false, tone: &#x27;warn&#x27;, text: `${teamFormatMmSs(remAmd)} left · 09:46:30 on-time`, detail: &#x27;Under 30s until 09:46:30 ET on-time arm target (amber warning). Hard stock cutoff 12:00 ET.&#x27; };
+      }
+      const remLateAmd = Math.max(0, 8010 + remAmd);
+      if (remLateAmd &lt;= 0) return { kind: &#x27;expired&#x27;, expired: true, tone: &#x27;bad&#x27;, text: &#x27;Expired · too late to arm&#x27;, detail: &#x27;12:00 ET stock hard cutoff passed.&#x27; };
+      return { kind: &#x27;late&#x27;, expired: false, tone: &#x27;warn&#x27;, text: `Late-arm window · expires 12:00 ET (${teamFormatHhMmSs(remLateAmd)})`, detail: &#x27;09:46:30 ET passed; now in stock late-arm backup window until 12:00 ET (LATE_ARM off official track).&#x27; };
     }
     if (id === &#x27;TEAM-SOXL&#x27;) {
       const remLate = Math.max(0, 7998 - elapsed); // 02:13:18 to 12:00 ET
@@ -4189,6 +4205,13 @@ html&gt;body{padding:0}&lt;/style&gt;
         return { kind: &#x27;expired&#x27;, expired: true, tone: &#x27;bad&#x27;, text: &#x27;Expired · too late to arm&#x27;, detail: &#x27;12:00 ET stock hard approval cutoff passed — server fail-closed.&#x27; };
       }
       return { kind: &#x27;late&#x27;, expired: false, tone: &#x27;warn&#x27;, text: `Late-arm window · expires 12:00 ET (${teamFormatHhMmSs(remLate)})`, detail: &#x27;Past 09:46:30 ET on-time arm target; within allowed stock late-arm backup window to 12:00 ET (LATE_ARM off official track).&#x27; };
+    }
+    if (id === &#x27;TEAM-QQQ-OPT&#x27;) {
+      const remOpt = Math.max(0, 13692 - elapsed); // 03:48:12 to 14:30 ET
+      if (remOpt &lt;= 0) {
+        return { kind: &#x27;expired&#x27;, expired: true, tone: &#x27;bad&#x27;, text: &#x27;Expired · too late to arm&#x27;, detail: &#x27;14:30 ET option hard approval cutoff passed — server fail-closed.&#x27; };
+      }
+      return { kind: &#x27;option&#x27;, expired: false, tone: remOpt &lt; 300 ? &#x27;warn&#x27; : &#x27;&#x27;, text: `Option cutoff · expires 14:30 ET (${teamFormatHhMmSs(remOpt)})`, detail: &#x27;1-contract option cap · local ThetaData :25504 · 14:30 ET hard approval cutoff (valid_until_utc) · D18 15:35 ET cutover.&#x27; };
     }
     if (id === &#x27;TEAM-NVDA&#x27;) {
       const mode = m.teamTimerDemo || &#x27;ontime&#x27;;
@@ -4237,6 +4260,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         if (info.expired) {
           document.querySelectorAll(`[data-team-approve-id=&quot;${id}&quot;]`).forEach(btn =&gt; {
             btn.disabled = true;
+            btn.classList.add(&#x27;team-approve-disabled&#x27;);
           });
         }
       });
@@ -4245,38 +4269,33 @@ html&gt;body{padding:0}&lt;/style&gt;
 
   function manualTeamModeSwitch(m) {
     teamEnsureTimerState(m);
-    const isPaper = m.teamLaneMode !== &#x27;live&#x27;;
+    const isPaper = m.teamLaneMode === &#x27;paper&#x27;;
     const pending = manualTeamPendingCount(m);
-    return `&lt;div class=&quot;team-mode-bar&quot; role=&quot;region&quot; aria-label=&quot;TEAM Paper versus Live lane switch&quot;&gt;
+    return `&lt;div class=&quot;team-mode-bar&quot; role=&quot;region&quot; aria-label=&quot;TEAM Live versus Paper lane switch&quot;&gt;
       &lt;div class=&quot;team-mode-switch&quot; role=&quot;tablist&quot; aria-label=&quot;TEAM execution lane&quot;&gt;
-        &lt;button type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;${isPaper ? &#x27;true&#x27; : &#x27;false&#x27;}&quot; class=&quot;team-mode-btn cursor-interaction${isPaper ? &#x27; is-active-paper&#x27; : &#x27;&#x27;}&quot; data-ex-action=&quot;m-team-mode&quot; data-ex-value=&quot;paper&quot;&gt;Paper — automatic (default)&lt;/button&gt;
-        &lt;button type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;${!isPaper ? &#x27;true&#x27; : &#x27;false&#x27;}&quot; class=&quot;team-mode-btn cursor-interaction${!isPaper ? &#x27; is-active-live&#x27; : &#x27;&#x27;}&quot; data-ex-action=&quot;m-team-mode&quot; data-ex-value=&quot;live&quot;&gt;Live — per-trade approval (D34)${pending ? ` &lt;span class=&quot;team-mode-pill-count&quot;&gt;${pending} waiting&lt;/span&gt;` : &#x27;&#x27;}&lt;/button&gt;
+        &lt;button type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;${!isPaper ? &#x27;true&#x27; : &#x27;false&#x27;}&quot; class=&quot;team-mode-btn cursor-interaction${!isPaper ? &#x27; is-active-live&#x27; : &#x27;&#x27;}&quot; data-ex-action=&quot;m-team-mode&quot; data-ex-value=&quot;live&quot;&gt;Live — per-trade approval + timer (D34)${pending ? ` &lt;span class=&quot;team-mode-pill-count&quot;&gt;${pending} waiting&lt;/span&gt;` : &#x27;&#x27;}&lt;/button&gt;
+        &lt;button type=&quot;button&quot; role=&quot;tab&quot; aria-selected=&quot;${isPaper ? &#x27;true&#x27; : &#x27;false&#x27;}&quot; class=&quot;team-mode-btn cursor-interaction${isPaper ? &#x27; is-active-paper&#x27; : &#x27;&#x27;}&quot; data-ex-action=&quot;m-team-mode&quot; data-ex-value=&quot;paper&quot;&gt;Paper — automatic (no approval timer)&lt;/button&gt;
       &lt;/div&gt;
       &lt;div class=&quot;at-inline&quot;&gt;
         ${isPaper
-          ? `${exBadge(&#x27;Paper — automatic (no approval timer)&#x27;,&#x27;good&#x27;)}${exButton(&#x27;Preview Live D34 approval &amp; timer →&#x27;,&#x27;m-team-mode&#x27;,&#x27;live&#x27;)}`
-          : `${exBadge(&#x27;LIVE D34 · Server-authoritative timer&#x27;,&#x27;warn&#x27;)}${exBadge(&#x27;Paper stays automatic (no timer)&#x27;,&#x27;good&#x27;)}`}
+          ? `${exBadge(&#x27;Paper — automatic (no approval timer)&#x27;,&#x27;good&#x27;)}${exButton(&#x27;Switch to Live D34 mockup →&#x27;,&#x27;m-team-mode&#x27;,&#x27;live&#x27;,true)}`
+          : `${exBadge(&#x27;LIVE D34 · All states mocked&#x27;,&#x27;warn&#x27;)}${exBadge(&#x27;Paper stays automatic (no timer)&#x27;,&#x27;good&#x27;)}`}
       &lt;/div&gt;
     &lt;/div&gt;`;
   }
 
   function manualTeamApprovalSpotlight(m) {
     teamEnsureTimerState(m);
-    if (m.teamLaneMode !== &#x27;live&#x27;) return &#x27;&#x27;;
-    const nvdaSt = manualTeamApproval(m, &#x27;TEAM-NVDA&#x27;);
-    const soxlSt = manualTeamApproval(m, &#x27;TEAM-SOXL&#x27;);
-    const nvdaInfo = teamCardTimerInfo(m, &#x27;TEAM-NVDA&#x27;);
-    const soxlInfo = teamCardTimerInfo(m, &#x27;TEAM-SOXL&#x27;);
-    const metaInfo = teamCardTimerInfo(m, &#x27;TEAM-META-EXP&#x27;);
-    const pendingActive = [
-      nvdaSt === &#x27;pending&#x27; &amp;&amp; !nvdaInfo.expired ? &#x27;TEAM-NVDA&#x27; : null,
-      soxlSt === &#x27;pending&#x27; &amp;&amp; !soxlInfo.expired ? &#x27;TEAM-SOXL&#x27; : null
-    ].filter(Boolean);
+    if (m.teamLaneMode === &#x27;paper&#x27;) return &#x27;&#x27;;
+    const liveQueueIds = [&#x27;TEAM-NVDA&#x27;, &#x27;TEAM-AMD&#x27;, &#x27;TEAM-SOXL&#x27;, &#x27;TEAM-QQQ-OPT&#x27;];
+    const pendingActive = liveQueueIds.filter(id =&gt; manualTeamApproval(m, id) === &#x27;pending&#x27; &amp;&amp; !teamCardTimerInfo(m, id).expired);
 
-    const cardBox = (id, title, sub, sides, info, status) =&gt; {
+    const cardBox = (id, title, sub, sides) =&gt; {
+      const status = manualTeamApproval(m, id);
+      const info = teamCardTimerInfo(m, id);
       const isPending = status === &#x27;pending&#x27; &amp;&amp; !info.expired;
       const isExp = info.expired || status === &#x27;expired&#x27;;
-      const cls = isPending ? &#x27;is-pending&#x27; : isExp ? &#x27;is-expired&#x27; : &#x27;&#x27;;
+      const cls = isPending ? &#x27;is-pending&#x27; : isExp ? &#x27;is-expired&#x27; : &#x27;is-decided&#x27;;
       const headerTag = isPending
         ? `&lt;span class=&quot;team-wait-tag&quot;&gt;● Waiting for approval&lt;/span&gt;`
         : isExp
@@ -4315,11 +4334,16 @@ html&gt;body{padding:0}&lt;/style&gt;
     };
 
     const previewToggle = `&lt;div class=&quot;team-timer-preview-bar&quot;&gt;
-      &lt;span&gt;&lt;strong&gt;Preview NVDA live timer state:&lt;/strong&gt;&lt;/span&gt;
-      ${exButton(&#x27;01:12 on-time (neutral)&#x27;, &#x27;m-team-timer-demo&#x27;, &#x27;ontime&#x27;, m.teamTimerDemo === &#x27;ontime&#x27;)}
-      ${exButton(&#x27;00:24 (&lt;30s amber)&#x27;, &#x27;m-team-timer-demo&#x27;, &#x27;under30&#x27;, m.teamTimerDemo === &#x27;under30&#x27;)}
-      ${exButton(&#x27;Late-arm (12:00 ET)&#x27;, &#x27;m-team-timer-demo&#x27;, &#x27;late&#x27;, m.teamTimerDemo === &#x27;late&#x27;)}
-      ${exButton(&#x27;Expired / price crossed&#x27;, &#x27;m-team-timer-demo&#x27;, &#x27;expired&#x27;, m.teamTimerDemo === &#x27;expired&#x27;)}
+      &lt;div class=&quot;at-inline&quot;&gt;
+        &lt;span&gt;&lt;strong&gt;Preview NVDA timer state:&lt;/strong&gt;&lt;/span&gt;
+        ${exButton(&#x27;01:12 on-time (neutral)&#x27;, &#x27;m-team-timer-demo&#x27;, &#x27;ontime&#x27;, m.teamTimerDemo === &#x27;ontime&#x27;)}
+        ${exButton(&#x27;00:24 (&lt;30s amber)&#x27;, &#x27;m-team-timer-demo&#x27;, &#x27;under30&#x27;, m.teamTimerDemo === &#x27;under30&#x27;)}
+        ${exButton(&#x27;Late-arm (12:00 ET)&#x27;, &#x27;m-team-timer-demo&#x27;, &#x27;late&#x27;, m.teamTimerDemo === &#x27;late&#x27;)}
+        ${exButton(&#x27;Expired / price crossed&#x27;, &#x27;m-team-timer-demo&#x27;, &#x27;expired&#x27;, m.teamTimerDemo === &#x27;expired&#x27;)}
+      &lt;/div&gt;
+      &lt;div class=&quot;at-inline&quot;&gt;
+        ${exButton(&#x27;Reset mock approvals&#x27;, &#x27;m-team-reset-mock&#x27;, &#x27;&#x27;)}
+      &lt;/div&gt;
     &lt;/div&gt;`;
 
     return `&lt;section class=&quot;team-approval-spotlight${pendingActive.length ? &#x27;&#x27; : &#x27; is-clear&#x27;}&quot; aria-label=&quot;LIVE TEAM cards waiting for your approval&quot;&gt;
@@ -4329,15 +4353,17 @@ html&gt;body{padding:0}&lt;/style&gt;
           &lt;span&gt;${pendingActive.length ? `ACTION NEEDED · ${pendingActive.length} LIVE TEAM card${pendingActive.length &gt; 1 ? &#x27;s&#x27; : &#x27;&#x27;} waiting for your approval (D34)` : &#x27;All actionable LIVE TEAM cards decided&#x27;}&lt;/span&gt;
         &lt;/div&gt;
         &lt;div class=&quot;at-inline&quot;&gt;
-          ${exBadge(&#x27;LIVE ONLY · Server-authoritative timer&#x27;, &#x27;warn&#x27;)}
+          ${exBadge(&#x27;LIVE ONLY · Server-authoritative timer (D34-4)&#x27;, &#x27;warn&#x27;)}
           ${exBadge(&#x27;Paper — automatic (no approval timer)&#x27;, &#x27;good&#x27;)}
         &lt;/div&gt;
       &lt;/div&gt;
-      &lt;div class=&quot;ex-small&quot;&gt;Only &lt;strong&gt;LIVE TEAM_CARD&lt;/strong&gt; entries require Approve/Reject before arming (on-time target &lt;strong&gt;09:46:30 ET&lt;/strong&gt;; hard cutoff &lt;code&gt;valid_until_utc&lt;/code&gt; &lt;strong&gt;12:00 ET&lt;/strong&gt; stocks / &lt;strong&gt;14:30 ET&lt;/strong&gt; options). Paper cards run automatically with no approval step or timer. Fail closed: server rejects any late approve click if cutoff passed or live price crossed/invalidated the setup (zero arming, zero reservation, zero sends).&lt;/div&gt;
+      &lt;div class=&quot;ex-small&quot;&gt;Complete interactive mockup of every &lt;strong&gt;LIVE TEAM_CARD&lt;/strong&gt; approval timer state: on-time neutral (&lt;code&gt;01:12&lt;/code&gt; → amber &lt;code&gt;&amp;lt; 30s&lt;/code&gt;), stock late-arm (&lt;code&gt;12:00 ET&lt;/code&gt;), option cutoff (&lt;code&gt;14:30 ET&lt;/code&gt;), and server fail-closed expired/invalidated (zero arming, zero reservation, zero sends). Already-approved, rejected, and paper-automatic cards appear directly below in &lt;strong&gt;Today’s TEAM cards&lt;/strong&gt;.&lt;/div&gt;
       &lt;div class=&quot;team-spotlight-grid&quot;&gt;
-        ${cardBox(&#x27;TEAM-NVDA&#x27;, &#x27;NVDA · r1 (LIVE · OR15 Stock)&#x27;, &#x27;TR-TEAM-NVDA-001 · hash 7a19…c40e · valid_until 12:00 ET&#x27;, &#x27;Long 6 (BID ≥ $135.80 · stop ≤ $134.30) | Short 6 (BID ≤ $134.50 · stop ≥ $136.00) · Trail/no-target + 2-close FB&#x27;, nvdaInfo, nvdaSt)}
-        ${cardBox(&#x27;TEAM-SOXL&#x27;, &#x27;SOXL · r2 (LIVE · Late-Arm Stock)&#x27;, &#x27;TR-TEAM-SOXL-002 · hash 9c41…e07a · valid_until 12:00 ET&#x27;, &#x27;Long 5 (BID ≥ $23.40 · stop ≤ $22.90) | Short 5 (BID ≤ $22.60 · stop ≥ $23.10) · Trail/no-target + 2-close FB&#x27;, soxlInfo, soxlSt)}
-        ${cardBox(&#x27;TEAM-META-EXP&#x27;, &#x27;META · r1 (LIVE · Example Expired)&#x27;, &#x27;TR-TEAM-META-001 · hash 4e82…19ab · cutoff / price crossed&#x27;, &#x27;Long 4 (BID ≥ $611.20 · stop ≤ $607.50) · Price crossed / cutoff elapsed before approval → EXPIRED/INVALIDATED&#x27;, metaInfo, &#x27;expired&#x27;)}
+        ${cardBox(&#x27;TEAM-NVDA&#x27;, &#x27;NVDA · r1 (LIVE · On-Time Stock)&#x27;, &#x27;TR-TEAM-NVDA-001 · hash 7a19…c40e · cutoff 12:00 ET&#x27;, &#x27;Long 6 (BID ≥ $135.80 · stop ≤ $134.30) | Short 6 (BID ≤ $134.50 · stop ≥ $136.00) · Risk -$9.00 · Trail/no-target + 2-close FB&#x27;)}
+        ${cardBox(&#x27;TEAM-AMD&#x27;, &#x27;AMD · r1 (LIVE · Urgent &lt;30s Stock)&#x27;, &#x27;TR-TEAM-AMD-001 · hash 2f04…88d1 · cutoff 12:00 ET&#x27;, &#x27;Short 12 (BID ≤ $131.00 · limit ≥ $130.95 · stop ≥ $132.40) · Risk -$17.40 · Trail/no-target + 2-close FB · Shortable + SSR PASS&#x27;)}
+        ${cardBox(&#x27;TEAM-SOXL&#x27;, &#x27;SOXL · r2 (LIVE · Late-Arm Stock)&#x27;, &#x27;TR-TEAM-SOXL-002 · hash 9c41…e07a · cutoff 12:00 ET&#x27;, &#x27;Long 5 (BID ≥ $23.40 · stop ≤ $22.90) | Short 5 (BID ≤ $22.60 · stop ≥ $23.10) · LATE_ARM backup window (off official track)&#x27;)}
+        ${cardBox(&#x27;TEAM-QQQ-OPT&#x27;, &#x27;QQQ 517P · r1 (LIVE · 1-Ct Option)&#x27;, &#x27;TR-TEAM-QQQ-001 · hash 6d72…b11e · cutoff 14:30 ET&#x27;, &#x27;Long 1 ct QQQ 0DTE 517P (underlying ≤ $517.80 · max debit $1.65 · stop ≤ $1.15 · Theta :25504 · D18 15:35 ET cutover)&#x27;)}
+        ${cardBox(&#x27;TEAM-META-EXP&#x27;, &#x27;META · r1 (LIVE · Expired / Price Crossed)&#x27;, &#x27;TR-TEAM-META-001 · hash 4e82…19ab · EXPIRED/INVALIDATED&#x27;, &#x27;Long 4 (BID ≥ $611.20 · stop ≤ $607.50) · Hard cutoff passed or live price crossed before approval → Approve disabled, zero sends&#x27;)}
       &lt;/div&gt;
       ${previewToggle}
     &lt;/section&gt;`;
@@ -4345,39 +4371,56 @@ html&gt;body{padding:0}&lt;/style&gt;
 
   function manualTeam(m) {
     teamEnsureTimerState(m);
-    const isPaper=m.teamLaneMode!==&#x27;live&#x27;,monitor=manualTeamMonitor(m),ready=monitor.enabled;
+    const isPaper=m.teamLaneMode===&#x27;paper&#x27;,monitor=manualTeamMonitor(m),ready=monitor.enabled;
     const topAlert=isPaper
       ? exAlert(&#x27;&lt;strong&gt;Paper — automatic (no approval step or timer, D34-3).&lt;/strong&gt; The 8 Grok bots publish, stamp, arm, and execute paper TEAM_CARDs automatically with trail/no-target + two-close failed-breakout exits (&lt;code&gt;fb_confirm_closes: 2&lt;/code&gt;), 30-min time stop, 12:00 ET cutoff, and 15:15 ET flatten. Switch to &lt;strong&gt;Live (D34)&lt;/strong&gt; below to inspect live per-trade Approve/Reject cards and countdown timers. &lt;strong&gt;Team Hub below is read-only advisory (D35 / UI-INT-03).&lt;/strong&gt;&#x27;,&#x27;positive&#x27;,&#x27;workflow&#x27;)
-      : exAlert(&#x27;&lt;strong&gt;Live — per-trade Approve/Reject with server-authoritative approval timer (D34-1).&lt;/strong&gt; Every pending LIVE card carries an on-time arm target (&lt;strong&gt;09:46:30 ET&lt;/strong&gt;) and hard cutoff (&lt;code&gt;valid_until_utc&lt;/code&gt; &lt;strong&gt;12:00 ET&lt;/strong&gt; stocks / &lt;strong&gt;14:30 ET&lt;/strong&gt; options). Paper cards stay automatic with no approval timer. &lt;strong&gt;Team Hub below is read-only advisory (D35 / UI-INT-03).&lt;/strong&gt;&#x27;,&#x27;warning&#x27;,&#x27;workflow&#x27;);
+      : exAlert(&#x27;&lt;strong&gt;Live — per-trade Approve/Reject with server-authoritative approval timer (D34-1 / D34-4).&lt;/strong&gt; All states are mocked below: waiting-for-approval cards with live timers (&lt;code&gt;09:46:30 ET&lt;/code&gt; on-time, &lt;code&gt;&amp;lt; 30s&lt;/code&gt; amber, &lt;code&gt;12:00 ET&lt;/code&gt; stock late-arm, &lt;code&gt;14:30 ET&lt;/code&gt; option cutoff), expired fail-closed, already-approved working/closed, rejected, and paper-automatic reference. &lt;strong&gt;Team Hub below is read-only advisory (D35 / UI-INT-03).&lt;/strong&gt;&#x27;,&#x27;warning&#x27;,&#x27;workflow&#x27;);
     const paperRows=[
+      [&#x27;TEAM-MSFT-PAPER&#x27;,&#x27;MSFT · r1&#x27;,&#x27;Long 5 · short 0&#x27;,&#x27;Paper — automatic (no approval timer)&#x27;,&#x27;Armed 09:46:04 ET (official track) · watching trigger&#x27;],
       [&#x27;TEAM-AAPL&#x27;,&#x27;AAPL · r3&#x27;,&#x27;Long 8 · short 0&#x27;,&#x27;Paper — automatic (no approval timer)&#x27;,manualTeamOwned(m)+&#x27; filled · &#x27;+manualOrderList(m).find(row=&gt;row.id===&#x27;TEAM-AAPL-003&#x27;).remaining+&#x27; working&#x27;],
-      [&#x27;TEAM-NVDA&#x27;,&#x27;NVDA · r1&#x27;,&#x27;Long 6 · short 6&#x27;,&#x27;Paper — automatic (no approval timer)&#x27;,&#x27;Armed 09:46:08 ET (official track) · watching trigger&#x27;],
+      [&#x27;TEAM-NVDA&#x27;,&#x27;NVDA · r1&#x27;,&#x27;Long 6 · short 6&#x27;,&#x27;Paper — automatic (no approval timer)&#x27;,&#x27;Armed 09:46:08 ET (official track) · watching alternatives&#x27;],
       [&#x27;TEAM-SOXL&#x27;,&#x27;SOXL · r2&#x27;,&#x27;Long 5 · short 5&#x27;,&#x27;Paper — automatic (no approval timer)&#x27;,&#x27;Armed 10:14 ET · LATE_ARM (off official track) · watching alternatives&#x27;],
-      [&#x27;TEAM-IWM&#x27;,&#x27;IWM · r1&#x27;,&#x27;Long 1 call debit vertical · short 0&#x27;,&#x27;Paper — automatic (no approval timer)&#x27;,&#x27;NOT_ARMED · package/0DTE capability unqualified&#x27;],
       [&#x27;TEAM-SOXL-AM&#x27;,&#x27;SOXL · r1 (earlier card)&#x27;,&#x27;Long 5 · short 0&#x27;,&#x27;Paper — automatic (no approval timer)&#x27;,&#x27;Closed on 1R trail (no target) · LATE_ARM · official track excluded&#x27;],
       [&#x27;TEAM-ZERO&#x27;,&#x27;QQQ · r1&#x27;,&#x27;Long 0 · short 0&#x27;,&#x27;Not applicable · all-zero card&#x27;,&#x27;NOT_ARMED · not watched&#x27;]
     ].map(([id,name,alts,modeLbl,state])=&gt;`&lt;tr class=&quot;${id===&#x27;TEAM-ZERO&#x27;?&#x27;&#x27;:&#x27;team-row-paper&#x27;}&quot;&gt;&lt;td&gt;${id===&#x27;TEAM-SOXL-AM&#x27;?exLink(name,&#x27;m-order&#x27;,&#x27;TEAM-SOXL-LATE&#x27;):exLink(name,&#x27;m-team-card&#x27;,id)}&lt;div class=&quot;ex-small&quot;&gt;${id} · ${esc(manualTeamCardRecords[id]?.trade||&#x27;TR-TEAM-SOXL-001&#x27;)}&lt;/div&gt;&lt;/td&gt;&lt;td&gt;${alts}&lt;/td&gt;&lt;td&gt;${id===&#x27;TEAM-ZERO&#x27;?exTagState(modeLbl):exBadge(modeLbl,&#x27;good&#x27;)}&lt;/td&gt;&lt;td&gt;${exTagState(state)}&lt;/td&gt;&lt;td&gt;${id===&#x27;TEAM-SOXL-AM&#x27;?exLink(&#x27;Inspect entry&#x27;,&#x27;m-order&#x27;,&#x27;TEAM-SOXL-LATE&#x27;):exLink(&#x27;Inspect&#x27;,&#x27;m-team-card&#x27;,id)}&lt;/td&gt;&lt;/tr&gt;`).join(&#x27;&#x27;);
+    const liveStateOf=(id,fallback)=&gt;{
+      const st=manualTeamApproval(m,id),ti=teamCardTimerInfo(m,id);
+      if(st===&#x27;approved&#x27;)return id===&#x27;TEAM-SOXL&#x27;?&#x27;Approved · LATE_ARM armed (off official track)&#x27;:id===&#x27;TEAM-QQQ-OPT&#x27;?&#x27;Approved · 1-ct option armed (cutoff 14:30 ET)&#x27;:&#x27;Approved · on-time armed (≤ 09:46:30 ET)&#x27;;
+      if(st===&#x27;rejected&#x27;)return &#x27;Rejected · NOT_ARMED · zero sends&#x27;;
+      if(ti.expired)return &#x27;EXPIRED / INVALIDATED · zero arming / zero sends&#x27;;
+      return fallback;
+    };
     const liveRows=[
-      [&#x27;TEAM-NVDA&#x27;,&#x27;NVDA · r1 · LIVE&#x27;,&#x27;Long 6 · short 6&#x27;,manualTeamApproval(m,&#x27;TEAM-NVDA&#x27;)===&#x27;approved&#x27;?&#x27;Approved · on-time armed (≤ 09:46:30)&#x27;:manualTeamApproval(m,&#x27;TEAM-NVDA&#x27;)===&#x27;rejected&#x27;?&#x27;Rejected · NOT_ARMED&#x27;:teamCardTimerInfo(m,&#x27;TEAM-NVDA&#x27;).expired?&#x27;EXPIRED · zero arming / zero sends&#x27;:&#x27;WAITING FOR APPROVAL · not armed&#x27;],
-      [&#x27;TEAM-SOXL&#x27;,&#x27;SOXL · r2 · LIVE&#x27;,&#x27;Long 5 · short 5&#x27;,monitor.longState],
+      [&#x27;TEAM-NVDA&#x27;,&#x27;NVDA · r1 · LIVE&#x27;,&#x27;Long 6 · short 6&#x27;,liveStateOf(&#x27;TEAM-NVDA&#x27;,&#x27;WAITING FOR APPROVAL · on-time window&#x27;)],
+      [&#x27;TEAM-AMD&#x27;,&#x27;AMD · r1 · LIVE&#x27;,&#x27;Long 0 · short 12&#x27;,liveStateOf(&#x27;TEAM-AMD&#x27;,&#x27;WAITING FOR APPROVAL · &lt;30s urgent&#x27;)],
+      [&#x27;TEAM-SOXL&#x27;,&#x27;SOXL · r2 · LIVE&#x27;,&#x27;Long 5 · short 5&#x27;,liveStateOf(&#x27;TEAM-SOXL&#x27;,&#x27;WAITING FOR APPROVAL · LATE_ARM window&#x27;)],
+      [&#x27;TEAM-QQQ-OPT&#x27;,&#x27;QQQ 517P · r1 · LIVE Option&#x27;,&#x27;Long 1 put (0DTE)&#x27;,liveStateOf(&#x27;TEAM-QQQ-OPT&#x27;,&#x27;WAITING FOR APPROVAL · 14:30 ET cutoff&#x27;)],
       [&#x27;TEAM-META-EXP&#x27;,&#x27;META · r1 · LIVE&#x27;,&#x27;Long 4 · short 0&#x27;,&#x27;EXPIRED / INVALIDATED · zero arming, zero reservation, zero sends&#x27;],
-      [&#x27;TEAM-AAPL&#x27;,&#x27;AAPL · r3 · Paper&#x27;,&#x27;Long 8 · short 0&#x27;,manualTeamOwned(m)+&#x27; filled · &#x27;+manualOrderList(m).find(row=&gt;row.id===&#x27;TEAM-AAPL-003&#x27;).remaining+&#x27; working&#x27;],
-      [&#x27;TEAM-IWM&#x27;,&#x27;IWM · r1 · LIVE Option&#x27;,&#x27;Long 1 call debit vertical · short 0&#x27;,&#x27;Approved · NOT_ARMED · package/0DTE unqualified (14:30 ET cutoff)&#x27;],
-      [&#x27;TEAM-SOXL-AM&#x27;,&#x27;SOXL · r1 · Paper&#x27;,&#x27;Long 5 · short 0&#x27;,&#x27;Closed on 1R trail (no target) · LATE_ARM · official track excluded&#x27;],
-      [&#x27;TEAM-ZERO&#x27;,&#x27;QQQ · r1&#x27;,&#x27;Long 0 · short 0&#x27;,&#x27;NOT_ARMED · not watched&#x27;]
+      [&#x27;TEAM-AAPL&#x27;,&#x27;AAPL · r3 · LIVE Approved&#x27;,&#x27;Long 8 · short 0&#x27;,manualTeamOwned(m)+&#x27; filled · &#x27;+manualOrderList(m).find(row=&gt;row.id===&#x27;TEAM-AAPL-003&#x27;).remaining+&#x27; working · 1R trail + 2-close FB&#x27;],
+      [&#x27;TEAM-IWM&#x27;,&#x27;IWM · r1 · LIVE Option Approved&#x27;,&#x27;Long 1 call vertical&#x27;,&#x27;Approved · NOT_ARMED · package/0DTE unqualified (14:30 ET cutoff)&#x27;],
+      [&#x27;TEAM-SOXL-AM&#x27;,&#x27;SOXL · r1 · Earlier Approved&#x27;,&#x27;Long 5 · short 0&#x27;,&#x27;Closed on 1R trail (no target) · LATE_ARM · official track excluded&#x27;],
+      [&#x27;TEAM-TSLA-REJ&#x27;,&#x27;TSLA · r1 · LIVE Rejected&#x27;,&#x27;Long 0 · short 4&#x27;,&#x27;Rejected · NOT_ARMED · zero reservation · zero sends&#x27;],
+      [&#x27;TEAM-MSFT-PAPER&#x27;,&#x27;MSFT · r1 · Paper&#x27;,&#x27;Long 5 · short 0&#x27;,&#x27;Armed 09:46:04 ET automatically (official track · D34-3)&#x27;],
+      [&#x27;TEAM-ZERO&#x27;,&#x27;QQQ · r1 · All-Zero&#x27;,&#x27;Long 0 · short 0&#x27;,&#x27;NOT_ARMED · not watched&#x27;]
     ].map(([id,name,alts,state])=&gt;{
       const st=manualTeamApproval(m,id),tinfo=teamCardTimerInfo(m,id);
       const isWait=st===&#x27;pending&#x27;&amp;&amp;!tinfo.expired;
       const isExp=st===&#x27;expired&#x27;||tinfo.expired;
-      const isPaperRow=id===&#x27;TEAM-AAPL&#x27;||id===&#x27;TEAM-SOXL-AM&#x27;;
-      const rowCls=isWait?&#x27; class=&quot;team-row-pending&quot;&#x27;:isExp?&#x27; class=&quot;team-row-expired&quot;&#x27;:isPaperRow?&#x27; class=&quot;team-row-paper&quot;&#x27;:&#x27;&#x27;;
+      const isPaperRow=st===&#x27;paper-auto&#x27;;
+      const isApproved=st===&#x27;approved&#x27;;
+      const isRejected=st===&#x27;rejected&#x27;;
+      const rowCls=isWait?&#x27; class=&quot;team-row-pending&quot;&#x27;:isExp?&#x27; class=&quot;team-row-expired&quot;&#x27;:isPaperRow?&#x27; class=&quot;team-row-paper&quot;&#x27;:isApproved?&#x27; class=&quot;team-row-approved&quot;&#x27;:isRejected?&#x27; class=&quot;team-row-rejected&quot;&#x27;:&#x27;&#x27;;
       const approvalCell=isPaperRow
         ? exBadge(&#x27;Paper — automatic (no approval timer)&#x27;,&#x27;good&#x27;)
         : isWait
           ? `&lt;div class=&quot;ex-stack&quot; style=&quot;gap:4px&quot;&gt;&lt;span class=&quot;team-wait-tag&quot;&gt;● Waiting for approval&lt;/span&gt;${teamRenderTimerPill(m,id)}&lt;/div&gt;`
           : isExp
             ? teamRenderTimerPill(m,id)
-            : exTagState(manualTeamApprovalLabel(m,id));
+            : isApproved
+              ? exBadge(manualTeamApprovalLabel(m,id),&#x27;good&#x27;)
+              : isRejected
+                ? exBadge(manualTeamApprovalLabel(m,id),&#x27;&#x27;)
+                : exTagState(manualTeamApprovalLabel(m,id));
       const actionCell=id===&#x27;TEAM-SOXL-AM&#x27;
         ? exLink(&#x27;Inspect entry&#x27;,&#x27;m-order&#x27;,&#x27;TEAM-SOXL-LATE&#x27;)
         : isWait
@@ -4389,51 +4432,91 @@ html&gt;body{padding:0}&lt;/style&gt;
     }).join(&#x27;&#x27;);
     const cardsTable=isPaper
       ? panel(&#x27;Today’s TEAM cards · Paper (Automatic)&#x27;,exTable(&#x27;TEAM immutable cards&#x27;,[&#x27;Card / revision&#x27;,&#x27;Alternatives&#x27;,&#x27;Execution mode&#x27;,&#x27;Current state&#x27;,&#x27;&#x27;],paperRows),&#x27;Paper mode: automatic execution with NO approval column, NO Approve/Reject buttons, and NO countdown timer (D34-3)&#x27;)
-      : panel(&#x27;Today’s TEAM cards · Live (D34 Approval + Countdown Timer)&#x27;,exTable(&#x27;TEAM immutable cards&#x27;,[&#x27;Card / lane&#x27;,&#x27;Alternatives&#x27;,&#x27;Your approval / live timer&#x27;,&#x27;Current state&#x27;,&#x27;Action&#x27;],liveRows),&#x27;LIVE pending rows are highlighted in amber with live server-authoritative countdown pills · Paper reference rows stay automatic with no timer&#x27;);
+      : panel(&#x27;Today’s TEAM cards · All Mocked Lifecycle States (Live D34)&#x27;,exTable(&#x27;TEAM immutable cards&#x27;,[&#x27;Card / lane&#x27;,&#x27;Alternatives&#x27;,&#x27;Your approval / live timer&#x27;,&#x27;Current state&#x27;,&#x27;Action&#x27;],liveRows),&#x27;Amber = waiting for approval (live timer) · Red = expired (Approve disabled) · Teal = already approved · Slate = rejected · Green = paper automatic (no timer)&#x27;);
     return `${topAlert}${manualTeamModeSwitch(m)}${manualTeamApprovalSpotlight(m)}
       &lt;div class=&quot;ex-grid&quot;&gt;&lt;div class=&quot;ex-stack&quot;&gt;${cardsTable}${manualTeamCard(m)}&lt;/div&gt;
-      &lt;div class=&quot;ex-stack&quot;&gt;${panel(&#x27;Controls &amp; attention&#x27;,`&lt;div class=&quot;ex-body ex-stack&quot;&gt;${exFacts([[&#x27;Paper mode (D34-3)&#x27;,&#x27;Automatic — no human approval step; 8 Grok bots publish, stamp, arm, and exit automatically&#x27;],[&#x27;Live mode (D34-1)&#x27;,isPaper?&#x27;Per-trade Approve/Reject + live timer applies in LIVE mode only (switch to Live above to inspect)&#x27;:&#x27;Per-trade Approve or Reject each stamped card · &#x27;+monitor.label],[&#x27;TEAM stock exits&#x27;,&#x27;Trail / no-target: stop required, no target_price, BE at +1R, 1R trail, two-close failed-breakout exit (fb_confirm_closes: 2), 30-min time stop, 15:15 ET flatten&#x27;],[&#x27;AAPL position&#x27;,manualTeamOwned(m)+&#x27; attributable long shares · trail/no-target + 2-close FB arbiter&#x27;],[&#x27;Short requirements&#x27;,&#x27;No TEAM application HTB check — shortable PASS + SSR PASS only (Hub LD-1 HTB block applies to Personal shorts only)&#x27;],[&#x27;Financial ledger&#x27;,&#x27;All outcomes retained; LATE_ARM (09:46:31–12:00 ET) is only an official-reporting exclusion&#x27;]])}&lt;p class=&quot;ex-small&quot;&gt;Only actions permitted for the authenticated role appear in the implementation. The 8 Grok bots (Teal, Purple, Orange, Red, Gold, Pink, Yellow, White) run paper TEAM_CARD automatically with no approval step (D34-3). Team Hub controls below are read-only advisory (D35).&lt;/p&gt;&lt;/div&gt;`,&#x27;No installed settings or broker qualification implied&#x27;)}
-      ${panel(&#x27;Session&#x27;,`&lt;div class=&quot;ex-body&quot;&gt;${exFacts([[&#x27;Publish / arm goal&#x27;,&#x27;09:45 / 09:46:30 ET arm goal (official track)&#x27;],[&#x27;Live approval cutoffs&#x27;,&#x27;LIVE only: 09:46:30 ET on-time · valid_until_utc 12:00 ET stocks / 14:30 ET options (or earlier card expiry) · Paper has no approval timer&#x27;],[&#x27;Late-arm backup&#x27;,&#x27;To 12:00 ET · LATE_ARM off official track; server fails closed on cutoff or invalidated price&#x27;],[&#x27;09:40 direction rule&#x27;,&#x27;09:40 ET aligned-day index-side-only vs mixed two-sided rule&#x27;],[&#x27;Exit &amp; close ladder&#x27;,&#x27;Trail/no-target + 2-close FB + 30-min time stop · 15:15 ET flatten / 15:30 retry / 15:45 flat check&#x27;],[&#x27;Filled positions&#x27;,&#x27;Protection and financial obligations survive cutoff&#x27;],[&#x27;Calendar&#x27;,&#x27;Requested template; qualified calendar policy required&#x27;]])}&lt;/div&gt;`,&#x27;Source-defined windows · not a new operator task&#x27;)}
+      &lt;div class=&quot;ex-stack&quot;&gt;${panel(&#x27;Controls &amp; attention&#x27;,`&lt;div class=&quot;ex-body ex-stack&quot;&gt;${exFacts([[&#x27;Paper mode (D34-3)&#x27;,&#x27;Automatic — no human approval step; 8 Grok bots publish, stamp, arm, and exit automatically&#x27;],[&#x27;Live mode (D34-1)&#x27;,isPaper?&#x27;Per-trade Approve/Reject + live timer applies in LIVE mode only (switch to Live above)&#x27;:&#x27;Per-trade Approve or Reject each stamped card · &#x27;+monitor.label],[&#x27;TEAM stock exits&#x27;,&#x27;Trail / no-target: stop required, no target_price, BE at +1R, 1R trail, two-close failed-breakout exit (fb_confirm_closes: 2), 30-min time stop, 15:15 ET flatten&#x27;],[&#x27;AAPL position&#x27;,manualTeamOwned(m)+&#x27; attributable long shares · trail/no-target + 2-close FB arbiter&#x27;],[&#x27;Short requirements&#x27;,&#x27;No TEAM application HTB check — shortable PASS + SSR PASS only (Hub LD-1 HTB block applies to Personal shorts only)&#x27;],[&#x27;Financial ledger&#x27;,&#x27;All outcomes retained; LATE_ARM (09:46:31–12:00 ET) is only an official-reporting exclusion&#x27;]])}&lt;p class=&quot;ex-small&quot;&gt;Only actions permitted for the authenticated role appear in the implementation. The 8 Grok bots (Teal, Purple, Orange, Red, Gold, Pink, Yellow, White) run paper TEAM_CARD automatically with no approval step (D34-3). Team Hub controls below are read-only advisory (D35).&lt;/p&gt;&lt;/div&gt;`,&#x27;No installed settings or broker qualification implied&#x27;)}
+      ${panel(&#x27;Session&#x27;,`&lt;div class=&quot;ex-body&quot;&gt;${exFacts([[&#x27;Publish / arm goal&#x27;,&#x27;09:45 / 09:46:30 ET arm goal (official track)&#x27;],[&#x27;Live approval cutoffs&#x27;,&#x27;LIVE only (D34-4): 09:46:30 ET on-time · valid_until_utc 12:00 ET stocks / 14:30 ET options (or earlier card expiry) · Paper has no timer&#x27;],[&#x27;Late-arm backup&#x27;,&#x27;To 12:00 ET · LATE_ARM off official track; server fails closed on cutoff or invalidated price&#x27;],[&#x27;09:40 direction rule&#x27;,&#x27;09:40 ET aligned-day index-side-only vs mixed two-sided rule&#x27;],[&#x27;Exit &amp; close ladder&#x27;,&#x27;Trail/no-target + 2-close FB + 30-min time stop · 15:15 ET flatten / 15:30 retry / 15:45 flat check&#x27;],[&#x27;Filled positions&#x27;,&#x27;Protection and financial obligations survive cutoff&#x27;],[&#x27;Calendar&#x27;,&#x27;Requested template; qualified calendar policy required&#x27;]])}&lt;/div&gt;`,&#x27;Source-defined windows · not a new operator task&#x27;)}
       ${exDisclosure(&#x27;Profile, limits &amp; background roles&#x27;,`${exFacts([[&#x27;Profile / params&#x27;,&#x27;TEAM-CARD r18 / v18 · synthetic template&#x27;],[&#x27;TEAM profile limits (D24)&#x27;,&#x27;$2,000 day / cluster / combined stop-out cap · $300 realized-loss halt · &lt; $150 per stock side · 1-contract options&#x27;],[&#x27;Current bounds&#x27;,&#x27;Frozen armed terms intersect tighter compatible current params&#x27;],[&#x27;Loss halt&#x27;,&#x27;Sticky for the trading day, including restart/later gains&#x27;],[&#x27;8 Grok bots&#x27;,&#x27;Teal (Coordinator) · Purple (Publisher) · Orange (Risk Stamper) · Red (TEAM Paper Executor &amp; 5th Voter) · Gold (Scorecard/Conf Auditor) · Pink (Recap/Recorder) · Yellow (News/Macro) · White (Hub Relay/Ops)&#x27;],[&#x27;Executor (Paper vs Live)&#x27;,&#x27;Paper: automatic (no approval step, D34-3). Live: arms only after Julian approves the exact card hash (D34-1)&#x27;],[&#x27;Julian&#x27;,&#x27;Paper: automatic monitor only. Live: approve or reject each stamped card (D34-1)&#x27;],[&#x27;Application HTB check&#x27;,&#x27;No TEAM application HTB check (shortable + SSR PASS only; Hub LD-1 applies to Personal shorts only)&#x27;]])}&lt;p class=&quot;ex-small&quot;&gt;Template values and role labels are not installed policies or granted identities.&lt;/p&gt;`)}&lt;/div&gt;&lt;/div&gt;${manualTeamDemo(m)}${manualTeamHubAdvisory(m)}`;
   }
   function manualTeamApprovalPanel(m,id,symbol,revision) {
     teamEnsureTimerState(m);
-    const isPaperMode=m.teamLaneMode!==&#x27;live&#x27;;
-    const value=manualTeamApproval(m,id),tinfo=teamCardTimerInfo(m,id),two=id===&#x27;TEAM-SOXL&#x27;||id===&#x27;TEAM-NVDA&#x27;,pkg=id===&#x27;TEAM-IWM&#x27;,exp=id===&#x27;TEAM-META-EXP&#x27;||tinfo.expired,paperCard=id===&#x27;TEAM-AAPL&#x27;||id===&#x27;TEAM-SOXL-AM&#x27;;
-    const terms=pkg
-      ? &#x27;Long 1 structure unit (1-ct TEAM option cap) · IWM 0DTE 240/242 call debit vertical · underlying BID ≥ 240.50 · max debit $0.95 · NET_CREDIT_TO_CLOSE stop ≤ 0.45 / target ≥ 1.60 · option cutoff 14:30 ET&#x27;
-      : id===&#x27;TEAM-NVDA&#x27;
-        ? &#x27;Long 6 · BID ≥ 135.80 · limit ≤ $135.85 · stop ≤ 134.30 · trail/no-target (no target_price, BE +1R, 1R trail, 2-close FB, 30m stop, 15:15 flat)  |  Short 6 · BID ≤ 134.50 · limit ≥ $134.45 · stop ≥ 136.00 · trail/no-target (no target_price, BE +1R, 1R trail, 2-close FB, 30m stop, 15:15 flat)&#x27;
-        : id===&#x27;TEAM-META-EXP&#x27;
-          ? &#x27;Long 4 · BID ≥ 611.20 · limit ≤ $611.30 · stop ≤ 607.50 · trail/no-target (no target_price, BE +1R, 1R trail, 2-close FB, 30m stop, 15:15 flat)&#x27;
-          : id===&#x27;TEAM-SOXL&#x27;
-            ? &#x27;Long 5 · BID ≥ 23.40 · limit ≤ $23.45 · stop ≤ 22.90 · trail/no-target (BE +1R, 1R trail, 2-close FB, 30m stop, 15:15 flat)  |  Short 5 · BID ≤ 22.60 · limit ≥ $22.55 · stop ≥ 23.10 · trail/no-target (BE +1R, 1R trail, 2-close FB, 30m stop, 15:15 flat)&#x27;
-            : &#x27;Long 8 · BID ≥ 248.20 · LIMIT 248.30 · stop ≤ 246.90 · trail/no-target (no target_price, BE +1R, 1R trail, 2-close FB, 30m stop, 15:15 flat)&#x27;;
-    const rec=manualTeamCardRecords[id];
-    const cutoffText=pkg?&#x27;14:30 ET hard approval cutoff (valid_until_utc) · or earlier card expiry&#x27;:&#x27;09:46:30 ET on-time arm target · 12:00 ET stock hard approval cutoff (valid_until_utc) · or earlier card expiry&#x27;;
+    const isPaperMode=m.teamLaneMode===&#x27;paper&#x27;;
+    const value=manualTeamApproval(m,id),tinfo=teamCardTimerInfo(m,id);
+    const two=[&#x27;TEAM-SOXL&#x27;,&#x27;TEAM-NVDA&#x27;].includes(id),shortOnly=[&#x27;TEAM-AMD&#x27;,&#x27;TEAM-TSLA-REJ&#x27;].includes(id),pkg=id===&#x27;TEAM-IWM&#x27;,optSingle=id===&#x27;TEAM-QQQ-OPT&#x27;,exp=id===&#x27;TEAM-META-EXP&#x27;||tinfo.expired,paperCard=id===&#x27;TEAM-MSFT-PAPER&#x27;;
+    const termsMap={
+      &#x27;TEAM-NVDA&#x27;:&#x27;Long 6 · BID ≥ $135.80 · limit ≤ $135.85 · stop ≤ $134.30 · trail/no-target (no target_price, BE +1R, 1R trail, 2-close FB, 30m stop, 15:15 flat)  |  Short 6 · BID ≤ $134.50 · limit ≥ $134.45 · stop ≥ $136.00 · trail/no-target&#x27;,
+      &#x27;TEAM-AMD&#x27;:&#x27;Short 12 · BID ≤ $131.00 · limit ≥ $130.95 · stop ≥ $132.40 · max risk -$17.40 (&lt; $150 cap) · trail/no-target (no target_price, BE +1R, 1R trail, 2-close FB, 30m stop, 15:15 flat)&#x27;,
+      &#x27;TEAM-SOXL&#x27;:&#x27;Long 5 · BID ≥ $23.40 · limit ≤ $23.45 · stop ≤ $22.90 · trail/no-target (BE +1R, 1R trail, 2-close FB, 30m stop, 15:15 flat)  |  Short 5 · BID ≤ $22.60 · limit ≥ $22.55 · stop ≥ $23.10 · trail/no-target&#x27;,
+      &#x27;TEAM-QQQ-OPT&#x27;:&#x27;Long 1 contract (1-ct TEAM option cap) · QQQ 2026-12-18 (0DTE) 517 Put ×100 · underlying BID ≤ $517.80 · max debit $1.65 · stop ≤ $1.15 · local ThetaData :25504 · D18 15:35 ET cutover · hard approval cutoff 14:30 ET&#x27;,
+      &#x27;TEAM-META-EXP&#x27;:&#x27;Long 4 · BID ≥ $611.20 · limit ≤ $611.30 · stop ≤ $607.50 · trail/no-target (no target_price, BE +1R, 1R trail, 2-close FB, 30m stop, 15:15 flat)&#x27;,
+      &#x27;TEAM-AAPL&#x27;:&#x27;Long 8 · BID ≥ $248.20 · LIMIT $248.30 · stop ≤ $246.90 · trail/no-target (no target_price, BE +1R, 1R trail, 2-close FB, 30m stop, 15:15 flat)&#x27;,
+      &#x27;TEAM-IWM&#x27;:&#x27;Long 1 structure unit (1-ct TEAM option cap) · IWM 0DTE 240/242 call debit vertical · underlying BID ≥ $240.50 · max debit $0.95 · NET_CREDIT_TO_CLOSE stop ≤ $0.45 / target ≥ $1.60 · option cutoff 14:30 ET&#x27;,
+      &#x27;TEAM-TSLA-REJ&#x27;:&#x27;Short 4 · BID ≤ $418.00 · limit ≥ $417.85 · stop ≥ $423.50 · trail/no-target (rejected by Julian at 09:45:48 ET — zero sends)&#x27;,
+      &#x27;TEAM-MSFT-PAPER&#x27;:&#x27;Long 5 · BID ≥ $434.80 · limit ≤ $434.90 · stop ≤ $431.90 · trail/no-target (Paper automatic rehearsal · D34-3)&#x27;
+    };
+    const rec=manualTeamCardRecords[id]||{trade:&#x27;TR-TEAM&#x27;,revision:1,hash:&#x27;0000…0000&#x27;,date:&#x27;2026-12-18&#x27;};
+    const cutoffText=(pkg||optSingle)?&#x27;14:30 ET hard approval cutoff (valid_until_utc) · or earlier card expiry&#x27;:&#x27;09:46:30 ET on-time arm target · 12:00 ET stock hard approval cutoff (valid_until_utc) · or earlier card expiry&#x27;;
     const isPaperDisplay=isPaperMode||paperCard;
     const facts=exFacts([
       [&#x27;Exact card&#x27;,esc(rec.trade)+&#x27; · &#x27;+esc(id)+&#x27; r&#x27;+revision+&#x27; · hash &#x27;+esc(rec.hash)+&#x27; · trading date &#x27;+rec.date+&#x27; · profile TEAM-CARD r18&#x27;],
-      [&#x27;Terms&#x27;,terms],
-      [&#x27;Execution mode&#x27;,isPaperDisplay?&#x27;Paper — automatic (no approval timer, D34-3)&#x27;:cutoffText],
+      [&#x27;Terms&#x27;,termsMap[id]||termsMap[&#x27;TEAM-AAPL&#x27;]],
+      [&#x27;Server deadlines (D34-4)&#x27;,isPaperDisplay?&#x27;Not applicable — Paper — automatic (no approval timer, D34-3)&#x27;:cutoffText],
       [&#x27;Server enforcement&#x27;,isPaperDisplay?&#x27;Automatic paper execution (outside LIVE D21) — zero human approval clicks&#x27;:&#x27;Server rejects any late approve click if valid_until_utc passed OR live price crossed/invalidated the setup → EXPIRED/INVALIDATED; zero arming, zero reservation, zero sends. UI timer is visual aid only.&#x27;],
-      [&#x27;Short eligibility&#x27;,two?&#x27;Shortable PASS · SSR PASS (No TEAM application HTB check; LD-1 Personal shorts only)&#x27;:&#x27;No short side&#x27;]
+      [&#x27;Short eligibility&#x27;,(two||shortOnly)?&#x27;Shortable PASS · SSR PASS (No TEAM application HTB check; LD-1 Personal shorts only)&#x27;:&#x27;No short side&#x27;]
     ]);
     if(isPaperDisplay){
       return panel(&#x27;Paper execution · automatic (D34-3)&#x27;,`&lt;div class=&quot;ex-body ex-stack&quot;&gt;${exAlert(&#x27;&lt;strong&gt;Paper — automatic (no approval timer):&lt;/strong&gt; Paper rehearsal runs automatically with zero approval buttons and zero countdown timer. Per-trade approval and live countdown timers apply to LIVE TEAM_CARD entries only (D34).&#x27;,&#x27;positive&#x27;)}${facts}&lt;/div&gt;`,&#x27;Paper — automatic (no approval timer)&#x27;);
     }
     if(exp &amp;&amp; value!==&#x27;approved&#x27; &amp;&amp; value!==&#x27;rejected&#x27;){
-      return panel(&#x27;Live decision · EXPIRED / INVALIDATED (D34-1)&#x27;,`&lt;div class=&quot;ex-body ex-stack&quot;&gt;${exAlert(&#x27;&lt;strong&gt;EXPIRED · Too late to arm (Server Fail-Closed):&lt;/strong&gt; Hard approval cutoff elapsed or live price already crossed/invalidated the setup before approval was recorded. Any late approve click is rejected server-side with zero arming, zero reservation, and zero order sends.&#x27;,&#x27;danger&#x27;,&#x27;alert-triangle&#x27;)}&lt;div class=&quot;team-action-btns&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;at-button team-approve-disabled&quot; disabled&gt;Approve trade&lt;/button&gt;${teamRenderTimerPill(m,id)}&lt;/div&gt;${facts}&lt;/div&gt;`,&#x27;Expired · too late to arm&#x27;);
+      return panel(&#x27;Live decision · EXPIRED / INVALIDATED (D34-1 / D34-4)&#x27;,`&lt;div class=&quot;ex-body ex-stack&quot;&gt;${exAlert(&#x27;&lt;strong&gt;EXPIRED · Too late to arm (Server Fail-Closed):&lt;/strong&gt; Hard approval cutoff elapsed or live price already crossed/invalidated the setup before approval was recorded. Any late approve click is rejected server-side with zero arming, zero reservation, and zero order sends.&#x27;,&#x27;danger&#x27;,&#x27;alert-triangle&#x27;)}&lt;div class=&quot;team-action-btns&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;at-button team-approve-disabled&quot; disabled&gt;Approve trade&lt;/button&gt;${teamRenderTimerPill(m,id)}&lt;/div&gt;${facts}&lt;/div&gt;`,&#x27;Expired · too late to arm&#x27;);
     }
     if(value===&#x27;pending&#x27;){
-      return panel(&#x27;Live decision · WAITING FOR APPROVAL (D34-1)&#x27;,`&lt;div class=&quot;ex-body ex-stack&quot;&gt;&lt;div class=&quot;at-row-between&quot;&gt;&lt;span class=&quot;team-wait-tag&quot;&gt;● Action required · LIVE card waiting for your approval&lt;/span&gt;${teamRenderTimerPill(m,id)}&lt;/div&gt;&lt;div class=&quot;team-action-btns&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;at-button cursor-interaction at-primary&quot; data-ex-action=&quot;m-team-approve&quot; data-ex-value=&quot;${esc(manualTeamApprovalKey(id))}&quot; data-team-approve-id=&quot;${esc(id)}&quot;&gt;Approve trade&lt;/button&gt;${exButton(&#x27;Reject&#x27;,&#x27;m-team-reject&#x27;,manualTeamApprovalKey(id))}${teamRenderTimerPill(m,id)}&lt;/div&gt;${facts}&lt;p class=&quot;ex-small&quot;&gt;This is the only LIVE TEAM action you take. Server re-verifies card hash, valid_until_utc, and live price validity before arming; expired or price-invalidated cards fail closed with zero sends.&lt;/p&gt;&lt;/div&gt;`,&#x27;Waiting for your approval&#x27;);
+      return panel(&#x27;Live decision · WAITING FOR APPROVAL (D34-1 / D34-4)&#x27;,`&lt;div class=&quot;ex-body ex-stack&quot;&gt;&lt;div class=&quot;at-row-between&quot;&gt;&lt;span class=&quot;team-wait-tag&quot;&gt;● Action required · LIVE card waiting for your approval&lt;/span&gt;${teamRenderTimerPill(m,id)}&lt;/div&gt;&lt;div class=&quot;team-action-btns&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;at-button cursor-interaction at-primary&quot; data-ex-action=&quot;m-team-approve&quot; data-ex-value=&quot;${esc(manualTeamApprovalKey(id))}&quot; data-team-approve-id=&quot;${esc(id)}&quot;&gt;Approve trade&lt;/button&gt;${exButton(&#x27;Reject&#x27;,&#x27;m-team-reject&#x27;,manualTeamApprovalKey(id))}${teamRenderTimerPill(m,id)}&lt;/div&gt;${facts}&lt;p class=&quot;ex-small&quot;&gt;This is the only LIVE TEAM action you take. Server re-verifies card hash, valid_until_utc, and live price validity before arming; expired or price-invalidated cards fail closed with zero sends.&lt;/p&gt;&lt;/div&gt;`,&#x27;Waiting for your approval&#x27;);
     }
-    return panel(&#x27;Live decision (D34-1 · Paper is automatic)&#x27;,`&lt;div class=&quot;ex-body ex-stack&quot;&gt;${exAlert(value===&#x27;approved&#x27;?(pkg?&#x27;Approved, but NOT_ARMED: package/0DTE capability is unqualified (unfinished scope). Approval cannot override a capability blocker.&#x27;:&#x27;Approved. The executor may arm this exact card revision; no further action from you.&#x27;+(id===&#x27;TEAM-SOXL&#x27;?&#x27; Armed after 09:46:30 ET, so LATE_ARM (off official track).&#x27;:&#x27;&#x27;)):&#x27;Rejected. NOT_ARMED, zero sends and no claim.&#x27;,value===&#x27;approved&#x27;&amp;&amp;!pkg?&#x27;positive&#x27;:&#x27;warning&#x27;)}${facts}&lt;/div&gt;`,value===&#x27;approved&#x27;?&#x27;Approved&#x27;:&#x27;Rejected&#x27;);
+    return panel(&#x27;Live decision · &#x27;+(value===&#x27;approved&#x27;?&#x27;ALREADY APPROVED&#x27;:&#x27;REJECTED&#x27;)+&#x27; (D34-1)&#x27;,`&lt;div class=&quot;ex-body ex-stack&quot;&gt;${exAlert(value===&#x27;approved&#x27;?(pkg?&#x27;Approved at 09:46:12 ET, but NOT_ARMED: package/0DTE capability is unqualified (unfinished scope). Approval cannot override a capability blocker.&#x27;:id===&#x27;TEAM-AAPL&#x27;?&#x27;Approved on-time at 09:46:05 ET (no timer remaining). 3 of 8 shares filled; trail/no-target + 2-close FB protection running automatically.&#x27;:&#x27;Approved. The executor may arm this exact card revision; no further action from you.&#x27;+(id===&#x27;TEAM-SOXL&#x27;?&#x27; Armed after 09:46:30 ET, so LATE_ARM (off official track).&#x27;:&#x27;&#x27;)):&#x27;Rejected by Julian&#x27;+(id===&#x27;TEAM-TSLA-REJ&#x27;?&#x27; at 09:45:48 ET&#x27;:&#x27;&#x27;)+&#x27;. NOT_ARMED, zero reservation, and zero order sends.&#x27;,value===&#x27;approved&#x27;&amp;&amp;!pkg?&#x27;positive&#x27;:&#x27;warning&#x27;)}${facts}&lt;/div&gt;`,value===&#x27;approved&#x27;?&#x27;Approved&#x27;:&#x27;Rejected&#x27;);
   }
   function manualTeamCard(m) {
-    const isPaperMode=m.teamLaneMode!==&#x27;live&#x27;,monitor=manualTeamMonitor(m),zero=m.teamCard===&#x27;TEAM-ZERO&#x27;,nvda=m.teamCard===&#x27;TEAM-NVDA&#x27;,metaExp=m.teamCard===&#x27;TEAM-META-EXP&#x27;,two=m.teamCard===&#x27;TEAM-SOXL&#x27;||nvda,pkg=m.teamCard===&#x27;TEAM-IWM&#x27;,symbol=zero?&#x27;QQQ&#x27;:nvda?&#x27;NVDA&#x27;:metaExp?&#x27;META&#x27;:m.teamCard===&#x27;TEAM-SOXL&#x27;?&#x27;SOXL&#x27;:pkg?&#x27;IWM&#x27;:&#x27;AAPL&#x27;,revision=zero||nvda||metaExp||pkg?1:m.teamCard===&#x27;TEAM-SOXL&#x27;?2:3;
+    teamEnsureTimerState(m);
+    const id=m.teamCard||&#x27;TEAM-NVDA&#x27;,isPaperMode=m.teamLaneMode===&#x27;paper&#x27;,monitor=manualTeamMonitor(m);
+    const rec=manualTeamCardRecords[id]||{trade:&#x27;TR-TEAM&#x27;,revision:1,hash:&#x27;0000…0000&#x27;,date:&#x27;2026-12-18&#x27;};
+    const symMap={&#x27;TEAM-NVDA&#x27;:&#x27;NVDA&#x27;,&#x27;TEAM-AMD&#x27;:&#x27;AMD&#x27;,&#x27;TEAM-SOXL&#x27;:&#x27;SOXL&#x27;,&#x27;TEAM-QQQ-OPT&#x27;:&#x27;QQQ 517P&#x27;,&#x27;TEAM-META-EXP&#x27;:&#x27;META&#x27;,&#x27;TEAM-AAPL&#x27;:&#x27;AAPL&#x27;,&#x27;TEAM-IWM&#x27;:&#x27;IWM&#x27;,&#x27;TEAM-TSLA-REJ&#x27;:&#x27;TSLA&#x27;,&#x27;TEAM-MSFT-PAPER&#x27;:&#x27;MSFT&#x27;,&#x27;TEAM-ZERO&#x27;:&#x27;QQQ&#x27;};
+    const symbol=symMap[id]||&#x27;NVDA&#x27;,revision=rec.revision||1;
     const order=manualOrderList(m).find(row=&gt;row.id===&#x27;TEAM-AAPL-003&#x27;);
-    return panel(symbol+&#x27; · card &amp; execution&#x27;,`&lt;div class=&quot;ex-body ex-stack&quot;&gt;&lt;div class=&quot;ex-stagebar&quot;&gt;${exTagState(zero?&#x27;NOT_ARMED&#x27;:isPaperMode?(nvda?&#x27;Paper — automatic · Armed 09:46:08 ET&#x27;:m.teamCard===&#x27;TEAM-SOXL&#x27;?&#x27;Paper — automatic · Armed 10:14 ET (LATE_ARM)&#x27;:pkg?&#x27;Paper — automatic · package/0DTE unqualified&#x27;:&#x27;Paper — automatic · PARTIAL_FILL_LATCHED&#x27;):metaExp?&#x27;EXPIRED · TOO LATE TO ARM&#x27;:nvda?(manualTeamApproval(m,&#x27;TEAM-NVDA&#x27;)===&#x27;approved&#x27;?&#x27;Approved · on-time armed&#x27;:manualTeamApproval(m,&#x27;TEAM-NVDA&#x27;)===&#x27;rejected&#x27;?&#x27;Rejected · NOT_ARMED&#x27;:teamCardTimerInfo(m,&#x27;TEAM-NVDA&#x27;).expired?&#x27;EXPIRED · TOO LATE TO ARM&#x27;:&#x27;WAITING FOR APPROVAL · ON-TIME TIMER&#x27;):two?monitor.longState:pkg?&#x27;Approved · NOT_ARMED · capability unqualified&#x27;:&#x27;Paper — automatic · PARTIAL_FILL_LATCHED&#x27;)}&lt;span class=&quot;ex-small&quot;&gt;${m.teamCard} · card r${revision} · 2026-12-18&lt;/span&gt;&lt;/div&gt;${zero?&#x27;&#x27;:manualTeamApprovalPanel(m,m.teamCard,symbol,revision)}${zero?exAlert(&#x27;Long 0 / short 0: no arming, watcher, reservation or underlying claim.&#x27;):pkg?`${exTable(&#x27;IWM package legs&#x27;,[&#x27;Leg&#x27;,&#x27;Exact contract&#x27;,&#x27;Action&#x27;,&#x27;Ratio&#x27;],&#x27;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;IWM · 2026-11-09 (0DTE) · 240 Call · ×100 · USD&lt;/td&gt;&lt;td&gt;Buy to open&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;IWM · 2026-11-09 (0DTE) · 242 Call · ×100 · USD&lt;/td&gt;&lt;td&gt;Sell to open&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;&#x27;)}${exFacts([[&#x27;Entry trigger&#x27;,&#x27;Underlying IWM BID ≥ 240.50 · trigger is not the traded price&#x27;],[&#x27;Entry price&#x27;,&#x27;LIMIT · DEBIT · max $0.95 per structure unit · native package only&#x27;],[&#x27;Exit basis&#x27;,&#x27;NET_CREDIT_TO_CLOSE per structure unit: stop ≤ 0.45 / target ≥ 1.60 · signed values may cross zero&#x27;],[&#x27;Max loss (planning illustration)&#x27;,&#x27;Debit paid plus fees for this defined-risk vertical · not a qualified bound; short-leg assignment is modeled separately&#x27;],[&#x27;Expiry&#x27;,&#x27;Same-day cutover applies: 15:35 bid close · 15:40 retry · 15:45 flat check · 15:58 qualified market attempts&#x27;],[&#x27;Capability&#x27;,&#x27;Package/0DTE capability unqualified in this example · no sequential legging&#x27;]])}`:metaExp?`${exFacts([[&#x27;Card status&#x27;,&#x27;EXPIRED / INVALIDATED — server fail-closed&#x27;],[&#x27;Reason&#x27;,&#x27;Live price crossed $611.20 entry (or 12:00 ET valid_until_utc elapsed) before approval was recorded&#x27;],[&#x27;Broker &amp; reservation impact&#x27;,&#x27;Zero arming · zero buying-power reservation · zero order sends&#x27;],[&#x27;Exit basis (if armed on time)&#x27;,&#x27;BID sell-close trail/no-target: stop ≤ $607.50 · no target_price · BE +1R · 1R trail · 2-close FB · 30m stop · 15:15 flat&#x27;]])}`:nvda?`&lt;div class=&quot;ex-two&quot;&gt;${panel(&#x27;Long · 6 shares (OR15)&#x27;,`&lt;div class=&quot;ex-body&quot;&gt;${exFacts([[&#x27;Entry trigger&#x27;,&#x27;BID ≥ $135.80&#x27;],[&#x27;Highest limit&#x27;,&#x27;$135.85&#x27;],[&#x27;Exit basis&#x27;,&#x27;BID for sell-close&#x27;],[&#x27;Trail / no-target exit&#x27;,&#x27;Stop ≤ $134.30 · no target_price · BE +1R · 1R trail · 2-close FB · 30m stop · 15:15 flat&#x27;],[&#x27;Status&#x27;,isPaperMode?&#x27;Paper — automatic · armed 09:46:08 ET (no approval timer)&#x27;:teamCardTimerInfo(m,&#x27;TEAM-NVDA&#x27;).text]])}&lt;/div&gt;`)}${panel(&#x27;Short · 6 shares (OR15)&#x27;,`&lt;div class=&quot;ex-body&quot;&gt;${exFacts([[&#x27;Entry trigger&#x27;,&#x27;BID ≤ $134.50&#x27;],[&#x27;Lowest limit&#x27;,&#x27;$134.45&#x27;],[&#x27;Exit basis&#x27;,&#x27;ASK for buy-to-cover&#x27;],[&#x27;Trail / no-target exit&#x27;,&#x27;Stop ≥ $136.00 · no target_price · BE +1R · 1R trail · 2-close FB · 30m stop · 15:15 flat&#x27;],[&#x27;Short eligibility&#x27;,isPaperMode?&#x27;Paper — automatic · shortable PASS + SSR PASS (no TEAM HTB check)&#x27;:&#x27;No TEAM HTB check · shortable PASS + SSR PASS · awaiting LIVE card approval&#x27;]])}&lt;/div&gt;`)}&lt;/div&gt;`:two?`&lt;div class=&quot;ex-two&quot;&gt;${panel(&#x27;Long · 5 shares&#x27;,`&lt;div class=&quot;ex-body&quot;&gt;${exFacts([[&#x27;Entry trigger&#x27;,&#x27;BID ≥ 23.40&#x27;],[&#x27;Highest limit&#x27;,&#x27;$23.45&#x27;],[&#x27;Exit basis&#x27;,&#x27;BID for sell-close&#x27;],[&#x27;Trail / no-target exit&#x27;,&#x27;Stop ≤ 22.90 · no target_price · BE +1R · 1R trail · 2-close FB · 30m stop · 15:15 flat&#x27;],[&#x27;Eligibility&#x27;,isPaperMode?&#x27;Paper — automatic · armed 10:14 ET (LATE_ARM)&#x27;:(monitor.blocked?monitor.longState:&#x27;Eligible under exact current controls&#x27;)]])}&lt;/div&gt;`)}${panel(&#x27;Short · 5 shares&#x27;,`&lt;div class=&quot;ex-body&quot;&gt;${exFacts([[&#x27;Entry trigger&#x27;,&#x27;BID ≤ 22.60 · frozen example predicate&#x27;],[&#x27;Lowest limit&#x27;,&#x27;$22.55&#x27;],[&#x27;Exit basis&#x27;,&#x27;ASK for buy-to-cover&#x27;],[&#x27;Trail / no-target exit&#x27;,&#x27;Stop ≥ 23.10 · no target_price · BE +1R · 1R trail · 2-close FB · 30m stop · 15:15 flat&#x27;],[&#x27;Eligibility&#x27;,isPaperMode?&#x27;Paper — automatic · shortable PASS + SSR PASS (no TEAM HTB check)&#x27;:(manualTeamApproval(m,&#x27;TEAM-SOXL&#x27;)===&#x27;approved&#x27;?&#x27;Eligible · covered by your card approval; shortable PASS + SSR PASS&#x27;:manualTeamApproval(m,&#x27;TEAM-SOXL&#x27;)===&#x27;rejected&#x27;?&#x27;Rejected with the card&#x27;:&#x27;Waiting for your card approval&#x27;)]])}&lt;/div&gt;`)}&lt;/div&gt;`:`${exFacts([[&#x27;Requested / filled / working&#x27;,order.requested+&#x27; / &#x27;+order.filled+&#x27; / &#x27;+order.remaining+&#x27; long shares&#x27;],[&#x27;Frozen entry&#x27;,&#x27;BID ≥ 248.20 · LIMIT 248.30 · DAY · regular hours&#x27;],[&#x27;Long exit basis&#x27;,&#x27;BID sell-close (trail/no-target): stop ≤ 246.90 · no target_price · BE +1R · 1R trail · 2-close FB (fb_confirm_closes: 2) · 30-min time stop · 15:15 ET flatten&#x27;],[&#x27;Filled protection&#x27;,order.filled+&#x27; confirmed shares; single trail/FB exit arbiter; pending/UNKNOWN child claim prevents a competing close&#x27;],[&#x27;Entry cancellation&#x27;,esc(m.cancelResults?.[order.id]||&#x27;Not requested&#x27;)]])}&lt;div class=&quot;at-inline&quot;&gt;${exButton(&#x27;View original entry&#x27;,&#x27;m-team-entry&#x27;,&#x27;TEAM-AAPL-003&#x27;)}${exButton(&#x27;View owned position&#x27;,&#x27;m-position&#x27;,&#x27;POS-TEAM&#x27;)}&lt;/div&gt;`}${exDisclosure(&#x27;Exact source &amp; event trail&#x27;,`${two||zero||pkg||metaExp?exFacts([[&#x27;Card identity&#x27;,m.teamCard+&#x27; · immutable r&#x27;+revision],[&#x27;Trade&#x27;,zero?&#x27;No armed trade&#x27;:pkg?&#x27;TR-TEAM-IWM-001 · armed, no entry sent in this snapshot&#x27;:&#x27;TR-TEAM-SOXL-002 · no entry sent in this snapshot&#x27;],[&#x27;Hash / profile / params&#x27;,&#x27;Exact material hash + TEAM-CARD r18 + active v18 references&#x27;],[&#x27;Validity&#x27;,&#x27;09:45–12:00 ET · resolved UTC windows must be retained&#x27;]]):manualTeamLineage(order)}&lt;ol class=&quot;ex-timeline&quot;&gt;&lt;li&gt;&lt;time&gt;Publish&lt;/time&gt;&lt;div&gt;Publisher freezes exact side terms and material references.&lt;/div&gt;&lt;/li&gt;&lt;li&gt;&lt;time&gt;Stamp&lt;/time&gt;&lt;div&gt;Risk stamper verifies exact content; mismatch holds with zero sends.&lt;/div&gt;&lt;/li&gt;&lt;li&gt;&lt;time&gt;Approve&lt;/time&gt;&lt;div&gt;You approve or reject the exact card revision and hash. No answer by 12:00 ET means NOT_ARMED.&lt;/div&gt;&lt;/li&gt;&lt;li&gt;&lt;time&gt;Arm&lt;/time&gt;&lt;div&gt;Executor arms internally only after your approval; no further click.&lt;/div&gt;&lt;/li&gt;&lt;li&gt;&lt;time&gt;Signal&lt;/time&gt;&lt;div&gt;Fresh admission selects one winner before send; losing alternative stays virtual.&lt;/div&gt;&lt;/li&gt;&lt;li&gt;&lt;time&gt;Fill&lt;/time&gt;&lt;div&gt;Only attributable confirmed fills gain protection; uncertain children retain their claims.&lt;/div&gt;&lt;/li&gt;&lt;/ol&gt;`)}${exDisclosure(&#x27;Revision, cutoff &amp; recovery&#x27;,exFacts([[&#x27;Unsent replacement&#x27;,&#x27;Deactivate and retain old lineage; a new revision that can open exposure needs its own stamp and your approval before internal arm&#x27;],[&#x27;Exit-only revision&#x27;,&#x27;Removing a target or tightening a stop on a filled position needs no approval and creates no second entry&#x27;],[&#x27;Reversal&#x27;,&#x27;A failed-breakout reversal is a new card and needs its own approval&#x27;],[&#x27;Sent / consumed / UNKNOWN&#x27;,&#x27;No second entry via revision, rename, new key or credential&#x27;],[&#x27;Unknown recovery&#x27;,&#x27;Read the original operation; retain original firstUnknown, deadline and financial claims&#x27;],[&#x27;Hard cutoff&#x27;,&#x27;Reject openings; cancel exact unfilled remainder; protect partial and late fills&#x27;],[&#x27;Reporting&#x27;,&#x27;Official/LATE_ARM status never removes fills, costs or risk from the full ledger&#x27;]]))}&lt;/div&gt;`,&#x27;Monitor source instructions and resulting financial records&#x27;);
+    const st=manualTeamApproval(m,id),ti=teamCardTimerInfo(m,id);
+    const stageText=id===&#x27;TEAM-ZERO&#x27;?&#x27;NOT_ARMED&#x27;
+      : (isPaperMode||id===&#x27;TEAM-MSFT-PAPER&#x27;)?&#x27;Paper — automatic (no approval timer)&#x27;
+      : id===&#x27;TEAM-META-EXP&#x27;||(st===&#x27;pending&#x27;&amp;&amp;ti.expired)?&#x27;EXPIRED · TOO LATE TO ARM&#x27;
+      : st===&#x27;pending&#x27;?&#x27;WAITING FOR APPROVAL · LIVE TIMER&#x27;
+      : id===&#x27;TEAM-AAPL&#x27;?&#x27;APPROVED 09:46:05 ET · PARTIAL_FILL_LATCHED&#x27;
+      : id===&#x27;TEAM-IWM&#x27;?&#x27;APPROVED · NOT_ARMED · PACKAGE/0DTE UNQUALIFIED&#x27;
+      : st===&#x27;rejected&#x27;?&#x27;REJECTED · NOT_ARMED · ZERO SENDS&#x27;
+      : &#x27;APPROVED · ARMED&#x27;;
+
+    let detailBody=&#x27;&#x27;;
+    if(id===&#x27;TEAM-ZERO&#x27;){
+      detailBody=exAlert(&#x27;Long 0 / short 0: no arming, watcher, reservation or underlying claim.&#x27;);
+    } else if(id===&#x27;TEAM-IWM&#x27;){
+      detailBody=`${exTable(&#x27;IWM package legs&#x27;,[&#x27;Leg&#x27;,&#x27;Exact contract&#x27;,&#x27;Action&#x27;,&#x27;Ratio&#x27;],&#x27;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;IWM · 2026-12-18 (0DTE) · 240 Call · ×100 · USD&lt;/td&gt;&lt;td&gt;Buy to open&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;2&lt;/td&gt;&lt;td&gt;IWM · 2026-12-18 (0DTE) · 242 Call · ×100 · USD&lt;/td&gt;&lt;td&gt;Sell to open&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;&#x27;)}${exFacts([[&#x27;Entry trigger&#x27;,&#x27;Underlying IWM BID ≥ $240.50 · trigger is not the traded price&#x27;],[&#x27;Entry price&#x27;,&#x27;LIMIT · DEBIT · max $0.95 per structure unit · 1-ct cap · native package only&#x27;],[&#x27;Exit basis&#x27;,&#x27;NET_CREDIT_TO_CLOSE per structure unit: stop ≤ $0.45 / target ≥ $1.60 · D18 15:35 ET cutover&#x27;],[&#x27;Option approval cutoff&#x27;,&#x27;14:30 ET hard approval cutoff (valid_until_utc) · approved 09:46:12 ET&#x27;],[&#x27;Capability&#x27;,&#x27;Package/0DTE capability unqualified in this example · no sequential legging&#x27;]])}`;
+    } else if(id===&#x27;TEAM-QQQ-OPT&#x27;){
+      detailBody=`${exTable(&#x27;QQQ 517P option leg&#x27;,[&#x27;Leg&#x27;,&#x27;Exact contract (OCC)&#x27;,&#x27;Action&#x27;,&#x27;Ratio&#x27;,&#x27;Local Theta :25504&#x27;],&#x27;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;QQQ 2026-12-18 (0DTE) 517.00 Put ×100 (QQQ261218P00517000)&lt;/td&gt;&lt;td&gt;Buy to open&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;&lt;td&gt;$1.64 × $1.67 · Δ -0.46&lt;/td&gt;&lt;/tr&gt;&#x27;)}${exFacts([[&#x27;Entry trigger&#x27;,&#x27;Underlying QQQ BID ≤ $517.80 · 1-contract TEAM option cap&#x27;],[&#x27;Entry limit&#x27;,&#x27;LIMIT · DEBIT · max $1.65 ($165 debit · -$51.05 stop risk &lt; $150 cap)&#x27;],[&#x27;Option exit policy&#x27;,&#x27;Option BID stop ≤ $1.15 · D18 same-day 15:35 ET cutover (15:40 retry · 15:45 flat)&#x27;],[&#x27;Live option cutoff (D34-4)&#x27;,&#x27;14:30 ET hard approval cutoff (valid_until_utc) · &#x27;+ti.text]])}`;
+    } else if(id===&#x27;TEAM-META-EXP&#x27;){
+      detailBody=exFacts([[&#x27;Card status&#x27;,&#x27;EXPIRED / INVALIDATED — server fail-closed (D34-4)&#x27;],[&#x27;Why expired&#x27;,&#x27;Hard cutoff passed or live price crossed $611.20 entry trigger before approval was recorded&#x27;],[&#x27;Broker &amp; reservation impact&#x27;,&#x27;Zero arming · zero buying-power reservation · zero order sends&#x27;],[&#x27;Original trail/no-target plan&#x27;,&#x27;BID sell-close: stop ≤ $607.50 · no target_price · BE +1R · 1R trail · 2-close FB · 30m stop · 15:15 flat&#x27;]]);
+    } else if(id===&#x27;TEAM-TSLA-REJ&#x27;){
+      detailBody=exFacts([[&#x27;Decision&#x27;,&#x27;Rejected by Julian at 09:45:48 ET (D34-1)&#x27;],[&#x27;State&#x27;,&#x27;NOT_ARMED · zero buying-power reservation · zero order sends&#x27;],[&#x27;Original side&#x27;,&#x27;Short 4 · BID ≤ $418.00 · limit ≥ $417.85 · stop ≥ $423.50 · trail/no-target&#x27;]]);
+    } else if(id===&#x27;TEAM-MSFT-PAPER&#x27;){
+      detailBody=exFacts([[&#x27;Execution mode&#x27;,&#x27;Paper — automatic (no approval timer, D34-3)&#x27;],[&#x27;Armed time&#x27;,&#x27;09:46:04 ET (official track ≤ 09:46:30 ET) · Red paper executor&#x27;],[&#x27;Side terms&#x27;,&#x27;Long 5 · BID ≥ $434.80 · limit ≤ $434.90 · stop ≤ $431.90 · no target_price · BE +1R · 1R trail · 2-close FB · 30m stop · 15:15 flat&#x27;]]);
+    } else if(id===&#x27;TEAM-NVDA&#x27;){
+      detailBody=`&lt;div class=&quot;ex-two&quot;&gt;${panel(&#x27;Long · 6 shares (OR15)&#x27;,`&lt;div class=&quot;ex-body&quot;&gt;${exFacts([[&#x27;Entry trigger&#x27;,&#x27;BID ≥ $135.80&#x27;],[&#x27;Highest limit&#x27;,&#x27;$135.85&#x27;],[&#x27;Exit basis&#x27;,&#x27;BID sell-close (trail/no-target)&#x27;],[&#x27;Exit ladder&#x27;,&#x27;Stop ≤ $134.30 · no target_price · BE +1R · 1R trail · 2-close FB · 30m stop · 15:15 flat&#x27;],[&#x27;Timer / Status&#x27;,isPaperMode?&#x27;Paper — automatic · armed 09:46:08 ET&#x27;:ti.text]])}&lt;/div&gt;`)}${panel(&#x27;Short · 6 shares (OR15)&#x27;,`&lt;div class=&quot;ex-body&quot;&gt;${exFacts([[&#x27;Entry trigger&#x27;,&#x27;BID ≤ $134.50&#x27;],[&#x27;Lowest limit&#x27;,&#x27;$134.45&#x27;],[&#x27;Exit basis&#x27;,&#x27;ASK buy-to-cover (trail/no-target)&#x27;],[&#x27;Exit ladder&#x27;,&#x27;Stop ≥ $136.00 · no target_price · BE +1R · 1R trail · 2-close FB · 30m stop · 15:15 flat&#x27;],[&#x27;Short eligibility&#x27;,&#x27;No TEAM HTB check · shortable PASS + SSR PASS&#x27;]])}&lt;/div&gt;`)}&lt;/div&gt;`;
+    } else if(id===&#x27;TEAM-AMD&#x27;){
+      detailBody=exFacts([[&#x27;Side / Size&#x27;,&#x27;Short 12 shares · -$17.40 modeled risk (&lt; $150 cap)&#x27;],[&#x27;Entry trigger&#x27;,&#x27;BID ≤ $131.00 · lowest limit $130.95&#x27;],[&#x27;Exit basis&#x27;,&#x27;ASK buy-to-cover (trail/no-target): stop ≥ $132.40 · no target_price · BE +1R · 1R trail · 2-close FB · 30m stop · 15:15 flat&#x27;],[&#x27;Timer / Status&#x27;,isPaperMode?&#x27;Paper — automatic (no approval timer)&#x27;:ti.text+&#x27; (amber &lt; 30s warning)&#x27;],[&#x27;Short eligibility&#x27;,&#x27;No TEAM HTB check · shortable PASS + SSR PASS&#x27;]]);
+    } else if(id===&#x27;TEAM-SOXL&#x27;){
+      detailBody=`&lt;div class=&quot;ex-two&quot;&gt;${panel(&#x27;Long · 5 shares (LATE_ARM)&#x27;,`&lt;div class=&quot;ex-body&quot;&gt;${exFacts([[&#x27;Entry trigger&#x27;,&#x27;BID ≥ $23.40&#x27;],[&#x27;Highest limit&#x27;,&#x27;$23.45&#x27;],[&#x27;Exit basis&#x27;,&#x27;BID sell-close (trail/no-target)&#x27;],[&#x27;Exit ladder&#x27;,&#x27;Stop ≤ $22.90 · no target_price · BE +1R · 1R trail · 2-close FB · 30m stop · 15:15 flat&#x27;],[&#x27;Timer / Status&#x27;,isPaperMode?&#x27;Paper — automatic · armed 10:14 ET (LATE_ARM)&#x27;:ti.text]])}&lt;/div&gt;`)}${panel(&#x27;Short · 5 shares (LATE_ARM)&#x27;,`&lt;div class=&quot;ex-body&quot;&gt;${exFacts([[&#x27;Entry trigger&#x27;,&#x27;BID ≤ $22.60&#x27;],[&#x27;Lowest limit&#x27;,&#x27;$22.55&#x27;],[&#x27;Exit basis&#x27;,&#x27;ASK buy-to-cover (trail/no-target)&#x27;],[&#x27;Exit ladder&#x27;,&#x27;Stop ≥ $23.10 · no target_price · BE +1R · 1R trail · 2-close FB · 30m stop · 15:15 flat&#x27;],[&#x27;Short eligibility&#x27;,&#x27;No TEAM HTB check · shortable PASS + SSR PASS&#x27;]])}&lt;/div&gt;`)}&lt;/div&gt;`;
+    } else {
+      detailBody=`${exFacts([[&#x27;Requested / filled / working&#x27;,order.requested+&#x27; / &#x27;+order.filled+&#x27; / &#x27;+order.remaining+&#x27; long shares&#x27;],[&#x27;Frozen entry&#x27;,&#x27;BID ≥ $248.20 · LIMIT $248.30 · DAY · regular hours&#x27;],[&#x27;Long exit basis&#x27;,&#x27;BID sell-close (trail/no-target): stop ≤ $246.90 · no target_price · BE +1R · 1R trail · 2-close FB (fb_confirm_closes: 2) · 30-min time stop · 15:15 ET flatten&#x27;],[&#x27;Filled protection&#x27;,order.filled+&#x27; confirmed shares; single trail/FB exit arbiter; pending/UNKNOWN child claim prevents a competing close&#x27;],[&#x27;Entry cancellation&#x27;,esc(m.cancelResults?.[order.id]||&#x27;Not requested&#x27;)]])}&lt;div class=&quot;at-inline&quot;&gt;${exButton(&#x27;View original entry&#x27;,&#x27;m-team-entry&#x27;,&#x27;TEAM-AAPL-003&#x27;)}${exButton(&#x27;View owned position&#x27;,&#x27;m-position&#x27;,&#x27;POS-TEAM&#x27;)}&lt;/div&gt;`;
+    }
+
+    return panel(symbol+&#x27; · card &amp; execution&#x27;,`&lt;div class=&quot;ex-body ex-stack&quot;&gt;&lt;div class=&quot;ex-stagebar&quot;&gt;${exTagState(stageText)}&lt;span class=&quot;ex-small&quot;&gt;${esc(id)} · card r${revision} · 2026-12-18&lt;/span&gt;&lt;/div&gt;${id===&#x27;TEAM-ZERO&#x27;?&#x27;&#x27;:manualTeamApprovalPanel(m,id,symbol,revision)}${detailBody}${exDisclosure(&#x27;Exact source &amp; event trail&#x27;,`${id===&#x27;TEAM-AAPL&#x27;?manualTeamLineage(order):exFacts([[&#x27;Card identity&#x27;,id+&#x27; · immutable r&#x27;+revision],[&#x27;Trade&#x27;,rec.trade],[&#x27;Hash / profile / params&#x27;,rec.hash+&#x27; + TEAM-CARD r18 + active v18 references&#x27;],[&#x27;Validity&#x27;,(id===&#x27;TEAM-IWM&#x27;||id===&#x27;TEAM-QQQ-OPT&#x27;)?&#x27;09:45–14:30 ET option cutoff · resolved UTC windows retained&#x27;:&#x27;09:45–12:00 ET (09:46:30 on-time target) · resolved UTC windows retained&#x27;]])}&lt;ol class=&quot;ex-timeline&quot;&gt;&lt;li&gt;&lt;time&gt;Publish&lt;/time&gt;&lt;div&gt;Purple freezes exact side terms and material references.&lt;/div&gt;&lt;/li&gt;&lt;li&gt;&lt;time&gt;Stamp&lt;/time&gt;&lt;div&gt;Orange verifies exact content against D24 limits; mismatch holds with zero sends.&lt;/div&gt;&lt;/li&gt;&lt;li&gt;&lt;time&gt;Approve (LIVE)&lt;/time&gt;&lt;div&gt;LIVE only: Julian approves or rejects before valid_until_utc (12:00 ET stocks / 14:30 ET options). Paper runs automatically with no approval step or timer.&lt;/div&gt;&lt;/li&gt;&lt;li&gt;&lt;time&gt;Arm&lt;/time&gt;&lt;div&gt;Executor arms internally only after exact hash/deadline/price check; expired or invalidated cards fail closed with zero sends.&lt;/div&gt;&lt;/li&gt;&lt;li&gt;&lt;time&gt;Signal&lt;/time&gt;&lt;div&gt;Fresh admission selects one winner before send; losing alternative stays virtual.&lt;/div&gt;&lt;/li&gt;&lt;li&gt;&lt;time&gt;Fill&lt;/time&gt;&lt;div&gt;Only attributable confirmed fills gain trail/no-target + 2-close FB protection; uncertain children retain claims.&lt;/div&gt;&lt;/li&gt;&lt;/ol&gt;`)}${exDisclosure(&#x27;Revision, cutoff &amp; recovery&#x27;,exFacts([[&#x27;Unsent replacement&#x27;,&#x27;Deactivate and retain old lineage; a new revision that can open exposure needs its own stamp and live approval before arm&#x27;],[&#x27;Exit-only revision&#x27;,&#x27;Tightening a stop on a filled position needs no approval and creates no second entry&#x27;],[&#x27;Reversal&#x27;,&#x27;A failed-breakout reversal is a new card and needs its own approval in live&#x27;],[&#x27;Sent / consumed / UNKNOWN&#x27;,&#x27;No second entry via revision, rename, new key or credential&#x27;],[&#x27;Hard cutoff (D34-4)&#x27;,&#x27;Server rejects late approvals after valid_until_utc (12:00 ET stocks / 14:30 ET options) or price invalidation; cancels unfilled remainder; protects partial/late fills&#x27;],[&#x27;Reporting&#x27;,&#x27;Official/LATE_ARM status never removes fills, costs or risk from the full ledger&#x27;]]))}&lt;/div&gt;`,&#x27;Monitor source instructions and resulting financial records&#x27;);
   }
   function manualCancelUnit(order) {return order.unit||(/Call|Put/.test(order.instrument)?&#x27;contracts&#x27;:&#x27;shares&#x27;);}
   function manualCancelProblem(m,order) {
@@ -4649,20 +4732,32 @@ html&gt;body{padding:0}&lt;/style&gt;
   function manualTeamApproval(m,id) {
     if(id===&#x27;TEAM-ZERO&#x27;)return &#x27;not-needed&#x27;;
     if(id===&#x27;TEAM-META-EXP&#x27;)return &#x27;expired&#x27;;
-    if(id===&#x27;TEAM-AAPL&#x27;||id===&#x27;TEAM-SOXL-AM&#x27;)return &#x27;paper-auto&#x27;;
+    if(id===&#x27;TEAM-MSFT-PAPER&#x27;)return &#x27;paper-auto&#x27;;
+    if(id===&#x27;TEAM-TSLA-REJ&#x27;)return &#x27;rejected&#x27;;
     const value=(m.teamApprovals||{})[id];
     if(value===&#x27;approved&#x27;||value===&#x27;rejected&#x27;)return value;
-    return id===&#x27;TEAM-IWM&#x27;?&#x27;approved&#x27;:&#x27;pending&#x27;;
+    return [&#x27;TEAM-AAPL&#x27;,&#x27;TEAM-IWM&#x27;,&#x27;TEAM-SOXL-AM&#x27;].includes(id)?&#x27;approved&#x27;:&#x27;pending&#x27;;
   }
   // Exact approval subject (R29/R30/D34): trade, card revision, hash and trading date.
-  const manualTeamCardRecords={&#x27;TEAM-NVDA&#x27;:{trade:&#x27;TR-TEAM-NVDA-001&#x27;,revision:1,hash:&#x27;7a19…c40e&#x27;,date:&#x27;2026-12-18&#x27;},&#x27;TEAM-SOXL&#x27;:{trade:&#x27;TR-TEAM-SOXL-002&#x27;,revision:2,hash:&#x27;9c41…e07a&#x27;,date:&#x27;2026-12-18&#x27;},&#x27;TEAM-META-EXP&#x27;:{trade:&#x27;TR-TEAM-META-001&#x27;,revision:1,hash:&#x27;4e82…19ab&#x27;,date:&#x27;2026-12-18&#x27;},&#x27;TEAM-AAPL&#x27;:{trade:&#x27;TR-TEAM-AAPL-003&#x27;,revision:3,hash:&#x27;3b8d…41f2&#x27;,date:&#x27;2026-12-18&#x27;},&#x27;TEAM-IWM&#x27;:{trade:&#x27;TR-TEAM-IWM-001&#x27;,revision:1,hash:&#x27;b7e2…05c9&#x27;,date:&#x27;2026-12-18&#x27;},&#x27;TEAM-ZERO&#x27;:{trade:&#x27;No trade · all-zero card&#x27;,revision:1,hash:&#x27;51aa…90d3&#x27;,date:&#x27;2026-12-18&#x27;}};
+  const manualTeamCardRecords={
+    &#x27;TEAM-NVDA&#x27;:{trade:&#x27;TR-TEAM-NVDA-001&#x27;,revision:1,hash:&#x27;7a19…c40e&#x27;,date:&#x27;2026-12-18&#x27;},
+    &#x27;TEAM-AMD&#x27;:{trade:&#x27;TR-TEAM-AMD-001&#x27;,revision:1,hash:&#x27;2f04…88d1&#x27;,date:&#x27;2026-12-18&#x27;},
+    &#x27;TEAM-SOXL&#x27;:{trade:&#x27;TR-TEAM-SOXL-002&#x27;,revision:2,hash:&#x27;9c41…e07a&#x27;,date:&#x27;2026-12-18&#x27;},
+    &#x27;TEAM-QQQ-OPT&#x27;:{trade:&#x27;TR-TEAM-QQQ-001&#x27;,revision:1,hash:&#x27;6d72…b11e&#x27;,date:&#x27;2026-12-18&#x27;},
+    &#x27;TEAM-META-EXP&#x27;:{trade:&#x27;TR-TEAM-META-001&#x27;,revision:1,hash:&#x27;4e82…19ab&#x27;,date:&#x27;2026-12-18&#x27;},
+    &#x27;TEAM-AAPL&#x27;:{trade:&#x27;TR-TEAM-AAPL-003&#x27;,revision:3,hash:&#x27;3b8d…41f2&#x27;,date:&#x27;2026-12-18&#x27;},
+    &#x27;TEAM-IWM&#x27;:{trade:&#x27;TR-TEAM-IWM-001&#x27;,revision:1,hash:&#x27;b7e2…05c9&#x27;,date:&#x27;2026-12-18&#x27;},
+    &#x27;TEAM-TSLA-REJ&#x27;:{trade:&#x27;TR-TEAM-TSLA-001&#x27;,revision:1,hash:&#x27;8c11…27fe&#x27;,date:&#x27;2026-12-18&#x27;},
+    &#x27;TEAM-MSFT-PAPER&#x27;:{trade:&#x27;TR-TEAM-MSFT-P01&#x27;,revision:1,hash:&#x27;5d30…aa94&#x27;,date:&#x27;2026-12-18&#x27;},
+    &#x27;TEAM-ZERO&#x27;:{trade:&#x27;No trade · all-zero card&#x27;,revision:1,hash:&#x27;51aa…90d3&#x27;,date:&#x27;2026-12-18&#x27;}
+  };
   function manualTeamApprovalKey(id) {const r=manualTeamCardRecords[id];return r?[id,&#x27;r&#x27;+r.revision,r.hash,r.date].join(&#x27;|&#x27;):&#x27;&#x27;;}
-  function manualTeamPendingCount(m) {return [&#x27;TEAM-NVDA&#x27;,&#x27;TEAM-SOXL&#x27;].filter(id=&gt;manualTeamApproval(m,id)===&#x27;pending&#x27;&amp;&amp;!teamCardTimerInfo(m,id).expired).length;}
+  function manualTeamPendingCount(m) {return [&#x27;TEAM-NVDA&#x27;,&#x27;TEAM-AMD&#x27;,&#x27;TEAM-SOXL&#x27;,&#x27;TEAM-QQQ-OPT&#x27;].filter(id=&gt;manualTeamApproval(m,id)===&#x27;pending&#x27;&amp;&amp;!teamCardTimerInfo(m,id).expired).length;}
   function manualTeamApprovalLabel(m,id) {
     const value=manualTeamApproval(m,id);
     if(value===&#x27;paper-auto&#x27;)return &#x27;Paper — automatic (no approval timer)&#x27;;
     if(value===&#x27;expired&#x27;)return &#x27;Expired · too late to arm&#x27;;
-    return value===&#x27;not-needed&#x27;?&#x27;Not applicable · all-zero card cannot arm&#x27;:value===&#x27;approved&#x27;?(id===&#x27;TEAM-IWM&#x27;?&#x27;Approved 09:46:12 ET · cutoff 14:30 ET&#x27;:id===&#x27;TEAM-SOXL&#x27;?&#x27;Approved 10:42 ET · LATE_ARM&#x27;:id===&#x27;TEAM-NVDA&#x27;?&#x27;Approved on-time (≤ 09:46:30 ET)&#x27;:&#x27;Approved by you&#x27;):value===&#x27;rejected&#x27;?&#x27;Rejected · NOT_ARMED&#x27;:&#x27;Waiting for your approval&#x27;;
+    return value===&#x27;not-needed&#x27;?&#x27;Not applicable · all-zero card cannot arm&#x27;:value===&#x27;approved&#x27;?(id===&#x27;TEAM-AAPL&#x27;?&#x27;Approved 09:46:05 ET (on-time)&#x27;:id===&#x27;TEAM-IWM&#x27;?&#x27;Approved 09:46:12 ET · cutoff 14:30 ET&#x27;:id===&#x27;TEAM-SOXL-AM&#x27;?&#x27;Approved 09:47:00 ET · LATE_ARM&#x27;:id===&#x27;TEAM-SOXL&#x27;?&#x27;Approved 10:42 ET · LATE_ARM&#x27;:id===&#x27;TEAM-QQQ-OPT&#x27;?&#x27;Approved · 1-ct option (cutoff 14:30 ET)&#x27;:&#x27;Approved on-time (≤ 09:46:30 ET)&#x27;):value===&#x27;rejected&#x27;?(id===&#x27;TEAM-TSLA-REJ&#x27;?&#x27;Rejected 09:45:48 ET · NOT_ARMED&#x27;:&#x27;Rejected · NOT_ARMED&#x27;):&#x27;Waiting for your approval&#x27;;
   }
   function manualTeamSnapshot(key,index) {
     const journey=manualTeamJourneys[key];
@@ -5464,10 +5559,10 @@ html&gt;body{padding:0}&lt;/style&gt;
     else if(action===&#x27;m-team-card&#x27;){m.teamCard=value;m.detail=value;}
     else if(action===&#x27;m-team-mode&#x27;){
       teamEnsureTimerState(m);
-      m.teamLaneMode=value===&#x27;live&#x27;?&#x27;live&#x27;:&#x27;paper&#x27;;
-      m.teamCard=m.teamLaneMode===&#x27;live&#x27;?&#x27;TEAM-NVDA&#x27;:&#x27;TEAM-AAPL&#x27;;
-      m.detail=m.teamLaneMode===&#x27;live&#x27;?&#x27;live&#x27;:&#x27;&#x27;;
-      m.notice=m.teamLaneMode===&#x27;live&#x27;?&#x27;Switched to LIVE TEAM_CARD view (D34 per-trade approval + server-authoritative countdown timer). Paper cards stay automatic with no timer.&#x27;:&#x27;Switched to Paper TEAM_CARD view (default · automatic, no approval column, no buttons, no timer).&#x27;;
+      m.teamLaneMode=value===&#x27;paper&#x27;?&#x27;paper&#x27;:&#x27;live&#x27;;
+      m.teamCard=m.teamLaneMode===&#x27;paper&#x27;?&#x27;TEAM-MSFT-PAPER&#x27;:&#x27;TEAM-NVDA&#x27;;
+      m.detail=m.teamLaneMode===&#x27;paper&#x27;?&#x27;paper&#x27;:&#x27;&#x27;;
+      m.notice=m.teamLaneMode===&#x27;paper&#x27;?&#x27;Switched to Paper TEAM_CARD view (automatic, no approval column, no buttons, no timer · D34-3).&#x27;:&#x27;Switched to LIVE TEAM_CARD view (all mocked approval states + server-authoritative countdown timers · D34-1/D34-4).&#x27;;
     }
     else if(action===&#x27;m-team-timer-demo&#x27;){
       teamEnsureTimerState(m);
@@ -5478,6 +5573,14 @@ html&gt;body{padding:0}&lt;/style&gt;
       m.teamCard=&#x27;TEAM-NVDA&#x27;;
       m.notice=&#x27;Previewing NVDA LIVE approval timer state: &#x27;+(value===&#x27;under30&#x27;?&#x27;00:24 (&lt;30s amber warning)&#x27;:value===&#x27;late&#x27;?&#x27;Late-arm window (expires 12:00 ET)&#x27;:value===&#x27;expired&#x27;?&#x27;Expired / setup invalidated (Approve trade disabled, server fail-closed)&#x27;:&#x27;01:12 left · 09:46:30 on-time (neutral)&#x27;);
     }
+    else if(action===&#x27;m-team-reset-mock&#x27;){
+      teamEnsureTimerState(m);
+      m.teamApprovals={};
+      m.teamTimerDemo=&#x27;ontime&#x27;;
+      m.teamTimerBaseTick=teamClockTickSec;
+      m.teamCard=&#x27;TEAM-NVDA&#x27;;
+      m.notice=&#x27;Reset all mock LIVE TEAM_CARD approvals and live countdown timers.&#x27;;
+    }
     else if(action===&#x27;m-team-approve&#x27;||action===&#x27;m-team-reject&#x27;){
       const id=String(value).split(&#x27;|&#x27;)[0];
       const tinfo=teamCardTimerInfo(m,id);
@@ -5485,12 +5588,12 @@ html&gt;body{padding:0}&lt;/style&gt;
         m.notice=&#x27;Server fail-closed rejection (EXPIRED/INVALIDATED): &#x27;+id+&#x27; passed its valid_until_utc cutoff or live price crossed/invalidated the setup. Zero arming, zero reservation, zero sends.&#x27;;
         return;
       }
-      if(![&#x27;TEAM-NVDA&#x27;,&#x27;TEAM-SOXL&#x27;].includes(id)||manualTeamApproval(m,id)!==&#x27;pending&#x27;)return;
+      if(![&#x27;TEAM-NVDA&#x27;,&#x27;TEAM-AMD&#x27;,&#x27;TEAM-SOXL&#x27;,&#x27;TEAM-QQQ-OPT&#x27;].includes(id)||manualTeamApproval(m,id)!==&#x27;pending&#x27;)return;
       if(value!==manualTeamApprovalKey(id)){m.notice=&#x27;This card changed. Review the current revision and hash before deciding; nothing was approved.&#x27;;return;}
       const approved=action===&#x27;m-team-approve&#x27;;
       m.teamApprovals={...(m.teamApprovals||{}),[id]:approved?&#x27;approved&#x27;:&#x27;rejected&#x27;};
       m.teamCard=id;
-      m.notice=approved?&#x27;Design example: you approved LIVE &#x27;+id+&#x27; (&#x27;+(tinfo.kind===&#x27;late&#x27;?&#x27;LATE_ARM · off official track&#x27;:&#x27;on-time ≤ 09:46:30 ET&#x27;)+&#x27;). The executor may arm this exact card revision; no order was sent from this preview.&#x27;:&#x27;Design example: you rejected &#x27;+id+&#x27;. It stays NOT_ARMED with zero sends and no claim.&#x27;;
+      m.notice=approved?&#x27;Design example: you approved LIVE &#x27;+id+&#x27; (&#x27;+(tinfo.kind===&#x27;late&#x27;?&#x27;LATE_ARM · off official track&#x27;:tinfo.kind===&#x27;option&#x27;?&#x27;1-ct option · cutoff 14:30 ET&#x27;:&#x27;on-time ≤ 09:46:30 ET&#x27;)+&#x27;). The executor may arm this exact card revision; no order was sent from this preview.&#x27;:&#x27;Design example: you rejected &#x27;+id+&#x27;. It stays NOT_ARMED with zero sends and no claim.&#x27;;
     }
     else if(action===&#x27;m-team-from-position&#x27;){m.modal=&#x27;&#x27;;m.tab=&#x27;team&#x27;;m.teamCard=value;m.detail=value;}
     else if(action===&#x27;m-activity&#x27;){m.activity=value;}
